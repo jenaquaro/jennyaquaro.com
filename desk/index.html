@@ -17,18 +17,13 @@
 </head>
 <body class="boot">
 
-  <!-- Shared art: the hand-drawn wobble, the leaf, the sparkle and the six icons -->
+  <!-- Shared art: the leaf, the sparkle and the six icons -->
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="wob" x="-4%" y="-4%" width="108%" height="108%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="7" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="wob-s" x="-6%" y="-6%" width="112%" height="112%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <path id="leaf" d="M0 0C5-9 17-11 26-1C18 9 6 9 0 0Z"/>
+      <g id="leaf">
+        <path d="M0 0C5-9 17-11 26-1C18 9 6 9 0 0Z" vector-effect="non-scaling-stroke"/>
+        <path d="M3 0C10-2 17-2 22-1" fill="none" stroke-width="1" opacity=".7" vector-effect="non-scaling-stroke"/>
+      </g>
       <path id="spark" d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/>
     </defs>
 
@@ -59,7 +54,7 @@
     <symbol id="i-marvin" viewBox="0 0 64 64">
       <g stroke-linejoin="round" stroke-linecap="round">
         <path d="M32 15V8" stroke="currentColor" stroke-width="2.2" fill="none"/>
-        <circle cx="32" cy="6.5" r="3.4" fill="#f4d083" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="32" cy="6.5" r="3.4" fill="#f4d083" stroke="currentColor" stroke-width="2.2"/>
         <path d="M13 15h38c4 0 6 2 6 6l1 24c0 4-3 7-7 7H13c-4 0-6-3-6-7l1-24c0-4 2-6 5-6Z" fill="#241715" stroke="currentColor" stroke-width="2.2"/>
         <path d="M8 24h49" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".7"/>
         <path d="M17 31l7 5-7 5" stroke="#e6ad52" stroke-width="3" fill="none"/>
@@ -73,7 +68,7 @@
         <path d="M15 9 49 8 50 56 15 57Z" fill="#8c2f2a"/>
         <path d="M24 18h18v11H24Z" fill="#f5ecd9" stroke-width="1.6"/>
         <path d="M10 15h9M10 22h9M10 29h9M10 36h9M10 43h9M10 50h9" fill="none"/>
-        <path d="M55 14l5 2-4 34-4 6-2-7Z" fill="#e6ad52" stroke-width="1.8"/>
+        <path d="M55 14l5 2-4 34-4 6-2-7Z" fill="#e6ad52"/>
       </g>
       <path d="M28 22h10M28 25.5h6" stroke="#6b5347" stroke-width="1.5" stroke-linecap="round" fill="none"/>
     </symbol>
@@ -81,8 +76,9 @@
     <symbol id="i-mail" viewBox="0 0 64 64">
       <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
         <path d="M7 17 57 16 58 49 7 50Z" fill="#f5ecd9"/>
-        <path d="M7 17 32 36 57 16" fill="#eadcbf"/>
-        <path d="M7 50 25 33M58 49 39 33" fill="none" stroke-width="1.5" opacity=".6"/>
+        <path d="M7 50 25 33M58 49 39 33" fill="none" stroke="#b9a37e" stroke-width="1.6"/>
+        <path d="M7 17 32 36 57 16" fill="#eadcbf" stroke="#b9a37e" stroke-width="1.6"/>
+        <path d="M7 17 57 16 58 49 7 50Z" fill="none"/>
         <circle cx="32" cy="36" r="5" fill="#8c2f2a"/>
       </g>
     </symbol>
@@ -90,7 +86,7 @@
     <symbol id="i-resume" viewBox="0 0 64 64">
       <g stroke-linejoin="round" stroke-linecap="round">
         <path d="M15 6h27l9 10 1 42H14Z" fill="#f5ecd9" stroke="currentColor" stroke-width="2.2"/>
-        <path d="M42 6l1 10h8" fill="#eadcbf" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M42 6l1 10h8" fill="#eadcbf" stroke="currentColor" stroke-width="2.2"/>
         <path d="M21 24h17" stroke="#2a1a16" stroke-width="2.6" fill="none"/>
         <path d="M21 32h24M21 38h23M21 44h19M21 50h22" stroke="#6b5347" stroke-width="1.6" fill="none" opacity=".7"/>
       </g>
@@ -112,84 +108,79 @@
     <!-- The nook. All decoration, so it is hidden from screen readers. -->
     <div class="scene" aria-hidden="true">
       <svg class="glow" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
-        <g filter="url(#wob)">
-          <path class="g1" d="M500 20C760 10 985 190 990 470C995 760 790 985 510 990C230 995 15 790 10 500C5 230 230 30 500 20Z"/>
-          <path class="g2" d="M500 150C690 145 850 280 855 480C860 680 700 840 505 845C310 850 150 700 145 495C140 300 300 155 500 150Z"/>
-          <path class="g3" d="M424 452 318 36 704 28 580 450Z"/>
-          <path class="g3" d="M398 566 318 1000 694 1000 604 568Z"/>
-        </g>
+        <path class="g1" d="M500 20C760 10 985 190 990 470C995 760 790 985 510 990C230 995 15 790 10 500C5 230 230 30 500 20Z"/>
+        <path class="g2" d="M500 150C690 145 850 280 855 480C860 680 700 840 505 845C310 850 150 700 145 495C140 300 300 155 500 150Z"/>
+        <!-- the two cones start at the rims of the shade -->
+        <path class="g3" d="M458 456 326 34 694 26 542 456Z"/>
+        <path class="g3" d="M419 558 320 1000 692 1000 581 558Z"/>
       </svg>
 
       <svg class="nook-window" viewBox="0 0 440 560" focusable="false">
-        <g filter="url(#wob)">
-          <path d="M40 500V190C40 90 120 30 220 30C320 30 400 90 400 190V500Z" fill="#1b2c38"/>
-          <!-- moon and stars -->
-          <path d="M292 104C262 112 246 140 254 168C262 196 292 212 320 204C298 200 280 184 276 160C272 138 280 116 292 104Z" fill="#f4e3b5"/>
-          <g fill="#f3e2bf">
-            <use href="#spark" transform="translate(120 150) scale(.9)"/>
-            <use href="#spark" transform="translate(176 92) scale(.55)"/>
-            <use href="#spark" transform="translate(338 262) scale(.7)"/>
-            <use href="#spark" transform="translate(92 268) scale(.5)"/>
-            <circle cx="150" cy="232" r="2.2"/><circle cx="226" cy="158" r="1.8"/><circle cx="352" cy="150" r="2"/>
-            <circle cx="298" cy="300" r="1.8"/><circle cx="74" cy="204" r="1.8"/><circle cx="196" cy="296" r="2"/>
+        <path d="M44 500V192C44 94 122 34 220 34C318 34 396 94 396 192V500Z" fill="#1b2c38"/>
+        <!-- moon and stars -->
+        <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
+        <g fill="#f3e2bf">
+          <use href="#spark" transform="translate(120 150) scale(.9)"/>
+          <use href="#spark" transform="translate(176 92) scale(.55)"/>
+          <use href="#spark" transform="translate(338 262) scale(.7)"/>
+          <use href="#spark" transform="translate(92 268) scale(.5)"/>
+          <circle cx="150" cy="238" r="2.2"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2"/>
+          <circle cx="298" cy="306" r="1.8"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
+        </g>
+        <!-- hills, a few pines and one house with its light on -->
+        <path d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#142029"/>
+        <path d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0f1920"/>
+        <path d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0f1920"/>
+        <path d="M159 438v-19l17-13 17 13v19Z" fill="#0f1920"/>
+        <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+        <!-- muntins: a wide line in the pen color under a narrower one in wood -->
+        <g fill="none">
+          <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" stroke="#f3e2bf" stroke-width="12.6"/>
+          <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" stroke="#8b5a3a" stroke-width="7.6"/>
+        </g>
+        <!-- frame: one ring, so the fill and its outline can't drift apart -->
+        <path d="M30 504V191C31 85 113 21 220 20C327 20 409 86 410 190V504ZM50 504V192C50 98 125 41 220 40C315 40 390 96 390 191V504Z" fill="#8b5a3a" fill-rule="evenodd" class="ol"/>
+        <!-- sill -->
+        <path d="M26 523H414L410 542H30Z" fill="#6a422b" class="ol ol-thin"/>
+        <path d="M8 500 432 499 434 524H6Z" fill="#a06b44" class="ol"/>
+        <!-- plant on the sill -->
+        <g class="plant">
+          <path d="M104 456C100 420 88 398 74 372M106 456C110 418 122 396 136 366M105 456C104 426 104 398 108 350M98 458C80 446 62 456 54 478C48 494 52 512 46 532" class="ln ln-stem"/>
+          <g fill="#7f8d59" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <use href="#leaf" transform="translate(74 372) rotate(-128) scale(1.05)"/>
+            <use href="#leaf" transform="translate(84 394) rotate(-170)"/>
+            <use href="#leaf" transform="translate(92 412) rotate(-20) scale(.9)"/>
+            <use href="#leaf" transform="translate(136 366) rotate(-62) scale(1.1)"/>
+            <use href="#leaf" transform="translate(126 388) rotate(-12)"/>
+            <use href="#leaf" transform="translate(116 408) rotate(-160) scale(.9)"/>
+            <use href="#leaf" transform="translate(108 350) rotate(-96) scale(1.15)"/>
+            <use href="#leaf" transform="translate(106 384) rotate(-150) scale(.85)"/>
+            <use href="#leaf" transform="translate(106 404) rotate(-30) scale(.85)"/>
+            <use href="#leaf" transform="translate(70 452) rotate(-200) scale(.9)"/>
+            <use href="#leaf" transform="translate(54 478) rotate(160)"/>
+            <use href="#leaf" transform="translate(52 500) rotate(30) scale(.9)"/>
+            <use href="#leaf" transform="translate(46 532) rotate(100) scale(.95)"/>
           </g>
-          <!-- hills, a few pines and one house with its light on -->
-          <path d="M40 420C90 384 150 392 206 410C262 428 330 380 400 400V500H40Z" fill="#142029"/>
-          <path d="M40 456C110 430 170 452 236 448C300 444 350 430 400 446V500H40Z" fill="#0f1920"/>
-          <path d="M96 418l10-34 10 34ZM124 424l8-26 8 26ZM330 398l10-36 10 36ZM356 404l7-24 7 24Z" fill="#0f1920"/>
-          <path d="M160 436v-18l16-12 16 12v18Z" fill="#0f1920"/>
-          <path d="M171 423h9v10h-9Z" fill="#f4d083"/>
-          <!-- muntins and frame -->
-          <path d="M220 34V500M44 212H396M44 356H396" stroke="#8b5a3a" stroke-width="9" fill="none"/>
-          <path d="M40 500V190C40 90 120 30 220 30C320 30 400 90 400 190V500" stroke="#8b5a3a" stroke-width="20" fill="none"/>
-          <path d="M30 500V190C30 84 114 20 220 20C326 20 410 84 410 190V500" class="ln"/>
-          <path d="M50 500V190C50 96 126 40 220 40C314 40 390 96 390 190V496" class="ln ln-thin"/>
-          <!-- sill -->
-          <path d="M8 500H432L434 524H6Z" fill="#a06b44"/>
-          <path d="M8 500H432L434 524H6Z" class="ln"/>
-          <path d="M26 524H414L410 542H30Z" fill="#6a422b"/>
-          <path d="M26 524 30 542H410L414 524" class="ln ln-thin"/>
-          <!-- plant on the sill -->
-          <g class="plant">
-            <path d="M104 456C100 420 88 398 74 372M106 456C110 418 122 396 136 366M105 456C104 426 104 398 108 350M98 458C80 446 62 456 54 478C48 494 52 512 46 532" class="ln ln-stem"/>
-            <g fill="#7f8d59" stroke="#f3e2bf" stroke-width="1.6" stroke-linejoin="round">
-              <use href="#leaf" transform="translate(74 372) rotate(-128) scale(1.05)"/>
-              <use href="#leaf" transform="translate(84 394) rotate(-170)"/>
-              <use href="#leaf" transform="translate(92 412) rotate(-20) scale(.9)"/>
-              <use href="#leaf" transform="translate(136 366) rotate(-62) scale(1.1)"/>
-              <use href="#leaf" transform="translate(126 388) rotate(-12)"/>
-              <use href="#leaf" transform="translate(116 408) rotate(-160) scale(.9)"/>
-              <use href="#leaf" transform="translate(108 350) rotate(-96) scale(1.15)"/>
-              <use href="#leaf" transform="translate(106 384) rotate(-150) scale(.85)"/>
-              <use href="#leaf" transform="translate(106 404) rotate(-30) scale(.85)"/>
-              <use href="#leaf" transform="translate(70 452) rotate(-200) scale(.9)"/>
-              <use href="#leaf" transform="translate(54 478) rotate(160)"/>
-              <use href="#leaf" transform="translate(52 500) rotate(30) scale(.9)"/>
-              <use href="#leaf" transform="translate(46 532) rotate(100) scale(.95)"/>
-            </g>
-            <path d="M76 462H134L128 500H82Z" fill="#b5653f"/>
-            <path d="M76 462H134L128 500H82Z" class="ln"/>
-            <path d="M72 452H138V464H72Z" fill="#c97a4f"/>
-            <path d="M72 452H138V464H72Z" class="ln"/>
-          </g>
+          <path d="M77 462H133L127 500H83Z" fill="#b5653f" class="ol"/>
+          <path d="M72 452 138 451.5 138 464H72Z" fill="#c97a4f" class="ol"/>
         </g>
       </svg>
 
       <svg class="lamp" viewBox="0 0 240 380" focusable="false">
-        <g>
-          <path d="M72 38H168L212 172H28Z" class="shade"/>
-          <path d="M92 58H148L178 156H62Z" class="shade-lit"/>
-          <path d="M72 38H168L212 172H28Z" class="ln"/>
-          <path d="M152 172V214" class="ln ln-thin"/>
-          <circle cx="152" cy="219" r="4.5" fill="#f3e2bf"/>
-          <path d="M112 172H128V192H112Z" fill="#6a422b"/>
-          <path d="M112 172V192M128 172V192" class="ln ln-thin"/>
-          <path d="M120 190C92 192 70 222 70 264C70 312 92 340 120 342C148 340 170 312 170 264C170 222 148 192 120 190Z" fill="#3d5f5d"/>
-          <path d="M120 190C92 192 70 222 70 264C70 312 92 340 120 342C148 340 170 312 170 264C170 222 148 192 120 190Z" class="ln"/>
-          <path d="M92 236C86 252 86 276 92 296" class="ln ln-thin" opacity=".7"/>
-          <path d="M84 342H156L160 358H80Z" fill="#6a422b"/>
-          <path d="M84 342H156L160 358H80Z" class="ln"/>
+        <!-- pull chain: beads hanging from inside the shade, well clear of the neck -->
+        <path d="M183 172V208" class="chain"/>
+        <path d="M183 211C179.6 215 179.4 220.5 183 221.5C186.6 220.5 186.4 215 183 211Z" fill="#f4d083" class="ol ol-thin"/>
+        <path d="M86 341H154L161 358H79Z" fill="#6a422b" class="ol"/>
+        <path d="M114 170V202H126V170" fill="#6a422b" class="ol ol-thin"/>
+        <path d="M120 204C99 204 73 232 71 272C69 314 92 343 120 343C148 343 171 314 169 272C167 232 141 204 120 204Z" fill="#3d5f5d" class="ol"/>
+        <path d="M105 197C111 194.5 129 194.5 135 197L133 208.5H107Z" fill="#96623f" class="ol"/>
+        <path d="M91 242C85 258 84.5 280 90 300" class="ln ln-thin" opacity=".6"/>
+        <path d="M72 38C100 35.5 140 35.5 168 38L212 170C160 178.5 80 178.5 28 170Z" class="shade"/>
+        <g class="shade-lit">
+          <path d="M68 50C100 47.5 140 47.5 172 50L207.5 156.5C160 165 80 165 32.5 156.5Z"/>
+          <path d="M90 49 69.5 162M120 48V164.5M150 49 170.5 162" fill="none" stroke="#e6ad52" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
         </g>
+        <path d="M72 38C100 35.5 140 35.5 168 38L212 170C160 178.5 80 178.5 28 170Z" class="ln"/>
       </svg>
 
       <!-- the desk: a wood top and a front face with grain -->
@@ -197,71 +188,77 @@
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
           <rect width="1440" height="120" fill="#6a422b"/>
           <rect width="1440" height="30" fill="#96623f"/>
-          <g fill="none" stroke="#4d2e1e" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7">
+          <g fill="none" stroke="#4d2e1e" stroke-width="2" opacity=".7">
             <path d="M0 58C180 50 320 66 520 58C760 48 900 68 1130 58C1260 53 1350 60 1440 56" vector-effect="non-scaling-stroke"/>
             <path d="M0 84C220 92 380 76 640 84C860 91 1040 78 1440 86" vector-effect="non-scaling-stroke"/>
             <path d="M120 104C300 100 420 108 610 104M860 106C1010 100 1180 110 1360 104" vector-effect="non-scaling-stroke"/>
           </g>
-          <path d="M0 30C240 27 420 33 720 30C1010 27 1220 32 1440 30" fill="none" stroke="#f3e2bf" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <path d="M0 30C240 27 420 33 720 30C1010 27 1220 32 1440 30" fill="none" stroke="#f3e2bf" stroke-width="2.25" vector-effect="non-scaling-stroke"/>
           <path d="M0 2C300 4 700 0 1440 3" fill="none" stroke="#f3e2bf" stroke-width="1.5" opacity=".55" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
 
       <!-- a folded blanket and a mug, left end of the desk -->
       <svg class="blanket" viewBox="0 0 300 150" focusable="false">
-        <g filter="url(#wob-s)">
-          <path d="M14 142C8 120 12 100 30 98H214C232 100 236 122 230 142Z" fill="#7a2824"/>
-          <path d="M20 100C14 80 20 62 38 60H206C224 62 230 82 224 100Z" fill="#8c2f2a"/>
-          <g stroke="#f3e2bf" stroke-width="1.4" fill="none" opacity=".5">
-            <path d="M60 60V100M64 60V100M120 60V100M124 60V100M180 60V100M184 60V100"/>
-            <path d="M18 78H226M18 83H226"/>
-            <path d="M52 98V142M56 98V142M116 98V142M120 98V142M186 98V142M190 98V142"/>
-            <path d="M12 118H232M12 123H232"/>
-          </g>
-          <path d="M20 100C14 80 20 62 38 60H206C224 62 230 82 224 100Z" class="ln"/>
-          <path d="M14 142C8 120 12 100 30 98H214C232 100 236 122 230 142" class="ln"/>
-          <path d="M224 100C232 104 234 112 233 120" class="ln ln-thin"/>
-          <!-- mug -->
-          <path d="M248 96H290L287 132C286 138 282 142 276 142H262C256 142 252 138 251 132Z" fill="#f5ecd9"/>
-          <path d="M248 96H290L287 132C286 138 282 142 276 142H262C256 142 252 138 251 132Z" class="ln ln-ink"/>
-          <path d="M250 110C240 108 236 114 238 122C240 130 246 132 252 130" class="ln"/>
-          <path d="M256 106H282" stroke="#b5483c" stroke-width="3" stroke-linecap="round"/>
-          <g class="steam">
-            <path d="M262 86C256 76 268 70 262 58" class="ln ln-thin"/>
-            <path d="M276 84C270 74 282 66 276 52" class="ln ln-thin"/>
-          </g>
+        <defs>
+          <clipPath id="fold-top"><path d="M24 106C21 96 21 82 26 71H198C214 71 223 78 223 88.5C223 99 214 106 198 106Z"/></clipPath>
+          <clipPath id="fold-low"><path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z"/></clipPath>
+        </defs>
+        <!-- fringe on the cut ends -->
+        <path d="M24 77l-8-1.5M22.5 83.5l-8 .5M22 95l-8-1M23 101l-7.5 1.5M16 113l-8-1.5M14.5 119.5l-8 .5M14 131l-8-1M15 137l-7.5 1.5" class="ln ln-thin"/>
+        <path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z" fill="#7a2824"/>
+        <g clip-path="url(#fold-low)" fill="none">
+          <path d="M51 100V146M115 100V146M179 100V146" stroke="#5f1d1a" stroke-width="9"/>
+          <path d="M46 100V146M56 100V146M110 100V146M120 100V146M174 100V146M184 100V146M8 113H236M8 117.5H236" stroke="#f3e2bf" stroke-width="1.3" opacity=".5"/>
+        </g>
+        <path d="M24 106C21 96 21 82 26 71H198C214 71 223 78 223 88.5C223 99 214 106 198 106Z" fill="#8c2f2a"/>
+        <g clip-path="url(#fold-top)" fill="none">
+          <path d="M67 66V110M129 66V110M191 66V110" stroke="#6f2420" stroke-width="9"/>
+          <path d="M62 66V110M72 66V110M124 66V110M134 66V110M186 66V110M196 66V110M16 78H228M16 82.5H228" stroke="#f3e2bf" stroke-width="1.3" opacity=".5"/>
+        </g>
+        <path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z" class="ln"/>
+        <path d="M24 106C21 96 21 82 26 71H198C214 71 223 78 223 88.5C223 99 214 106 198 106Z" class="ln"/>
+        <!-- the crease between the two layers of each fold -->
+        <path d="M22 89C80 88 150 90 203 89M14.5 124.5C80 123.5 160 125.5 212 124.5" class="ln ln-thin"/>
+        <!-- mug, handle on the far side from the blanket -->
+        <path d="M277 107C289 105 293.5 113 291.5 121C289.5 129 283 132 275.5 130" fill="none" stroke="#f5ecd9" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M240 98H278L275.5 131C275 138 270.5 142 264 142H254C247.5 142 243 138 242.5 131Z" fill="#f5ecd9" class="ol"/>
+        <path d="M242 108.5H276.5" stroke="#b5483c" stroke-width="3.2" fill="none"/>
+        <g class="steam">
+          <path d="M252 88C246 78 258 72 252 60" class="ln ln-thin"/>
+          <path d="M266 86C260 76 272 68 266 54" class="ln ln-thin"/>
         </g>
       </svg>
 
       <!-- the books she's in the middle of, and her glasses -->
       <svg class="books" viewBox="0 0 220 124" focusable="false">
-        <g filter="url(#wob-s)">
-          <path d="M8 94H202L200 120H10Z" fill="#8c2f2a"/>
-          <path d="M26 70 190 68 192 94H24Z" fill="#7f8d59"/>
-          <path d="M14 46 172 48 174 70 12 70Z" fill="#e6ad52"/>
-          <path d="M150 49v20M158 49v20M40 71v22M172 70v23M30 95v24M38 95v24M176 95v24" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".55"/>
-          <path d="M66 54h58v9H66Z" fill="#f5ecd9" opacity=".85"/>
-          <path d="M82 102h70" stroke="#f3e2bf" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-          <path d="M8 94H202L200 120H10Z" class="ln"/>
-          <path d="M26 70 190 68 192 94H24Z" class="ln"/>
-          <path d="M14 46 172 48 174 70 12 70Z" class="ln"/>
-          <g class="ln ln-thin">
-            <path d="M62 40C58 28 64 22 76 22C88 22 92 30 90 42Z"/>
-            <path d="M102 42C98 30 104 24 116 24C128 24 132 32 130 44Z"/>
-            <path d="M90 34q6-4 12 1M62 34 46 46M130 37l16 9"/>
-          </g>
-        </g>
+        <path d="M8 96.5 203 96 202 120H9.5Z" fill="#8c2f2a" class="ol"/>
+        <path d="M28 98v20.5M34.5 98v20.5M181 98v20.5" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".5"/>
+        <path d="M86 108.5h58" fill="none" stroke="#f3e2bf" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+        <!-- the middle book faces the other way, so its pages and ribbon show -->
+        <path d="M22 72.5 191 72 192 96H23Z" fill="#7f8d59" class="ol"/>
+        <path d="M24 77.5H184.5C182 82 182 86.5 184.5 91H24Z" fill="#eadcbf"/>
+        <path d="M24 82H182.5M24 86.5H182.5" fill="none" stroke="#b9a37e" stroke-width="1"/>
+        <path d="M144 90.5V107l4.5-4 4.5 4V90.5Z" fill="#3d5f5d" class="ol ol-thin"/>
+        <path d="M15 48 172 49 174 72 13 72.5Z" fill="#e6ad52" class="ol"/>
+        <path d="M150 50.5v20M157 50.5v20" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".5"/>
+        <path d="M64 55.5h58v9.5H64Z" fill="#f5ecd9" opacity=".9"/>
+        <!-- glasses -->
+        <path d="M66.5 34 52 47.5M132.5 34 148 48M95 34C98 31 101 31 104 34" class="ln ln-thin"/>
+        <path d="M66 36C66 28.5 72 25 81 25C90 25 95 29 95 36C95 44 89 48 80 48C71 48 66 44 66 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin"/>
+        <path d="M104 36C104 29 109 25 118 25C127 25 133 28.5 133 36C133 44 128 48 119 48C110 48 104 44 104 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin"/>
       </svg>
     </div>
 
     <div class="hello">
       <svg class="hello-sparks" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
-        <g fill="#f4d083" filter="url(#wob-s)">
+        <g fill="#f4d083">
           <use href="#spark" transform="translate(458 52) scale(2.3)"/>
           <use href="#spark" transform="translate(492 104) scale(1)"/>
           <use href="#spark" transform="translate(34 196) scale(1.3)"/>
         </g>
-        <path d="M96 252C170 230 250 262 330 240C366 230 400 236 430 228" fill="none" stroke="#e6ad52" stroke-width="5" stroke-linecap="round" filter="url(#wob-s)"/>
+        <!-- a brush stroke drawn as a shape, so it tapers -->
+        <path d="M97 249.5C170 227 250 259.5 330 237.5C366 228 400 233.5 431 227C400 236 366 232.5 331 242.5C251 265 171 233.5 98 255C94 256 93 251 97 249.5Z" fill="#e6ad52"/>
       </svg>
       <h1 class="hello-name" aria-label="Jenny Aquaro">Jenny</h1>
       <p class="hello-line" id="hello-line">I'm a reader, a writer and really into AI. Weird mix but it's fun, isn't it?<span class="hello-cta">Explore my desktop and take a peek at how I work.</span></p>
@@ -270,30 +267,28 @@
     <!-- the one easter egg -->
     <button class="cat" id="cat" type="button" aria-label="The cat on the windowsill" aria-pressed="false">
       <svg viewBox="0 0 190 120" aria-hidden="true" focusable="false">
-        <g class="zzz" fill="none" stroke="#f3e2bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M26 30h9l-9 10h9"/>
-          <path d="M42 14h7l-7 8h7"/>
-          <path d="M55 3h5l-5 6h5"/>
+        <g class="zzz" fill="none" stroke="#f3e2bf" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 -9)">
+          <path d="M26 30h9l-9 10h9" vector-effect="non-scaling-stroke"/>
+          <path d="M42 14h7l-7 8h7" vector-effect="non-scaling-stroke"/>
+          <path d="M55 3h5l-5 6h5" vector-effect="non-scaling-stroke"/>
         </g>
-        <path class="heart" d="M40 30C34 20 22 26 26 36C29 43 36 46 40 50C44 46 51 43 54 36C58 26 46 20 40 30Z" fill="#b5483c" stroke="#f3e2bf" stroke-width="2"/>
-        <g filter="url(#wob-s)">
-          <path class="cat-fur" d="M30 110C16 84 34 50 88 46C136 43 172 62 174 92C175 102 170 108 164 110Z"/>
-          <path class="cat-tail" d="M170 96C172 112 140 117 104 116C82 115 66 113 64 106C63 99 70 98 77 101C100 109 136 108 158 98Z"/>
-          <path class="cat-fur" d="M30 62 27 40 46 50M60 49 74 37 76 59"/>
-          <path class="cat-fur" d="M24 84C22 66 36 54 52 54C68 54 80 66 78 84C76 98 64 106 50 106C36 106 26 98 24 84Z"/>
-          <g fill="none" stroke="#f3e2bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M30 110C16 84 34 50 88 46C136 43 172 62 174 92C175 102 170 108 164 110"/>
-            <path d="M170 96C172 112 140 117 104 116C82 115 66 113 64 106C63 99 70 98 77 101C100 109 136 108 158 98"/>
-            <path d="M30 62 27 40 46 50M60 49 74 37 76 59"/>
-            <path d="M24 84C22 66 36 54 52 54C68 54 80 66 78 84C76 98 64 106 50 106C36 106 26 98 24 84Z"/>
-            <path d="M49 90l2.5 2.5 2.5-2.5" stroke-width="1.8"/>
-            <path d="M22 88l-12-2M22 93l-11 3M80 88l12-2M80 93l11 3" stroke-width="1.3" opacity=".8"/>
-            <path class="eyes-shut" d="M35 82q5 4 10 0M57 82q5 4 10 0"/>
-          </g>
-          <g class="eyes-open" fill="#f4d083" stroke="#2a1a16" stroke-width="1.4">
-            <ellipse cx="40" cy="81" rx="4.6" ry="5.2"/><ellipse cx="62" cy="81" rx="4.6" ry="5.2"/>
-            <ellipse cx="40" cy="81" rx="1.4" ry="4" fill="#2a1a16" stroke="none"/><ellipse cx="62" cy="81" rx="1.4" ry="4" fill="#2a1a16" stroke="none"/>
-          </g>
+        <g transform="translate(6 -20)">
+          <path class="heart ol ol-thin" d="M40 30C34 20 22 26 26 36C29 43 36 46 40 50C44 46 51 43 54 36C58 26 46 20 40 30Z" fill="#b5483c"/>
+        </g>
+        <!-- a loaf: body, tail wrapped along the front, head on top -->
+        <path class="cat-fur ol" d="M40 110C22 110 20 92 30 78C46 54 84 45 118 46C152 47 177 66 177 90C177 102 171 110 160 110Z"/>
+        <path class="cat-tail" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95Z"/>
+        <path class="cat-tail-line ln" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95"/>
+        <path class="cat-fur ol" d="M27 86C25.5 77 27 68 31 62L29.5 43C29.5 40.5 31.5 39.5 33.5 41L48 52.500C52.5 51.5 57.5 51.5 62 52.500L76 40.500C78 39 80 40 80 42.500L79 62C83 68 84.5 77 83 86C80.5 100 68 107 55 107C42 107 29.5 100 27 86Z"/>
+        <g class="ln ln-thin">
+          <path d="M34.5 47.5 40 55M75.5 47 70.5 54.5" opacity=".7"/>
+          <path d="M52.5 88.500h5l-2.5 3ZM55 91.500v2.500M50.5 95.500q2.250 2 4.5-1.500q2.250 3.5 4.5 1.5"/>
+          <path d="M30 89 16 87M30 93.5 17 96.500M80 89 94 87M80 93.5 93 96.5" opacity=".85"/>
+          <path class="eyes-shut" d="M38 81q5.5 4.5 11 0M61 81q5.5 4.5 11 0"/>
+        </g>
+        <g class="eyes-open" fill="#f4d083" stroke="#2a1a16" stroke-width="1.4">
+          <ellipse cx="43.5" cy="80.5" rx="4.8" ry="5.4"/><ellipse cx="66.5" cy="80.5" rx="4.8" ry="5.4"/>
+          <ellipse cx="43.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/><ellipse cx="66.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/>
         </g>
       </svg>
     </button>
