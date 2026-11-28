@@ -522,12 +522,6 @@
 
   setTimeout(() => document.body.classList.remove('boot'), calm.matches ? 0 : 350);
 
-  // keep the line under the name the same as the plain home page's headline
-  getPage('index.html').then((p) => {
-    const h1 = $('.intro h1', p.doc);
-    if (h1) $('#hello-line').textContent = h1.textContent;
-  }).catch(() => {});
-
   const warm = () => ['moodreads.html', 'autoshop.html'].forEach((f) => getPage(f).catch(() => {}));
   if ('requestIdleCallback' in window) window.requestIdleCallback(warm);
   else setTimeout(warm, 600);
