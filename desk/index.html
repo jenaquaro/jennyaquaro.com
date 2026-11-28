@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jenny Aquaro - the fun version</title>
+  <meta name="description" content="Jenny Aquaro is a writer, editor and content strategist. She runs MoodReads, a fantasy romance book app, and builds the AI workflows her content runs on.">
+  <meta property="og:title" content="Jenny Aquaro - the fun version">
+  <meta property="og:description" content="Writer, editor and content strategist. Founder of MoodReads.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#2a1c1a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Borel&family=Klee+One:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body class="boot">
+
+  <!-- Shared art: the hand-drawn wobble, the leaf, the sparkle and the six icons -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wob" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="wob-s" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <path id="leaf" d="M0 0C5-9 17-11 26-1C18 9 6 9 0 0Z"/>
+      <path id="spark" d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/>
+    </defs>
+
+    <symbol id="i-tbr" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 47 55 46 55 57 10 57Z" fill="#8c2f2a"/>
+        <path d="M13 35 53 36 52 46 13 47Z" fill="#7f8d59"/>
+        <path d="M8 25 49 23 50 34 9 36Z" fill="#e6ad52"/>
+        <path d="M19 13 45 9 47 20 21 24Z" fill="#3d5f5d"/>
+        <path d="M47 46v11M19 36v10M43 24v10" fill="none" stroke-width="1.6"/>
+        <path d="M37 34v10l3-3 3 3V34" fill="#b5483c" stroke-width="1.6"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-phone" viewBox="0 0 64 64">
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M22 5h21c3 0 5 2 5 5l1 43c0 3-2 6-5 6H21c-3 0-5-2-5-5l1-44c0-3 2-5 5-5Z" fill="#3b2721" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M21 12h23l1 36H20Z" fill="#f5ecd9"/>
+        <path d="M24 19h15" stroke="#6b5347" stroke-width="2" fill="none"/>
+        <path d="M24 25h17M24 30h10" stroke="#6b5347" stroke-width="2" fill="none" opacity=".45"/>
+        <path d="M23 27.5h19" stroke="#b5483c" stroke-width="1.8" fill="none"/>
+        <path d="M24 37h14" stroke="#c98a1f" stroke-width="2.4" fill="none"/>
+        <path d="M27 43l3 3 6-7" stroke="#5c6a44" stroke-width="2.6" fill="none"/>
+        <circle cx="32.5" cy="54" r="1.8" fill="currentColor"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-marvin" viewBox="0 0 64 64">
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M32 15V8" stroke="currentColor" stroke-width="2.2" fill="none"/>
+        <circle cx="32" cy="6.5" r="3.4" fill="#f4d083" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M13 15h38c4 0 6 2 6 6l1 24c0 4-3 7-7 7H13c-4 0-6-3-6-7l1-24c0-4 2-6 5-6Z" fill="#241715" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M8 24h49" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".7"/>
+        <path d="M17 31l7 5-7 5" stroke="#e6ad52" stroke-width="3" fill="none"/>
+        <path d="M29 42h11" stroke="currentColor" stroke-width="3" fill="none"/>
+        <path d="M20 52l-2 6M44 52l2 6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-notebook" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 9 49 8 50 56 15 57Z" fill="#8c2f2a"/>
+        <path d="M24 18h18v11H24Z" fill="#f5ecd9" stroke-width="1.6"/>
+        <path d="M10 15h9M10 22h9M10 29h9M10 36h9M10 43h9M10 50h9" fill="none"/>
+        <path d="M55 14l5 2-4 34-4 6-2-7Z" fill="#e6ad52" stroke-width="1.8"/>
+      </g>
+      <path d="M28 22h10M28 25.5h6" stroke="#6b5347" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+
+    <symbol id="i-mail" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M7 17 57 16 58 49 7 50Z" fill="#f5ecd9"/>
+        <path d="M7 17 32 36 57 16" fill="#eadcbf"/>
+        <path d="M7 50 25 33M58 49 39 33" fill="none" stroke-width="1.5" opacity=".6"/>
+        <circle cx="32" cy="36" r="5" fill="#8c2f2a"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-resume" viewBox="0 0 64 64">
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 6h27l9 10 1 42H14Z" fill="#f5ecd9" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M42 6l1 10h8" fill="#eadcbf" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M21 24h17" stroke="#2a1a16" stroke-width="2.6" fill="none"/>
+        <path d="M21 32h24M21 38h23M21 44h19M21 50h22" stroke="#6b5347" stroke-width="1.6" fill="none" opacity=".7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="menubar">
+    <button class="mb-name" type="button" data-open="notebook">Jenny Aquaro</button>
+    <nav class="mb-nav" aria-label="Menu bar">
+      <button type="button" data-open="tbr">Work</button>
+      <button type="button" data-open="mail">Contact</button>
+      <a class="mb-ats" href="../index.html">ATS version</a>
+    </nav>
+    <time class="mb-clock" id="clock"></time>
+  </header>
+
+  <main class="desktop" id="desktop">
+
+    <!-- The nook. All decoration, so it is hidden from screen readers. -->
+    <div class="scene" aria-hidden="true">
+      <svg class="glow" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
+        <g filter="url(#wob)">
+          <path class="g1" d="M500 20C760 10 985 190 990 470C995 760 790 985 510 990C230 995 15 790 10 500C5 230 230 30 500 20Z"/>
+          <path class="g2" d="M500 150C690 145 850 280 855 480C860 680 700 840 505 845C310 850 150 700 145 495C140 300 300 155 500 150Z"/>
+          <path class="g3" d="M424 452 318 36 704 28 580 450Z"/>
+          <path class="g3" d="M398 566 318 1000 694 1000 604 568Z"/>
+        </g>
+      </svg>
+
+      <svg class="nook-window" viewBox="0 0 440 560" focusable="false">
+        <g filter="url(#wob)">
+          <path d="M40 500V190C40 90 120 30 220 30C320 30 400 90 400 190V500Z" fill="#1b2c38"/>
+          <!-- moon and stars -->
+          <path d="M292 104C262 112 246 140 254 168C262 196 292 212 320 204C298 200 280 184 276 160C272 138 280 116 292 104Z" fill="#f4e3b5"/>
+          <g fill="#f3e2bf">
+            <use href="#spark" transform="translate(120 150) scale(.9)"/>
+            <use href="#spark" transform="translate(176 92) scale(.55)"/>
+            <use href="#spark" transform="translate(338 262) scale(.7)"/>
+            <use href="#spark" transform="translate(92 268) scale(.5)"/>
+            <circle cx="150" cy="232" r="2.2"/><circle cx="226" cy="158" r="1.8"/><circle cx="352" cy="150" r="2"/>
+            <circle cx="298" cy="300" r="1.8"/><circle cx="74" cy="204" r="1.8"/><circle cx="196" cy="296" r="2"/>
+          </g>
+          <!-- hills, a few pines and one house with its light on -->
+          <path d="M40 420C90 384 150 392 206 410C262 428 330 380 400 400V500H40Z" fill="#142029"/>
+          <path d="M40 456C110 430 170 452 236 448C300 444 350 430 400 446V500H40Z" fill="#0f1920"/>
+          <path d="M96 418l10-34 10 34ZM124 424l8-26 8 26ZM330 398l10-36 10 36ZM356 404l7-24 7 24Z" fill="#0f1920"/>
+          <path d="M160 436v-18l16-12 16 12v18Z" fill="#0f1920"/>
+          <path d="M171 423h9v10h-9Z" fill="#f4d083"/>
+          <!-- muntins and frame -->
+          <path d="M220 34V500M44 212H396M44 356H396" stroke="#8b5a3a" stroke-width="9" fill="none"/>
+          <path d="M40 500V190C40 90 120 30 220 30C320 30 400 90 400 190V500" stroke="#8b5a3a" stroke-width="20" fill="none"/>
+          <path d="M30 500V190C30 84 114 20 220 20C326 20 410 84 410 190V500" class="ln"/>
+          <path d="M50 500V190C50 96 126 40 220 40C314 40 390 96 390 190V496" class="ln ln-thin"/>
+          <!-- sill -->
+          <path d="M8 500H432L434 524H6Z" fill="#a06b44"/>
+          <path d="M8 500H432L434 524H6Z" class="ln"/>
+          <path d="M26 524H414L410 542H30Z" fill="#6a422b"/>
+          <path d="M26 524 30 542H410L414 524" class="ln ln-thin"/>
+          <!-- plant on the sill -->
+          <g class="plant">
+            <path d="M104 456C100 420 88 398 74 372M106 456C110 418 122 396 136 366M105 456C104 426 104 398 108 350M98 458C80 446 62 456 54 478C48 494 52 512 46 532" class="ln ln-stem"/>
+            <g fill="#7f8d59" stroke="#f3e2bf" stroke-width="1.6" stroke-linejoin="round">
+              <use href="#leaf" transform="translate(74 372) rotate(-128) scale(1.05)"/>
+              <use href="#leaf" transform="translate(84 394) rotate(-170)"/>
+              <use href="#leaf" transform="translate(92 412) rotate(-20) scale(.9)"/>
+              <use href="#leaf" transform="translate(136 366) rotate(-62) scale(1.1)"/>
+              <use href="#leaf" transform="translate(126 388) rotate(-12)"/>
+              <use href="#leaf" transform="translate(116 408) rotate(-160) scale(.9)"/>
+              <use href="#leaf" transform="translate(108 350) rotate(-96) scale(1.15)"/>
+              <use href="#leaf" transform="translate(106 384) rotate(-150) scale(.85)"/>
+              <use href="#leaf" transform="translate(106 404) rotate(-30) scale(.85)"/>
+              <use href="#leaf" transform="translate(70 452) rotate(-200) scale(.9)"/>
+              <use href="#leaf" transform="translate(54 478) rotate(160)"/>
+              <use href="#leaf" transform="translate(52 500) rotate(30) scale(.9)"/>
+              <use href="#leaf" transform="translate(46 532) rotate(100) scale(.95)"/>
+            </g>
+            <path d="M76 462H134L128 500H82Z" fill="#b5653f"/>
+            <path d="M76 462H134L128 500H82Z" class="ln"/>
+            <path d="M72 452H138V464H72Z" fill="#c97a4f"/>
+            <path d="M72 452H138V464H72Z" class="ln"/>
+          </g>
+        </g>
+      </svg>
+
+      <svg class="lamp" viewBox="0 0 240 380" focusable="false">
+        <g filter="url(#wob)">
+          <path d="M72 38H168L212 172H28Z" class="shade"/>
+          <path d="M92 58H148L178 156H62Z" class="shade-lit"/>
+          <path d="M72 38H168L212 172H28Z" class="ln"/>
+          <path d="M152 172V214" class="ln ln-thin"/>
+          <circle cx="152" cy="219" r="4.5" fill="#f3e2bf"/>
+          <path d="M112 172H128V192H112Z" fill="#6a422b"/>
+          <path d="M112 172V192M128 172V192" class="ln ln-thin"/>
+          <path d="M120 190C92 192 70 222 70 264C70 312 92 340 120 342C148 340 170 312 170 264C170 222 148 192 120 190Z" fill="#3d5f5d"/>
+          <path d="M120 190C92 192 70 222 70 264C70 312 92 340 120 342C148 340 170 312 170 264C170 222 148 192 120 190Z" class="ln"/>
+          <path d="M92 236C86 252 86 276 92 296" class="ln ln-thin" opacity=".7"/>
+          <path d="M84 342H156L160 358H80Z" fill="#6a422b"/>
+          <path d="M84 342H156L160 358H80Z" class="ln"/>
+        </g>
+      </svg>
+
+      <!-- the desk: a wood top and a front face with grain -->
+      <div class="desk">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+          <rect width="1440" height="120" fill="#6a422b"/>
+          <rect width="1440" height="30" fill="#96623f"/>
+          <g fill="none" stroke="#4d2e1e" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7">
+            <path d="M0 58C180 50 320 66 520 58C760 48 900 68 1130 58C1260 53 1350 60 1440 56" vector-effect="non-scaling-stroke"/>
+            <path d="M0 84C220 92 380 76 640 84C860 91 1040 78 1440 86" vector-effect="non-scaling-stroke"/>
+            <path d="M120 104C300 100 420 108 610 104M860 106C1010 100 1180 110 1360 104" vector-effect="non-scaling-stroke"/>
+          </g>
+          <path d="M0 30C240 27 420 33 720 30C1010 27 1220 32 1440 30" fill="none" stroke="#f3e2bf" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <path d="M0 2C300 4 700 0 1440 3" fill="none" stroke="#f3e2bf" stroke-width="1.5" opacity=".55" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+
+      <!-- a folded blanket and a mug, left end of the desk -->
+      <svg class="blanket" viewBox="0 0 300 150" focusable="false">
+        <g filter="url(#wob-s)">
+          <path d="M14 142C8 120 12 100 30 98H214C232 100 236 122 230 142Z" fill="#7a2824"/>
+          <path d="M20 100C14 80 20 62 38 60H206C224 62 230 82 224 100Z" fill="#8c2f2a"/>
+          <g stroke="#f3e2bf" stroke-width="1.4" fill="none" opacity=".5">
+            <path d="M60 60V100M64 60V100M120 60V100M124 60V100M180 60V100M184 60V100"/>
+            <path d="M18 78H226M18 83H226"/>
+            <path d="M52 98V142M56 98V142M116 98V142M120 98V142M186 98V142M190 98V142"/>
+            <path d="M12 118H232M12 123H232"/>
+          </g>
+          <path d="M20 100C14 80 20 62 38 60H206C224 62 230 82 224 100Z" class="ln"/>
+          <path d="M14 142C8 120 12 100 30 98H214C232 100 236 122 230 142" class="ln"/>
+          <path d="M224 100C232 104 234 112 233 120" class="ln ln-thin"/>
+          <!-- mug -->
+          <path d="M248 96H290L287 132C286 138 282 142 276 142H262C256 142 252 138 251 132Z" fill="#f5ecd9"/>
+          <path d="M248 96H290L287 132C286 138 282 142 276 142H262C256 142 252 138 251 132Z" class="ln ln-ink"/>
+          <path d="M250 110C240 108 236 114 238 122C240 130 246 132 252 130" class="ln"/>
+          <path d="M256 106H282" stroke="#b5483c" stroke-width="3" stroke-linecap="round"/>
+          <g class="steam">
+            <path d="M262 86C256 76 268 70 262 58" class="ln ln-thin"/>
+            <path d="M276 84C270 74 282 66 276 52" class="ln ln-thin"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- the books she's in the middle of, and her glasses -->
+      <svg class="books" viewBox="0 0 220 124" focusable="false">
+        <g filter="url(#wob-s)">
+          <path d="M8 94H202L200 120H10Z" fill="#8c2f2a"/>
+          <path d="M26 70 190 68 192 94H24Z" fill="#7f8d59"/>
+          <path d="M14 46 172 48 174 70 12 70Z" fill="#e6ad52"/>
+          <path d="M150 49v20M158 49v20M40 71v22M172 70v23M30 95v24M38 95v24M176 95v24" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".55"/>
+          <path d="M66 54h58v9H66Z" fill="#f5ecd9" opacity=".85"/>
+          <path d="M82 102h70" stroke="#f3e2bf" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <path d="M8 94H202L200 120H10Z" class="ln"/>
+          <path d="M26 70 190 68 192 94H24Z" class="ln"/>
+          <path d="M14 46 172 48 174 70 12 70Z" class="ln"/>
+          <g class="ln ln-thin">
+            <path d="M62 40C58 28 64 22 76 22C88 22 92 30 90 42Z"/>
+            <path d="M102 42C98 30 104 24 116 24C128 24 132 32 130 44Z"/>
+            <path d="M90 34q6-4 12 1M62 34 46 46M130 37l16 9"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hello">
+      <svg class="hello-sparks" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
+        <g fill="#f4d083" filter="url(#wob-s)">
+          <use href="#spark" transform="translate(458 52) scale(2.3)"/>
+          <use href="#spark" transform="translate(492 104) scale(1)"/>
+          <use href="#spark" transform="translate(34 196) scale(1.3)"/>
+        </g>
+        <path d="M96 252C170 230 250 262 330 240C366 230 400 236 430 228" fill="none" stroke="#e6ad52" stroke-width="5" stroke-linecap="round" filter="url(#wob-s)"/>
+      </svg>
+      <h1 class="hello-name" aria-label="Jenny Aquaro">Jenny</h1>
+      <p class="hello-line" id="hello-line">I write and edit. I also build the systems my content runs on.</p>
+    </div>
+
+    <!-- the one easter egg -->
+    <button class="cat" id="cat" type="button" aria-label="The cat on the windowsill" aria-pressed="false">
+      <svg viewBox="0 0 190 120" aria-hidden="true" focusable="false">
+        <g class="zzz" fill="none" stroke="#f3e2bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 30h9l-9 10h9"/>
+          <path d="M42 14h7l-7 8h7"/>
+          <path d="M55 3h5l-5 6h5"/>
+        </g>
+        <path class="heart" d="M40 30C34 20 22 26 26 36C29 43 36 46 40 50C44 46 51 43 54 36C58 26 46 20 40 30Z" fill="#b5483c" stroke="#f3e2bf" stroke-width="2"/>
+        <g filter="url(#wob-s)">
+          <path class="cat-fur" d="M30 110C16 84 34 50 88 46C136 43 172 62 174 92C175 102 170 108 164 110Z"/>
+          <path class="cat-tail" d="M170 96C172 112 140 117 104 116C82 115 66 113 64 106C63 99 70 98 77 101C100 109 136 108 158 98Z"/>
+          <path class="cat-fur" d="M30 62 27 40 46 50M60 49 74 37 76 59"/>
+          <path class="cat-fur" d="M24 84C22 66 36 54 52 54C68 54 80 66 78 84C76 98 64 106 50 106C36 106 26 98 24 84Z"/>
+          <g fill="none" stroke="#f3e2bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 110C16 84 34 50 88 46C136 43 172 62 174 92C175 102 170 108 164 110"/>
+            <path d="M170 96C172 112 140 117 104 116C82 115 66 113 64 106C63 99 70 98 77 101C100 109 136 108 158 98"/>
+            <path d="M30 62 27 40 46 50M60 49 74 37 76 59"/>
+            <path d="M24 84C22 66 36 54 52 54C68 54 80 66 78 84C76 98 64 106 50 106C36 106 26 98 24 84Z"/>
+            <path d="M49 90l2.5 2.5 2.5-2.5" stroke-width="1.8"/>
+            <path d="M22 88l-12-2M22 93l-11 3M80 88l12-2M80 93l11 3" stroke-width="1.3" opacity=".8"/>
+            <path class="eyes-shut" d="M35 82q5 4 10 0M57 82q5 4 10 0"/>
+          </g>
+          <g class="eyes-open" fill="#f4d083" stroke="#2a1a16" stroke-width="1.4">
+            <ellipse cx="40" cy="81" rx="4.6" ry="5.2"/><ellipse cx="62" cy="81" rx="4.6" ry="5.2"/>
+            <ellipse cx="40" cy="81" rx="1.4" ry="4" fill="#2a1a16" stroke="none"/><ellipse cx="62" cy="81" rx="1.4" ry="4" fill="#2a1a16" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <ul class="icons" id="icons">
+      <li><button type="button" data-open="tbr"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tbr"/></svg><span>TBR stack</span></button></li>
+      <li><button type="button" data-open="phone"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Approval board</span></button></li>
+      <li><button type="button" data-open="marvin"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-marvin"/></svg><span>MARVIN</span></button></li>
+      <li><button type="button" data-open="notebook"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notebook"/></svg><span>Notebook</span></button></li>
+      <li><button type="button" data-open="mail"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Mail</span></button></li>
+      <li><button type="button" data-open="resume"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-resume"/></svg><span>Resume</span></button></li>
+    </ul>
+
+  </main>
+
+  <nav class="dock" aria-label="Dock">
+    <button type="button" data-open="tbr" data-dock="tbr" aria-label="TBR stack"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tbr"/></svg><span class="tip" aria-hidden="true">TBR stack</span></button>
+    <button type="button" data-open="phone" data-dock="phone" aria-label="Approval board"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="tip" aria-hidden="true">Approval board</span></button>
+    <button type="button" data-open="marvin" data-dock="marvin" aria-label="MARVIN"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-marvin"/></svg><span class="tip" aria-hidden="true">MARVIN</span></button>
+    <button type="button" data-open="notebook" data-dock="notebook" aria-label="Notebook"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notebook"/></svg><span class="tip" aria-hidden="true">Notebook</span></button>
+    <button type="button" data-open="mail" data-dock="mail" aria-label="Mail"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="tip" aria-hidden="true">Mail</span></button>
+    <button type="button" data-open="resume" data-dock="resume" aria-label="Resume"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-resume"/></svg><span class="tip" aria-hidden="true">Resume</span></button>
+  </nav>
+
+  <div class="windows" id="windows"></div>
+
+  <noscript>
+    <p class="noscript">The fun version needs JavaScript. <a href="../index.html">Open the ATS version</a></p>
+  </noscript>
+
+  <!-- Window frame -->
+  <template id="t-frame">
+    <section class="win" role="dialog" tabindex="-1">
+      <header class="win-bar" tabindex="0">
+        <div class="lights">
+          <button type="button" class="light l-close" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <button type="button" class="light l-min" aria-label="Minimize"><span aria-hidden="true">&minus;</span></button>
+          <button type="button" class="light l-zoom" aria-label="Zoom"><span aria-hidden="true">+</span></button>
+        </div>
+        <h2 class="win-title"></h2>
+      </header>
+      <div class="win-body"></div>
+    </section>
+  </template>
+
+  <!-- TBR stack: two books, each opens its case study -->
+  <template id="t-tbr">
+    <div class="shelf">
+      <button type="button" class="book book-moodreads" data-open="moodreads">
+        <svg class="book-art" viewBox="0 0 80 60" aria-hidden="true" focusable="false">
+          <path d="M44 8C30 12 22 26 26 40C30 53 44 60 57 56C46 54 38 46 36 35C34 24 38 14 44 8Z" fill="#f4e3b5"/>
+          <g fill="#f4e3b5"><use href="#spark" transform="translate(62 18) scale(.8)"/><use href="#spark" transform="translate(12 30) scale(.5)"/><use href="#spark" transform="translate(68 42) scale(.45)"/></g>
+        </svg>
+        <span class="book-title">MoodReads</span>
+        <span class="book-dek" data-dek="moodreads.html"></span>
+      </button>
+      <button type="button" class="book book-autoshop" data-open="autoshop">
+        <svg class="book-art" viewBox="0 0 80 60" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#f5ecd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 46 46 18"/>
+            <path d="M46 18C42 10 48 2 57 4L51 11 55 16 63 11C65 20 57 26 49 22"/>
+            <path d="M18 46C22 50 20 56 14 56C8 56 6 50 10 46C13 43 16 44 18 46Z"/>
+          </g>
+        </svg>
+        <span class="book-title">Autoshop Solutions</span>
+        <span class="book-dek" data-dek="autoshop.html"></span>
+      </button>
+      <div class="shelf-plank" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <!-- Approval board: a made-up example of the loop -->
+  <template id="t-phone">
+    <div class="board-wrap">
+      <div class="handset">
+        <div class="handset-top" aria-hidden="true"></div>
+        <div class="board" data-step="0">
+          <p class="board-tag">Example - made up to show the loop</p>
+          <div class="board-card card-draft">
+            <h3>Draft</h3>
+            <p class="draft-line">This isn't just a romance - it's a journey you won't forget.</p>
+            <div class="board-actions" aria-hidden="true">
+              <span class="act act-approve">Approve</span>
+              <span class="act act-rewrite">Rewrite</span>
+            </div>
+          </div>
+          <div class="board-card card-edit">
+            <h3>My edit</h3>
+            <p>It's enemies to lovers and the slow burn pays off.</p>
+          </div>
+          <div class="board-card card-rule">
+            <h3>This edit becomes a rule</h3>
+            <p>Say what the book is. No "isn't just X, it's Y."</p>
+          </div>
+          <button type="button" class="board-replay">Play it again</button>
+        </div>
+      </div>
+      <div class="board-note" data-from="moodreads.html" data-pick="ol.steps li:nth-child(5), ol.steps + p"></div>
+    </div>
+  </template>
+
+  <!-- MARVIN: an illustration of the supervisor and four seats -->
+  <template id="t-marvin">
+    <div class="term">
+      <p class="term-tag">An illustration. The activity here is made up.</p>
+      <ul class="seats">
+        <li data-seat="research"><svg class="seat-lamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8l4 10H4Z"/><path d="M12 13v7M8 21h8" fill="none"/></svg><b>research</b><span class="seat-status"></span></li>
+        <li data-seat="drafting"><svg class="seat-lamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8l4 10H4Z"/><path d="M12 13v7M8 21h8" fill="none"/></svg><b>drafting</b><span class="seat-status"></span></li>
+        <li data-seat="editing"><svg class="seat-lamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8l4 10H4Z"/><path d="M12 13v7M8 21h8" fill="none"/></svg><b>editing</b><span class="seat-status"></span></li>
+        <li data-seat="review"><svg class="seat-lamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8l4 10H4Z"/><path d="M12 13v7M8 21h8" fill="none"/></svg><b>review</b><span class="seat-status"></span></li>
+      </ul>
+      <div class="term-log" aria-live="off"></div>
+      <p class="term-decision" hidden><button type="button" data-open="phone">Open the approval board</button></p>
+      <div class="term-note" data-from="moodreads.html" data-pick="ol.steps li:nth-child(6)"></div>
+    </div>
+  </template>
+
+  <!-- Resume: a sheet of paper that points at the plain site -->
+  <template id="t-resume">
+    <div class="sheet">
+      <p class="sheet-name">Jenny Aquaro</p>
+      <p class="sheet-role" data-meta="og:description">Writer, editor and content strategist. Founder of MoodReads.</p>
+      <p class="sheet-body">The ATS version of this site has my work history and both case studies as plain pages.</p>
+      <p><a class="sheet-link" href="../index.html">Open the ATS version</a></p>
+    </div>
+  </template>
+
+  <script src="desk.js"></script>
+</body>
+</html>
