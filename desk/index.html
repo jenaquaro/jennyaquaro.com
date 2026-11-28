@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Borel&family=Parisienne&family=Klee+One:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="desk.css?v=2">
 </head>
 <body class="boot">
 
@@ -21,8 +21,8 @@
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <g id="leaf">
-        <path d="M0 0C5-9 17-11 26-1C18 9 6 9 0 0Z" vector-effect="non-scaling-stroke"/>
-        <path d="M3 0C10-2 17-2 22-1" fill="none" stroke-width="1" opacity=".7" vector-effect="non-scaling-stroke"/>
+        <path d="M0 0C5-9 17-11 26-1C18 9 6 9 0 0Z"/>
+        <path d="M3 0C10-2 17-2 22-1" fill="none" opacity=".7"/>
       </g>
       <path id="spark" d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/>
     </defs>
@@ -107,25 +107,25 @@
 
     <!-- The nook. All decoration, so it is hidden from screen readers. -->
     <div class="scene" aria-hidden="true">
-      <svg class="glow" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <div class="glow"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
         <path class="g1" d="M500 20C760 10 985 190 990 470C995 760 790 985 510 990C230 995 15 790 10 500C5 230 230 30 500 20Z"/>
         <path class="g2" d="M500 150C690 145 850 280 855 480C860 680 700 840 505 845C310 850 150 700 145 495C140 300 300 155 500 150Z"/>
         <!-- the two cones start at the rims of the shade -->
         <path class="g3" d="M458 456 326 34 694 26 542 456Z"/>
         <path class="g3" d="M419 558 320 1000 692 1000 581 558Z"/>
-      </svg>
+      </svg></div>
 
       <svg class="nook-window" viewBox="0 0 440 560" focusable="false">
         <path d="M44 500V192C44 94 122 34 220 34C318 34 396 94 396 192V500Z" fill="#1b2c38"/>
         <!-- moon and stars -->
         <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
-        <g fill="#f3e2bf">
-          <use href="#spark" transform="translate(120 150) scale(.9)"/>
-          <use href="#spark" transform="translate(176 92) scale(.55)"/>
-          <use href="#spark" transform="translate(338 262) scale(.7)"/>
-          <use href="#spark" transform="translate(92 268) scale(.5)"/>
-          <circle cx="150" cy="238" r="2.2"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2"/>
-          <circle cx="298" cy="306" r="1.8"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
+        <g fill="#f3e2bf" class="stars">
+          <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
+          <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
+          <use href="#spark" transform="translate(338 262) scale(.7)" class="tw tw-c"/>
+          <use href="#spark" transform="translate(92 268) scale(.5)" class="tw tw-d"/>
+          <circle cx="150" cy="238" r="2.2" class="tw tw-c"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2" class="tw tw-d"/>
+          <circle cx="298" cy="306" r="1.8" class="tw tw-b"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
         </g>
         <!-- hills, a few pines and one house with its light on -->
         <path d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#142029"/>
@@ -133,68 +133,95 @@
         <path d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0f1920"/>
         <path d="M159 438v-19l17-13 17 13v19Z" fill="#0f1920"/>
         <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
-        <!-- muntins: a wide line in the pen color under a narrower one in wood -->
-        <g fill="none">
-          <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" stroke="#f3e2bf" stroke-width="12.6"/>
-          <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" stroke="#8b5a3a" stroke-width="7.6"/>
-        </g>
         <!-- frame: one ring, so the fill and its outline can't drift apart -->
-        <path d="M30 504V191C31 85 113 21 220 20C327 20 409 86 410 190V504ZM50 504V192C50 98 125 41 220 40C315 40 390 96 390 191V504Z" fill="#8b5a3a" fill-rule="evenodd" class="ol"/>
+        <path d="M30 504V191C31 85 113 21 220 20C327 20 409 86 410 190V504ZM50 504V192C50 98 125 41 220 40C315 40 390 96 390 191V504Z" fill="#8b5a3a" fill-rule="evenodd" class="ol" stroke="#f3e2bf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- sill -->
-        <path d="M26 523H414L410 542H30Z" fill="#6a422b" class="ol ol-thin"/>
-        <path d="M8 500 432 499 434 524H6Z" fill="#a06b44" class="ol"/>
-        <!-- plant on the sill -->
-        <g class="plant">
-          <path d="M104 456C100 420 88 398 74 372M106 456C110 418 122 396 136 366M105 456C104 426 104 398 108 350M98 458C80 446 62 456 54 478C48 494 52 512 46 532" class="ln ln-stem"/>
-          <g fill="#7f8d59" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-            <use href="#leaf" transform="translate(74 372) rotate(-128) scale(1.05)"/>
-            <use href="#leaf" transform="translate(84 394) rotate(-170)"/>
-            <use href="#leaf" transform="translate(92 412) rotate(-20) scale(.9)"/>
-            <use href="#leaf" transform="translate(136 366) rotate(-62) scale(1.1)"/>
-            <use href="#leaf" transform="translate(126 388) rotate(-12)"/>
-            <use href="#leaf" transform="translate(116 408) rotate(-160) scale(.9)"/>
-            <use href="#leaf" transform="translate(108 350) rotate(-96) scale(1.15)"/>
-            <use href="#leaf" transform="translate(106 384) rotate(-150) scale(.85)"/>
-            <use href="#leaf" transform="translate(106 404) rotate(-30) scale(.85)"/>
-            <use href="#leaf" transform="translate(70 452) rotate(-200) scale(.9)"/>
-            <use href="#leaf" transform="translate(54 478) rotate(160)"/>
-            <use href="#leaf" transform="translate(52 500) rotate(30) scale(.9)"/>
-            <use href="#leaf" transform="translate(46 532) rotate(100) scale(.95)"/>
-          </g>
-          <path d="M77 462H133L127 500H83Z" fill="#b5653f" class="ol"/>
-          <path d="M72 452 138 451.5 138 464H72Z" fill="#c97a4f" class="ol"/>
-        </g>
+        <path d="M26 523H414L410 542H30Z" fill="#6a422b" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.72" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M8 500 432 499 434 524H6Z" fill="#a06b44" class="ol" stroke="#f3e2bf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <!-- a shelf with a pothos trailing off it -->
+      <svg class="shelf-plant" viewBox="0 0 220 250" focusable="false">
+        <path d="M38 90V110C50 110 58 102 58 90ZM182 90V110C170 110 162 102 162 90Z" fill="#6a422b" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M20 30H34V78H20Z" fill="#8c2f2a" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M34 39H46V78H34Z" fill="#3d5f5d" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M50 78 59 36 71 38.5 62 78Z" fill="#e6ad52" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M22.5 40h9M22.5 68h9M36.5 48h7" class="ln ln-thin" opacity=".7" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M136 50H180L175 78H141Z" fill="#f5ecd9" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M138.5 62H177.5" stroke="#b5483c" stroke-width="3.2" fill="none"/>
+        <path d="M132 42H184V51H132Z" fill="#f5ecd9" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M6 78H214L211 90H9Z" fill="#a06b44" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M146 46C124 52 120 76 123 104M123 104C126 134 110 154 115 196M168 46C190 54 191 84 186 114M186 114C181 146 193 170 187 226M158 46C162 66 152 96 156 134" class="ln ln-stem" fill="none" stroke="#9aa46f" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M126.2 63.8C132.1 70 125 76.4 118.4 73.6C114.1 71.7 110.5 70.5 108.3 70.1C109.7 68.4 111.8 65.2 114 61C117.4 54.7 126.9 55.3 126.2 63.8Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M124.4 64.4L111.9 68.8" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M122.6 99.8C124.6 91.6 133.8 93.9 135.1 100.9C135.9 105.6 136.9 109.3 137.7 111.3C135.5 111.1 131.7 111.1 127 111.6C119.9 112.2 115.2 104 122.6 99.8Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M124.1 101L134.7 109" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M121.6 129.2C128.7 134 123.2 141.7 116.2 140.5C111.5 139.5 107.7 139.2 105.5 139.2C106.5 137.2 107.9 133.7 109.1 129.1C111.1 122.2 120.4 120.7 121.6 129.2Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M120 130.2L108.7 137.2" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M116.2 155.9C120.2 148.4 128.5 153 128.1 160.1C127.6 164.8 127.7 168.6 127.9 170.8C125.9 170 122.2 169.1 117.5 168.4C110.5 167.2 108 158 116.2 155.9Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M117.4 157.4L125.6 167.8" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M115 196C122.3 191.3 127.1 200.5 123.1 206.9C120.3 211 118.4 214.6 117.5 216.9C116.1 214.9 113.4 211.8 109.7 208.5C104.3 203.2 106.8 193.2 115 196Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M115.2 198.1L117 212.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M187.1 71.8C188.2 63.3 197.6 64.7 199.7 71.5C200.9 76 202.4 79.6 203.4 81.5C201.2 81.5 197.4 81.9 192.8 83C185.8 84.3 180.2 76.7 187.1 71.8Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M188.8 72.7L200.2 79.6" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M186.7 109.5C193.9 114.1 188.6 122 181.6 121C176.9 120.2 173.1 119.9 170.9 120C171.8 118 173.1 114.4 174.1 109.8C175.9 102.9 185.2 101.1 186.7 109.5Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M185.1 110.6L174.1 117.9" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M184.8 134.4C187.3 126.2 196.3 129.1 197.3 136.2C197.7 140.9 198.5 144.6 199.2 146.7C197 146.4 193.2 146.1 188.5 146.4C181.4 146.6 177.1 138.1 184.8 134.4Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M186.2 135.6L196.4 144.3" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M186.7 159C194.7 161.7 191.6 170.6 184.5 171.4C179.7 171.7 176 172.4 173.9 173C174.3 170.8 174.6 167 174.5 162.3C174.6 155.2 183.2 151.2 186.7 159Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M185.4 160.4L176.4 170.2" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M188.6 188.1C191.1 180 200.2 182.9 201.1 189.9C201.6 194.7 202.4 198.4 203.1 200.5C200.9 200.1 197.1 199.9 192.3 200.1C185.2 200.3 181 191.8 188.6 188.1Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.1 189.3L200.2 198" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M187 226C195.1 223.1 197.8 233.1 192.4 238.4C188.8 241.8 186.1 244.9 184.8 246.9C183.8 244.7 181.9 241.1 179.1 237C175 230.6 179.7 221.4 187 226Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M186.8 228.1L185.2 242.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M157.9 74.7C165.2 78.9 160.4 87.1 153.3 86.4C148.6 85.8 144.8 85.7 142.6 85.9C143.4 83.9 144.5 80.2 145.3 75.6C146.8 68.6 156 66.4 157.9 74.7Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M156.3 75.8L145.6 83.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M155.4 102C158.5 94.1 167.3 97.7 167.7 104.8C167.8 109.6 168.3 113.4 168.8 115.5C166.6 115 162.9 114.4 158.1 114.3C151 113.9 147.5 105.1 155.4 102Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M156.8 103.4L166.1 112.8" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M156 134C163.4 129.4 168 138.6 163.9 145C161.1 149.1 159.1 152.7 158.2 154.9C156.8 152.9 154.2 149.8 150.5 146.4C145.2 141 147.9 131.1 156 134Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M156.2 136.1L157.8 150.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M148 44C149.6 52.7 140.3 54.7 136.1 48.7C133.5 44.6 131 41.6 129.4 40C131.5 39.3 135 37.5 139.1 34.9C145.3 31.1 153 36.7 148 44Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.1 43.6L133.1 40.8" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M166 44C161 36.7 168.7 31.1 174.9 34.9C179 37.5 182.5 39.3 184.6 40C183 41.6 180.5 44.6 177.9 48.7C173.7 54.7 164.4 52.7 166 44Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M167.9 43.6L180.9 40.8" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M150 44C147 52.5 137.4 48.6 136.6 40.9C136.3 35.8 135.6 31.7 134.9 29.4C137.2 30 141.3 30.6 146.4 30.8C154.1 31.3 158.4 40.7 150 44Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M148.5 42.5L137.9 32.3" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M164 44C155.6 40.7 159.9 31.3 167.6 30.8C172.7 30.6 176.8 30 179.1 29.4C178.4 31.7 177.7 35.8 177.4 40.9C176.6 48.6 167 52.5 164 44Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M165.5 42.5L176.1 32.3" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M154 44C147.2 50.1 140.7 41.4 143.8 34.1C146 29.3 147.4 25.3 147.9 22.9C149.7 24.6 153 27.4 157.4 30.2C163.9 34.8 162.9 45.6 154 44Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M153.4 41.9L149.1 27.1" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M160 44C151.1 45.6 150.1 34.8 156.6 30.2C161 27.4 164.3 24.6 166.1 22.9C166.6 25.3 168 29.3 170.2 34.1C173.3 41.4 166.8 50.1 160 44Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/><path d="M160.6 41.9L164.9 27.1" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <!-- a tall plant in the corner, growing up from behind the desk -->
+      <svg class="tall-plant" viewBox="0 0 200 440" focusable="false">
+        <path d="M96 440C92 350 62 260 50 168M100 440C108 330 120 210 122 104M104 440C118 370 146 318 162 262M92 440C80 398 56 368 38 344" class="ln ln-stem" fill="none" stroke="#9aa46f" stroke-width="2.12" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M64.3 380.6C45 399.3 19.1 390.1 8.7 373.6C22.9 360.1 50.3 357.7 64.3 380.6Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.7 379.9L19.9 375" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M38 344C4.4 342.9 -9.9 311.7 -4 288C20.4 289 46.4 311.4 38 344Z" fill="#5c6a44" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.8 338.4L4.4 299.2" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M78.8 318.3C72.4 290.2 95.2 271.6 116.1 271.3C120.6 291.7 107.6 318.2 78.8 318.3Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 313.6L108.7 280.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M63.3 244.9C35 256.8 11.2 236.3 7.1 214.4C27.7 205.9 57.9 214.6 63.3 244.9Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.7 241.8L18.3 220.5" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M50 168C17.1 148.1 20.5 108.9 39.7 88.7C63.3 103.3 76.6 140.3 50 168Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 160.1L41.7 104.5" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M111.2 297.9C81.6 301.5 64.9 276 66.9 254.5C88.4 252.1 114.2 268.3 111.2 297.9Z" fill="#5c6a44" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M106.7 293.5L75.8 263.2" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M116.2 229.6C117.5 197.9 147.2 184.8 169.4 190.6C168.2 213.6 146.7 237.9 116.2 229.6Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M121.5 225.7L158.8 198.4" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M120 162.5C88.7 167.2 70.1 140.7 71.5 117.7C94.3 114.5 122.2 130.8 120 162.5Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M115.2 158L81.2 126.7" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M122 104C89.5 77 99.5 34.9 123.7 16C147.1 35.8 155.5 78.2 122 104Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M122.2 95.2L123.3 33.6" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M132.2 345.8C104.8 341.3 96.3 314.1 103.7 295.3C123.6 298.7 142.6 319.9 132.2 345.8Z" fill="#5c6a44" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M129.4 340.7L109.4 305.4" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M151.2 295.3C159.9 268.9 188.1 264.9 205.6 275.1C199 294.3 175 309.6 151.2 295.3Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M156.6 293.3L194.7 279.2" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M162 262C140.9 232.2 158.6 199.4 182.9 188.9C198 210.6 195.7 247.9 162 262Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/><path d="M164.1 254.7L178.7 203.5" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.59" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
 
       <svg class="lamp" viewBox="0 0 240 380" focusable="false">
         <!-- pull chain: beads hanging from inside the shade, well clear of the neck -->
-        <path d="M183 172V208" class="chain"/>
-        <path d="M183 211C179.6 215 179.4 220.5 183 221.5C186.6 220.5 186.4 215 183 211Z" fill="#f4d083" class="ol ol-thin"/>
-        <path d="M86 341H154L161 358H79Z" fill="#6a422b" class="ol"/>
-        <path d="M114 170V202H126V170" fill="#6a422b" class="ol ol-thin"/>
-        <path d="M120 204C99 204 73 232 71 272C69 314 92 343 120 343C148 343 171 314 169 272C167 232 141 204 120 204Z" fill="#3d5f5d" class="ol"/>
-        <path d="M105 197C111 194.5 129 194.5 135 197L133 208.5H107Z" fill="#96623f" class="ol"/>
-        <path d="M91 242C85 258 84.5 280 90 300" class="ln ln-thin" opacity=".6"/>
+        <g class="pull">
+          <g fill="#f3e2bf"><circle cx="183" cy="176" r="1.3"/><circle cx="183" cy="181.2" r="1.3"/><circle cx="183" cy="186.4" r="1.3"/><circle cx="183" cy="191.6" r="1.3"/><circle cx="183" cy="196.8" r="1.3"/><circle cx="183" cy="202" r="1.3"/><circle cx="183" cy="207.2" r="1.3"/></g>
+          <path d="M183 211C179.6 215 179.4 220.5 183 221.5C186.6 220.5 186.4 215 183 211Z" fill="#f4d083" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <path d="M86 341H154L161 358H79Z" fill="#6a422b" class="ol" stroke="#f3e2bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M114 170V202H126V170" fill="#6a422b" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M120 204C99 204 73 232 71 272C69 314 92 343 120 343C148 343 171 314 169 272C167 232 141 204 120 204Z" fill="#3d5f5d" class="ol" stroke="#f3e2bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M105 197C111 194.5 129 194.5 135 197L133 208.5H107Z" fill="#96623f" class="ol" stroke="#f3e2bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M91 242C85 258 84.5 280 90 300" class="ln ln-thin" opacity=".6" fill="none" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M72 38C100 35.5 140 35.5 168 38L212 170C160 178.5 80 178.5 28 170Z" class="shade"/>
         <g class="shade-lit">
           <path d="M68 50C100 47.5 140 47.5 172 50L207.5 156.5C160 165 80 165 32.5 156.5Z"/>
-          <path d="M90 49 69.5 162M120 48V164.5M150 49 170.5 162" fill="none" stroke="#e6ad52" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          <path d="M90 49 69.5 162M120 48V164.5M150 49 170.5 162" fill="none" stroke="#e6ad52" stroke-width="1.5"/>
         </g>
-        <path d="M72 38C100 35.5 140 35.5 168 38L212 170C160 178.5 80 178.5 28 170Z" class="ln"/>
+        <path d="M72 38C100 35.5 140 35.5 168 38L212 170C160 178.5 80 178.5 28 170Z" class="ln" fill="none" stroke="#f3e2bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
 
       <!-- the desk: a wood top and a front face with grain -->
       <div class="desk">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
-          <rect width="1440" height="120" fill="#6a422b"/>
-          <rect width="1440" height="30" fill="#96623f"/>
+        <svg width="100%" height="100%" focusable="false">
+          <rect width="100%" height="100%" fill="#6a422b"/>
+          <rect width="100%" height="25%" fill="#96623f"/>
           <g fill="none" stroke="#4d2e1e" stroke-width="2" opacity=".7">
-            <path d="M0 58C180 50 320 66 520 58C760 48 900 68 1130 58C1260 53 1350 60 1440 56" vector-effect="non-scaling-stroke"/>
-            <path d="M0 84C220 92 380 76 640 84C860 91 1040 78 1440 86" vector-effect="non-scaling-stroke"/>
-            <path d="M120 104C300 100 420 108 610 104M860 106C1010 100 1180 110 1360 104" vector-effect="non-scaling-stroke"/>
+            <svg y="48%" overflow="visible"><path d="M-20 -2.4C94.9 -2.4 94.9 -1.2 209.9 -1.2C327.8 -1.2 327.8 1.1 445.7 1.1C536.9 1.1 536.9 -4.4 628.2 -4.4C757.6 -4.4 757.6 -2.2 887.1 -2.2C986.7 -2.2 986.7 4.5 1086.3 4.5C1197.5 4.5 1197.5 3 1308.8 3C1420.4 3 1420.4 1.3 1532 1.3C1627.4 1.3 1627.4 1.2 1722.9 1.2C1853.9 1.2 1853.9 0.2 1984.8 0.2C2109.5 0.2 2109.5 1.5 2234.2 1.5C2325.4 1.5 2325.4 2.3 2416.5 2.3C2533.8 2.3 2533.8 -1.8 2651.1 -1.8C2740.6 -1.8 2740.6 3.3 2830.1 3.3C2941.5 3.3 2941.5 2 3052.9 2C3184.4 2 3184.4 1.9 3315.9 1.9C3449.5 1.9 3449.5 -0.9 3583.1 -0.9C3710.8 -0.9 3710.8 -0.5 3838.4 -0.5C3972.7 -0.5 3972.7 3.4 4107 3.4C4199.9 3.4 4199.9 -3.3 4292.7 -3.3"/></svg>
+            <svg y="71%" overflow="visible"><path d="M-20 -2.1C115.8 -2.1 115.8 -1 251.7 -1C391 -1 391 1 530.3 1C638.2 1 638.2 -3.9 746 -3.9C899 -3.9 899 -1.9 1052 -1.9C1169.7 -1.9 1169.7 4 1287.4 4C1418.9 4 1418.9 2.7 1550.4 2.7C1682.3 2.7 1682.3 1.1 1814.2 1.1C1927 1.1 1927 1.1 2039.8 1.1C2194.6 1.1 2194.6 0.2 2349.3 0.2C2496.7 0.2 2496.7 1.4 2644.1 1.4C2751.8 1.4 2751.8 2.1 2859.6 2.1C2998.1 2.1 2998.1 -1.6 3136.7 -1.6C3242.5 -1.6 3242.5 2.9 3348.3 2.9C3480 2.9 3480 1.8 3611.7 1.8C3767.1 1.8 3767.1 1.7 3922.5 1.7C4080.4 1.7 4080.4 -0.8 4238.2 -0.8"/></svg>
+            <svg y="88%" overflow="visible"><path d="M-20 -2.4C94.9 -2.4 94.9 -1.2 209.9 -1.2C327.8 -1.2 327.8 1.1 445.7 1.1C536.9 1.1 536.9 -4.4 628.2 -4.4C757.6 -4.4 757.6 -2.2 887.1 -2.2C986.7 -2.2 986.7 4.5 1086.3 4.5C1197.5 4.5 1197.5 3 1308.8 3C1420.4 3 1420.4 1.3 1532 1.3C1627.4 1.3 1627.4 1.2 1722.9 1.2C1853.9 1.2 1853.9 0.2 1984.8 0.2C2109.5 0.2 2109.5 1.5 2234.2 1.5C2325.4 1.5 2325.4 2.3 2416.5 2.3C2533.8 2.3 2533.8 -1.8 2651.1 -1.8C2740.6 -1.8 2740.6 3.3 2830.1 3.3C2941.5 3.3 2941.5 2 3052.9 2C3184.4 2 3184.4 1.9 3315.9 1.9C3449.5 1.9 3449.5 -0.9 3583.1 -0.9C3710.8 -0.9 3710.8 -0.5 3838.4 -0.5C3972.7 -0.5 3972.7 3.4 4107 3.4C4199.9 3.4 4199.9 -3.3 4292.7 -3.3" transform="translate(-700 0)" stroke-dasharray="520 260 610 330"/></svg>
           </g>
-          <path d="M0 30C240 27 420 33 720 30C1010 27 1220 32 1440 30" fill="none" stroke="#f3e2bf" stroke-width="2.25" vector-effect="non-scaling-stroke"/>
-          <path d="M0 2C300 4 700 0 1440 3" fill="none" stroke="#f3e2bf" stroke-width="1.5" opacity=".55" vector-effect="non-scaling-stroke"/>
+          <svg y="25%" overflow="visible"><path d="M-20 -0.8C136.7 -0.8 136.7 -0.4 293.5 -0.4C454.2 -0.4 454.2 0.4 615 0.4C739.4 0.4 739.4 -1.6 863.8 -1.6C1040.4 -1.6 1040.4 -0.8 1216.9 -0.8C1352.7 -0.8 1352.7 1.6 1488.5 1.6C1640.3 1.6 1640.3 1.1 1792 1.1C1944.2 1.1 1944.2 0.4 2096.3 0.4C2226.5 0.4 2226.5 0.4 2356.7 0.4C2535.3 0.4 2535.3 0.1 2713.9 0.1C2883.9 0.1 2883.9 0.5 3053.9 0.5C3178.2 0.5 3178.2 0.8 3302.6 0.8C3462.5 0.8 3462.5 -0.6 3622.4 -0.6C3744.5 -0.6 3744.5 1.2 3866.6 1.2C4018.5 1.2 4018.5 0.7 4170.4 0.7" fill="none" stroke="#f3e2bf" stroke-width="2.25"/></svg>
+          <svg y="2" overflow="visible"><path d="M-20 -0.6C199.4 -0.6 199.4 -0.3 418.9 -0.3C643.9 -0.3 643.9 0.3 869 0.3C1043.2 0.3 1043.2 -1.2 1217.4 -1.2C1464.5 -1.2 1464.5 -0.6 1711.7 -0.6C1901.8 -0.6 1901.8 1.2 2092 1.2C2304.4 1.2 2304.4 0.8 2516.8 0.8C2729.9 0.8 2729.9 0.3 2942.9 0.3C3125.1 0.3 3125.1 0.3 3307.3 0.3C3557.4 0.3 3557.4 0.1 3807.4 0.1C4045.4 0.1 4045.4 0.4 4283.5 0.4" fill="none" stroke="#f3e2bf" stroke-width="1.5" opacity=".55"/></svg>
         </svg>
       </div>
 
@@ -205,7 +232,7 @@
           <clipPath id="fold-low"><path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z"/></clipPath>
         </defs>
         <!-- fringe on the cut ends -->
-        <path d="M24 77l-8-1.5M22.5 83.5l-8 .5M22 95l-8-1M23 101l-7.5 1.5M16 113l-8-1.5M14.5 119.5l-8 .5M14 131l-8-1M15 137l-7.5 1.5" class="ln ln-thin"/>
+        <path d="M24 77l-8-1.5M22.5 83.5l-8 .5M22 95l-8-1M23 101l-7.5 1.5M16 113l-8-1.5M14.5 119.5l-8 .5M14 131l-8-1M15 137l-7.5 1.5" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.83" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z" fill="#7a2824"/>
         <g clip-path="url(#fold-low)" fill="none">
           <path d="M51 100V146M115 100V146M179 100V146" stroke="#5f1d1a" stroke-width="9"/>
@@ -216,39 +243,108 @@
           <path d="M67 66V110M129 66V110M191 66V110" stroke="#6f2420" stroke-width="9"/>
           <path d="M62 66V110M72 66V110M124 66V110M134 66V110M186 66V110M196 66V110M16 78H228M16 82.5H228" stroke="#f3e2bf" stroke-width="1.3" opacity=".5"/>
         </g>
-        <path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z" class="ln"/>
-        <path d="M24 106C21 96 21 82 26 71H198C214 71 223 78 223 88.5C223 99 214 106 198 106Z" class="ln"/>
+        <path d="M16 142C13 131 13 117 17 106H206C222 106 232 113 232 124C232 135 222 142 206 142Z" class="ln" fill="none" stroke="#f3e2bf" stroke-width="2.44" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M24 106C21 96 21 82 26 71H198C214 71 223 78 223 88.5C223 99 214 106 198 106Z" class="ln" fill="none" stroke="#f3e2bf" stroke-width="2.44" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- the crease between the two layers of each fold -->
-        <path d="M22 89C80 88 150 90 203 89M14.5 124.5C80 123.5 160 125.5 212 124.5" class="ln ln-thin"/>
+        <path d="M22 89C80 88 150 90 203 89M14.5 124.5C80 123.5 160 125.5 212 124.5" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.83" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- mug, handle on the far side from the blanket -->
         <path d="M277 107C289 105 293.5 113 291.5 121C289.5 129 283 132 275.5 130" fill="none" stroke="#f5ecd9" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M240 98H278L275.5 131C275 138 270.5 142 264 142H254C247.5 142 243 138 242.5 131Z" fill="#f5ecd9" class="ol"/>
+        <path d="M240 98H278L275.5 131C275 138 270.5 142 264 142H254C247.5 142 243 138 242.5 131Z" fill="#f5ecd9" class="ol" stroke="#f3e2bf" stroke-width="2.44" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M242 108.5H276.5" stroke="#b5483c" stroke-width="3.2" fill="none"/>
         <g class="steam">
-          <path d="M252 88C246 78 258 72 252 60" class="ln ln-thin"/>
-          <path d="M266 86C260 76 272 68 266 54" class="ln ln-thin"/>
+          <path d="M252 88C246 78 258 72 252 60" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.83" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M266 86C260 76 272 68 266 54" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.83" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
       </svg>
 
       <!-- the books she's in the middle of, and her glasses -->
       <svg class="books" viewBox="0 0 220 124" focusable="false">
-        <path d="M8 96.5 203 96 202 120H9.5Z" fill="#8c2f2a" class="ol"/>
+        <path d="M8 96.5 203 96 202 120H9.5Z" fill="#8c2f2a" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M28 98v20.5M34.5 98v20.5M181 98v20.5" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".5"/>
         <path d="M86 108.5h58" fill="none" stroke="#f3e2bf" stroke-width="3" stroke-linecap="round" opacity=".85"/>
         <!-- the middle book faces the other way, so its pages and ribbon show -->
-        <path d="M22 72.5 191 72 192 96H23Z" fill="#7f8d59" class="ol"/>
+        <path d="M22 72.5 191 72 192 96H23Z" fill="#7f8d59" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M24 77.5H184.5C182 82 182 86.5 184.5 91H24Z" fill="#eadcbf"/>
         <path d="M24 82H182.5M24 86.5H182.5" fill="none" stroke="#b9a37e" stroke-width="1"/>
-        <path d="M144 90.5V107l4.5-4 4.5 4V90.5Z" fill="#3d5f5d" class="ol ol-thin"/>
-        <path d="M15 48 172 49 174 72 13 72.5Z" fill="#e6ad52" class="ol"/>
+        <path d="M144 90.5V107l4.5-4 4.5 4V90.5Z" fill="#3d5f5d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M15 48 172 49 174 72 13 72.5Z" fill="#e6ad52" class="ol" stroke="#f3e2bf" stroke-width="2.36" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M150 50.5v20M157 50.5v20" fill="none" stroke="#2a1a16" stroke-width="1.6" opacity=".5"/>
         <path d="M64 55.5h58v9.5H64Z" fill="#f5ecd9" opacity=".9"/>
         <!-- glasses -->
-        <path d="M66.5 34 52 47.5M132.5 34 148 48M95 34C98 31 101 31 104 34" class="ln ln-thin"/>
-        <path d="M66 36C66 28.5 72 25 81 25C90 25 95 29 95 36C95 44 89 48 80 48C71 48 66 44 66 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin"/>
-        <path d="M104 36C104 29 109 25 118 25C127 25 133 28.5 133 36C133 44 128 48 119 48C110 48 104 44 104 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin"/>
+        <path d="M66.5 34 52 47.5M132.5 34 148 48M95 34C98 31 101 31 104 34" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M66 36C66 28.5 72 25 81 25C90 25 95 29 95 36C95 44 89 48 80 48C71 48 66 44 66 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M104 36C104 29 109 25 118 25C127 25 133 28.5 133 36C133 44 128 48 119 48C110 48 104 44 104 36Z" fill="rgba(243,226,191,.07)" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.77" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+
+      <!-- a small succulent by the books -->
+      <svg class="succulent" viewBox="0 0 60 58" focusable="false">
+        <path d="M25 31C19.4 35.7 12.7 32.6 10.3 27.9C14.4 24.5 21.8 24.4 25 31Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 30.7L13.3 28.5" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M35 31C38.2 24.4 45.6 24.5 49.7 27.9C47.3 32.6 40.6 35.7 35 31Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M36.5 30.7L46.7 28.5" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M26 31C18.4 32.4 13 26.1 12.6 20.5C18.1 19.6 25.5 23.3 26 31Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.7 30L15.3 22.6" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M34 31C34.5 23.3 41.9 19.6 47.4 20.5C47 26.1 41.6 32.4 34 31Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.3 30L44.7 22.6" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M28 31C20.3 28.4 17.8 19.5 19.7 13.9C25.2 15.9 30.7 23.4 28 31Z" fill="#7f8d59" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M27.2 29.3L21.3 17.3" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M32 31C29.3 23.4 34.8 15.9 40.3 13.9C42.2 19.5 39.7 28.4 32 31Z" fill="#8d9a63" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M32.8 29.3L38.7 17.3" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M30 31C24.2 25 25.9 15.4 30 11C34.1 15.4 35.8 25 30 31Z" fill="#6d7b4d" class="ol ol-thin" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 29L30 15" class="ln ln-thin" opacity=".55" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M17 38H43L40.5 56H19.5Z" fill="#3d5f5d" class="ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M14 31H46V38.5H14Z" fill="#3d5f5d" class="ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
     </div>
+
+    <!-- lights out: this darkens the room and leaves a pool of light around the candle -->
+    <div class="dark" aria-hidden="true"></div>
+
+    <!-- the sky again, above the dark, so the moon is what's left when the lights go out -->
+    <svg class="nook-window nook-night" viewBox="0 0 440 560" aria-hidden="true" focusable="false">
+      <defs><clipPath id="glass-n"><path d="M50 500V192C50 98 125 41 220 40C315 40 390 96 390 191V500Z"/></clipPath></defs>
+      <g clip-path="url(#glass-n)">
+        <rect x="44" y="34" width="352" height="470" fill="#1b2c38" opacity=".82"/>
+        <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#fbf0cd"/>
+        <g fill="#f3e2bf" class="stars">
+          <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
+          <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
+          <use href="#spark" transform="translate(338 262) scale(.7)" class="tw tw-c"/>
+          <use href="#spark" transform="translate(92 268) scale(.5)" class="tw tw-d"/>
+          <circle cx="150" cy="238" r="2.2" class="tw tw-c"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2" class="tw tw-d"/>
+          <circle cx="298" cy="306" r="1.8" class="tw tw-b"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
+        </g>
+        <g fill="#f3e2bf" opacity=".8"><circle cx="100" cy="118" r="1.4"/><circle cx="206" cy="160" r="1.3"/><circle cx="262" cy="74" r="1.4"/><circle cx="352" cy="204" r="1.3"/><circle cx="238" cy="318" r="1.4"/><circle cx="128" cy="322" r="1.3"/><circle cx="366" cy="318" r="1.3"/></g>
+        <path d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#101a21"/>
+        <path d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0b1318"/>
+        <path d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0b1318"/>
+        <path d="M159 438v-19l17-13 17 13v19Z" fill="#0b1318"/>
+        <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+      </g>
+    </svg>
+    <div class="fae-out" aria-hidden="true"></div>
+    <svg class="nook-window nook-front" viewBox="0 0 440 560" aria-hidden="true" focusable="false">
+      <defs><clipPath id="glass-f"><path d="M51.2 500V192C51.2 99 126 42.2 220 41.2C314 41.2 388.800 97 388.800 191V500Z"/></clipPath></defs>
+      <!-- muntins: a wide line in the pen color under a narrower one in wood -->
+      <g fill="none" clip-path="url(#glass-f)">
+        <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" class="mun-pen" stroke="#f3e2bf" stroke-width="12.6"/>
+        <path d="M220 38C219 190 221 340 220 500M48 212C150 211 290 213 392 212M48 356C160 357 280 355 392 356" class="mun-wood" stroke="#8b5a3a" stroke-width="7.6"/>
+      </g>
+      <!-- plant on the sill -->
+      <g class="plant">
+        <path d="M104 456C100 420 88 398 74 372M106 456C110 418 122 396 136 366M105 456C104 426 104 398 108 350M98 458C80 446 62 456 54 478C48 494 52 512 46 532" class="ln ln-stem" fill="none" stroke="#9aa46f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="pl-leaf" fill="#7f8d59" stroke="#f3e2bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <use href="#leaf" transform="translate(74 372) rotate(-128) scale(1.05)"/>
+          <use href="#leaf" transform="translate(84 394) rotate(-170)"/>
+          <use href="#leaf" transform="translate(92 412) rotate(-20) scale(.9)"/>
+          <use href="#leaf" transform="translate(136 366) rotate(-62) scale(1.1)"/>
+          <use href="#leaf" transform="translate(126 388) rotate(-12)"/>
+          <use href="#leaf" transform="translate(116 408) rotate(-160) scale(.9)"/>
+          <use href="#leaf" transform="translate(108 350) rotate(-96) scale(1.15)"/>
+          <use href="#leaf" transform="translate(106 384) rotate(-150) scale(.85)"/>
+          <use href="#leaf" transform="translate(106 404) rotate(-30) scale(.85)"/>
+          <use href="#leaf" transform="translate(70 452) rotate(-200) scale(.9)"/>
+          <use href="#leaf" transform="translate(54 478) rotate(160)"/>
+          <use href="#leaf" transform="translate(52 500) rotate(30) scale(.9)"/>
+          <use href="#leaf" transform="translate(46 532) rotate(100) scale(.95)"/>
+        </g>
+        <path d="M77 462H133L127 500H83Z" fill="#b5653f" class="pl-pot ol" stroke="#f3e2bf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M72 452 138 451.5 138 464H72Z" fill="#c97a4f" class="pl-pot ol" stroke="#f3e2bf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
 
     <div class="hello">
       <svg class="hello-sparks" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
@@ -264,31 +360,54 @@
       <p class="hello-line" id="hello-line">I'm a reader, a writer and really into AI. Weird mix but it's fun, isn't it?<span class="hello-cta">Explore my desktop and take a peek at how I work.</span></p>
     </div>
 
-    <!-- the one easter egg -->
+    <!-- easter egg one: the cat -->
     <button class="cat" id="cat" type="button" aria-label="The cat on the windowsill" aria-pressed="false">
       <svg viewBox="0 0 190 120" aria-hidden="true" focusable="false">
-        <g class="zzz" fill="none" stroke="#f3e2bf" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 -9)">
-          <path d="M26 30h9l-9 10h9" vector-effect="non-scaling-stroke"/>
-          <path d="M42 14h7l-7 8h7" vector-effect="non-scaling-stroke"/>
-          <path d="M55 3h5l-5 6h5" vector-effect="non-scaling-stroke"/>
+        <g class="zzz" fill="none" stroke="#f3e2bf" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 -9)">
+          <path d="M26 30h9l-9 10h9"/>
+          <path d="M42 14h7l-7 8h7"/>
+          <path d="M55 3h5l-5 6h5"/>
         </g>
         <g transform="translate(6 -20)">
-          <path class="heart ol ol-thin" d="M40 30C34 20 22 26 26 36C29 43 36 46 40 50C44 46 51 43 54 36C58 26 46 20 40 30Z" fill="#b5483c"/>
+          <path class="heart ol ol-thin" d="M40 30C34 20 22 26 26 36C29 43 36 46 40 50C44 46 51 43 54 36C58 26 46 20 40 30Z" fill="#b5483c" stroke="#f3e2bf" stroke-width="1.78" stroke-linejoin="round" stroke-linecap="round"/>
         </g>
         <!-- a loaf: body, tail wrapped along the front, head on top -->
-        <path class="cat-fur ol" d="M40 110C22 110 20 92 30 78C46 54 84 45 118 46C152 47 177 66 177 90C177 102 171 110 160 110Z"/>
+        <path class="cat-fur ol" d="M40 110C22 110 20 92 30 78C46 54 84 45 118 46C152 47 177 66 177 90C177 102 171 110 160 110Z" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
         <path class="cat-tail" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95Z"/>
-        <path class="cat-tail-line ln" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95"/>
-        <path class="cat-fur ol" d="M27 86C25.5 77 27 68 31 62L29.5 43C29.5 40.5 31.5 39.5 33.5 41L48 52.500C52.5 51.5 57.5 51.5 62 52.500L76 40.500C78 39 80 40 80 42.500L79 62C83 68 84.5 77 83 86C80.5 100 68 107 55 107C42 107 29.5 100 27 86Z"/>
-        <g class="ln ln-thin">
+        <path class="cat-tail-line ln" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95" fill="none" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="cat-fur ol" d="M27 86C25.5 77 27 68 31 62L29.5 43C29.5 40.5 31.5 39.5 33.5 41L48 52.5C52.5 51.5 57.5 51.5 62 52.5L76 40.5C78 39 80 40 80 42.5L79 62C83 68 84.5 77 83 86C80.5 100 68 107 55 107C42 107 29.5 100 27 86Z" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.78" stroke-linejoin="round" stroke-linecap="round">
           <path d="M34.5 47.5 40 55M75.5 47 70.5 54.5" opacity=".7"/>
-          <path d="M52.5 88.500h5l-2.5 3ZM55 91.500v2.500M50.5 95.500q2.250 2 4.5-1.500q2.250 3.5 4.5 1.5"/>
-          <path d="M30 89 16 87M30 93.5 17 96.500M80 89 94 87M80 93.5 93 96.5" opacity=".85"/>
+          <path d="M52.5 88.5h5l-2.5 3ZM55 91.5v2.5M50.5 95.5q2.250 2 4.5-1.5q2.250 3.5 4.5 1.5"/>
+          <path d="M30 89 16 87M30 93.5 17 96.5M80 89 94 87M80 93.5 93 96.5" opacity=".85"/>
           <path class="eyes-shut" d="M38 81q5.5 4.5 11 0M61 81q5.5 4.5 11 0"/>
         </g>
         <g class="eyes-open" fill="#f4d083" stroke="#2a1a16" stroke-width="1.4">
           <ellipse cx="43.5" cy="80.5" rx="4.8" ry="5.4"/><ellipse cx="66.5" cy="80.5" rx="4.8" ry="5.4"/>
           <ellipse cx="43.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/><ellipse cx="66.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/>
+        </g>
+      </svg>
+    </button>
+
+    <!-- easter egg two: the lamp turns the room off, and the candle can be blown out -->
+    <button class="lamp-btn" id="lamp" type="button" aria-label="Lamp" aria-pressed="true">
+      <svg viewBox="0 0 240 380" aria-hidden="true" focusable="false">
+        <path class="focus-ring" d="M66 32H174L219 174 193 180V226L175 230C177 262 176 300 160 345L167 363H73L80 345C64 300 63 262 84 222L104 200V183L21 174Z" fill="none" stroke="#f4d083" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="candle" id="candle" type="button" aria-label="Candle" aria-pressed="true">
+      <svg viewBox="0 0 60 110" aria-hidden="true" focusable="false">
+        <path class="smoke" pathLength="1" d="M30 49C24 40 36 32 30 20C25 10 35 4 31 -10C29 -18 34 -25 31 -36" fill="none" stroke="#f3e2bf" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M50 95.5C57 92 59 100.5 51.5 101.5" class="ln" fill="none" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M9 93H51C51 100 44 105 30 105C16 105 9 100 9 93Z" class="brass ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M22 86H38L40 93H20Z" class="brass ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M23 60C23 56.5 37 56.5 37 60V86H23Z" class="wax ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M33 59.5v8.5c0 2.5 3.5 2.5 3.5 0" class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="wick" d="M30 57.5V51.5" fill="none" stroke="#6b5347" stroke-width="1.8" stroke-linecap="round"/>
+        <circle class="ember" cx="30" cy="51" r="1.8" fill="#e0664f"/>
+        <g class="flame">
+          <path d="M30 22C35 31 39 37 39 43.5C39 49.5 35 54 30 54C25 54 21 49.5 21 43.5C21 37 25 31 30 22Z" fill="#f4d083"/>
+          <path class="flame-in" d="M30 37C32.5 41 34.5 44 34.5 47C34.5 50.5 32.5 52.5 30 52.5C27.5 52.5 25.5 50.5 25.5 47C25.5 44 27.5 41 30 37Z" fill="#fff6dc"/>
         </g>
       </svg>
     </button>
@@ -301,6 +420,9 @@
       <li><button type="button" data-open="mail"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Mail</span></button></li>
       <li><button type="button" data-open="resume"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-resume"/></svg><span>Resume</span></button></li>
     </ul>
+
+    <!-- faelights drift here. desk.js makes them. -->
+    <div class="fae" aria-hidden="true"></div>
 
   </main>
 
@@ -416,6 +538,6 @@
     </div>
   </template>
 
-  <script src="desk.js"></script>
+  <script src="desk.js?v=2"></script>
 </body>
 </html>

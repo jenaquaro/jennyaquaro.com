@@ -267,7 +267,7 @@
   function syncReach() {
     const top = topWindow();
     const sheet = phone.matches && !!top;
-    $$('.menubar, .icons, .cat, .dock').forEach((el) => { el.inert = sheet; });
+    $$('.menubar, .icons, .cat, .lamp-btn, .candle, .dock').forEach((el) => { el.inert = sheet; });
     open.forEach((w) => {
       w.el.classList.toggle('is-top', w === top);
       w.el.inert = sheet && w !== top;
@@ -315,6 +315,15 @@
   function markDock(id, on) {
     const btn = $('[data-dock="' + id + '"]');
     if (btn) btn.classList.toggle('is-open', on);
+  }
+
+  // a dock icon hops once when it's pressed
+  function hop(btn) {
+    if (calm.matches) return;
+    btn.classList.remove('is-hopping');
+    void btn.offsetWidth;
+    btn.classList.add('is-hopping');
+    btn.addEventListener('animationend', () => btn.classList.remove('is-hopping'), { once: true });
   }
 
   function openApp(id, opener) {
@@ -400,6 +409,7 @@
     const opener = e.target.closest('[data-open]');
     if (opener) {
       e.preventDefault();
+      if (opener.dataset.dock) hop(opener);
       openApp(opener.dataset.open, opener);
       return;
     }
@@ -483,6 +493,8 @@
     open.forEach((w) => clamp(w.el));
     syncReach();
     tickClock();
+    fitPen();
+    measureRoom();
   });
 
   /* ---------- clock ---------- */
@@ -500,7 +512,20 @@
   tickClock();
   setInterval(tickClock, 15000);
 
-  /* ---------- the cat (the one easter egg) ---------- */
+  /* ---------- one pen weight ---------- */
+
+  // Each drawing is sized by the viewport, so tell it how many of its own units make one
+  // screen pixel. The stylesheet multiplies its line widths by that.
+  function fitPen() {
+    $$('.scene > svg[viewBox], .nook-front, .cat svg, .lamp-btn svg, .candle svg').forEach((svg) => {
+      const wide = svg.getBoundingClientRect().width;
+      if (wide) svg.style.setProperty('--u', (svg.viewBox.baseVal.width / wide).toFixed(3));
+    });
+  }
+
+  fitPen();
+
+  /* ---------- the cat (easter egg one) ---------- */
 
   const cat = $('#cat');
   let nap = null;
@@ -517,6 +542,188 @@
       }, 5000);
     }
   });
+
+  /* ---------- the lamp and the candle (easter egg two) ---------- */
+
+  const room = document.body;
+  const lamp = $('#lamp');
+  const lampArt = $('.scene .lamp');
+  const candle = $('#candle');
+  let lampOn = true;
+  let candleLit = true;
+
+  function setRoom() {
+    room.classList.toggle('lights-off', !lampOn);
+    room.classList.toggle('candle-out', !candleLit);
+    lamp.setAttribute('aria-pressed', String(lampOn));
+    candle.setAttribute('aria-pressed', String(candleLit));
+  }
+
+  // play a one-shot animation class from the start, even if it's mid-run
+  function replay(el, name) {
+    el.classList.remove(name);
+    if (calm.matches) return;
+    void el.getBoundingClientRect();
+    el.classList.add(name);
+  }
+
+  lamp.addEventListener('click', () => {
+    lampOn = !lampOn;
+    if (lampOn) {
+      candleLit = true;
+      candle.classList.remove('is-puffing');
+    }
+    replay(lampArt, 'is-tugged');
+    setRoom();
+  });
+
+  candle.addEventListener('click', () => {
+    candleLit = !candleLit;
+    if (candleLit) candle.classList.remove('is-puffing');
+    else replay(candle, 'is-puffing');
+    setRoom();
+  });
+
+  /* ---------- faelights ---------- */
+
+  // Where each one lives, as a share of the room (or of the window, for the two outside),
+  // and how far it wanders. One slow loop moves them all with transforms only.
+  const ROOM = [
+    { x: 0.50, y: 0.66, r: 70, curious: true },
+    { x: 0.36, y: 0.15, r: 54 },
+    { x: 0.67, y: 0.60, r: 60 },
+    { x: 0.90, y: 0.47, r: 44 },
+    { x: 0.30, y: 0.79, r: 46 }
+  ];
+  const POCKET = [
+    { x: 0.50, y: 0.62, r: 44 },
+    { x: 0.20, y: 0.37, r: 30 },
+    { x: 0.80, y: 0.60, r: 30 },
+    { x: 0.15, y: 0.71, r: 26 }
+  ];
+  const OUTSIDE = [
+    { x: 0.30, y: 0.50, r: 0.075 },
+    { x: 0.70, y: 0.49, r: 0.07 }
+  ];
+
+  const faeRoom = $('.fae');
+  const faeOut = $('.fae-out');
+  const pointer = { x: 0, y: 0, at: -1e9 };
+  let motes = [];
+  let box = { w: 0, h: 0, ow: 0, oh: 0 };
+  let faeFrame = 0;
+  let faeLast = 0;
+  let gain = 1;
+  let visit = { on: false, next: 14, until: 0, k: 0, x: 0, y: 0 };
+
+  function measureRoom() {
+    box = { w: faeRoom.clientWidth, h: faeRoom.clientHeight, ow: faeOut.clientWidth, oh: faeOut.clientHeight };
+    if (calm.matches) stillFae();
+  }
+
+  function makeMote(spec, parent, outside, i) {
+    const el = document.createElement('i');
+    el.className = 'mote';
+    parent.appendChild(el);
+    const seed = (n) => (Math.sin((i + 1) * 12.9898 * n + (outside ? 4.1 : 0)) * 43758.5453) % 1;
+    const rnd = (n) => Math.abs(seed(n));
+    return {
+      el, spec, outside,
+      size: 0.72 + rnd(1) * 0.5,
+      // two slow sways and a small bob on each axis
+      fx: 0.035 + rnd(2) * 0.03, fy: 0.03 + rnd(3) * 0.03,
+      bx: 0.19 + rnd(4) * 0.12, by: 0.23 + rnd(5) * 0.12,
+      px: rnd(6) * 6.28, py: rnd(7) * 6.28,
+      // a long fade and a quick shimmer
+      ff: 0.07 + rnd(8) * 0.06, pf: rnd(9) * 6.28,
+      ft: 1.9 + rnd(10) * 1.6, pt: rnd(11) * 6.28
+    };
+  }
+
+  function buildFae() {
+    faeRoom.replaceChildren();
+    faeOut.replaceChildren();
+    const specs = phone.matches ? POCKET : ROOM;
+    motes = specs.map((s, i) => makeMote(s, faeRoom, false, i));
+    if (!phone.matches) motes = motes.concat(OUTSIDE.map((s, i) => makeMote(s, faeOut, true, i)));
+    measureRoom();
+  }
+
+  function moteAt(m, t) {
+    const w = m.outside ? box.ow : box.w;
+    const h = m.outside ? box.oh : box.h;
+    const r = m.outside ? m.spec.r * w : m.spec.r;
+    return {
+      x: m.spec.x * w + r * Math.sin(t * m.fx * 6.28 + m.px) + r * 0.3 * Math.sin(t * m.bx * 6.28 + m.py),
+      y: m.spec.y * h + r * 0.7 * Math.sin(t * m.fy * 6.28 + m.py) + r * 0.22 * Math.sin(t * m.by * 6.28 + m.px)
+    };
+  }
+
+  function drawFae(now) {
+    faeFrame = requestAnimationFrame(drawFae);
+    if (now - faeLast < 30) return;       // about 30 frames a second is plenty
+    faeLast = now;
+    const t = now / 1000;
+    // brighter and a little bigger with the lights out
+    gain += ((lampOn ? 1 : 1.45) - gain) * 0.05;
+
+    // now and then the curious one goes to look at the cursor
+    if (!visit.on && t > visit.next && t - pointer.at < 5 && !phone.matches) {
+      visit.on = true;
+      visit.until = t + 6;
+      visit.x = pointer.x;
+      visit.y = pointer.y;
+    }
+    if (visit.on && t > visit.until) {
+      visit.on = false;
+      visit.next = t + 22 + (t % 17);
+    }
+    visit.k += ((visit.on ? 1 : 0) - visit.k) * 0.022;
+    visit.x += (pointer.x - 38 - visit.x) * 0.045;
+    visit.y += (pointer.y - 34 - visit.y) * 0.045;
+
+    motes.forEach((m) => {
+      const p = moteAt(m, t);
+      if (m.spec.curious && visit.k > 0.002) {
+        p.x += (visit.x - p.x) * visit.k * 0.92;
+        p.y += (visit.y - p.y) * visit.k * 0.92;
+      }
+      const fade = 0.5 + 0.5 * Math.sin(t * m.ff * 6.28 + m.pf);
+      const shimmer = 0.86 + 0.14 * Math.sin(t * m.ft + m.pt);
+      const glow = Math.min(1, (0.1 + 0.82 * fade * fade) * shimmer * (lampOn ? 0.86 : 1.15));
+      m.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) scale(' + (m.size * gain).toFixed(3) + ')';
+      m.el.style.opacity = glow.toFixed(3);
+    });
+  }
+
+  // reduced motion: they hang still and dim
+  function stillFae() {
+    motes.forEach((m) => {
+      const p = moteAt(m, 40);
+      m.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) scale(' + m.size.toFixed(3) + ')';
+      m.el.style.opacity = '0.38';
+    });
+  }
+
+  function runFae() {
+    cancelAnimationFrame(faeFrame);
+    faeFrame = 0;
+    if (calm.matches) stillFae();
+    else if (!document.hidden) faeFrame = requestAnimationFrame(drawFae);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.at = performance.now() / 1000;
+  }, { passive: true });
+  document.addEventListener('visibilitychange', runFae);
+  calm.addEventListener('change', runFae);
+  phone.addEventListener('change', () => { buildFae(); fitPen(); runFae(); });
+
+  buildFae();
+  runFae();
 
   /* ---------- lamp on ---------- */
 
