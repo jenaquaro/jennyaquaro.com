@@ -1335,3 +1335,4 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .chart .area.s2 { fill: none; }
 .page .chart .line.s2 { stroke: #3d6e6a; }
 .page .chart .dot.s2 { fill: #3d6e6a; }
+.page .pull { margin: 16px 0 22px; padding: 2px 0 2px 16px; border-left: 3px solid var(--ox); font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.5; }

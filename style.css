@@ -437,3 +437,4 @@ ol.steps b { font-weight: 600; }
 .chart .line.s2 { stroke: var(--series-2); }
 .chart .dot.s2 { fill: var(--series-2); }
 .chart.duo .area.s1 { fill: var(--accent-wash); opacity: .8; }
+.pull { margin: 1.25rem 0 1.5rem; padding: .25rem 0 .25rem 1.25rem; border-left: 3px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--ink); }
