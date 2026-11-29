@@ -251,7 +251,7 @@
 (function () {
   'use strict';
   const RULE = 30;
-  const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .numbers, .reviews';
+  const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .numbers, .reviews, .app-shots';
   function snap(note) {
     const top = note.getBoundingClientRect().top + parseFloat(getComputedStyle(note).paddingTop);
     note.querySelectorAll(MEDIA).forEach((m) => {

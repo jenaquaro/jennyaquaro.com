@@ -1356,3 +1356,8 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .reviews figure { margin: 0; padding: 12px 14px; background: var(--paper-2); border-radius: 4px; }
 .page .reviews blockquote { margin: 0 0 6px; font-family: var(--serif); font-size: 15.5px; line-height: 1.45; }
 .page .reviews figcaption { font-size: 12.5px; color: var(--ink-soft); }
+
+/* side project screenshots (Jenny 11-29) */
+.app-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 10px 0 16px; align-items: start; }
+.app-shots > div { display: grid; gap: 10px; }
+.app-shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
