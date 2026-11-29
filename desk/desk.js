@@ -447,7 +447,7 @@
         rest();
       }
       tick(SHIFT[i++]);
-      timer = setTimeout(next, i === SHIFT.length ? 9000 : 2600);
+      timer = setTimeout(next, i === SHIFT.length ? 6000 : 1500);
     };
 
     rest();
