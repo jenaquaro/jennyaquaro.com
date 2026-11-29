@@ -1230,3 +1230,43 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .moths-msg small { font-size: 13px; opacity: .75; }
 .moths-go { margin-top: 6px; padding: 6px 20px; font-family: var(--hand); font-size: 16px; background: var(--mustard); border: 1.5px solid var(--ink); border-radius: 16px; color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 rgba(0, 0, 0, .3); }
 .slot-mark.is-red { color: rgba(222, 130, 110, .55); }
+
+/* ---------- the record player ---------- */
+
+.win[data-app="records"] .win-body { background: var(--paper-2); }
+.rp { padding: 14px 18px 18px; }
+.rp-deck { max-width: 340px; margin: 0 auto; }
+.rp-art { display: block; width: 100%; height: auto; }
+.rp-disc { transform-box: view-box; transform-origin: 130px 120px; }
+.rp.is-playing .rp-disc { animation: rp-spin 1.8s linear infinite; }
+@keyframes rp-spin { to { transform: rotate(360deg); } }
+.rp-arm { transform-box: view-box; transform-origin: 262px 52px; transform: rotate(-16deg); transition: transform .9s cubic-bezier(.3, .7, .3, 1); }
+.rp.is-playing .rp-arm { transform: rotate(0deg); }
+.rp-now { margin: 10px 0 10px; font-family: var(--serif); font-size: 17px; text-align: center; color: var(--ink); }
+.rp-crate { display: grid; gap: 7px; }
+.rp-rec { display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 11px 9px 12px 8px; color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s; }
+.rp-rec:hover { transform: translateY(-1px) rotate(-.3deg); }
+.rp-rec[aria-pressed="true"] { background: #fff6dc; box-shadow: 0 0 0 2.5px var(--mustard); }
+.rp-sleeve { flex: none; width: 38px; height: 38px; border-radius: 4px; background: var(--sleeve); border: 1.5px solid var(--ink); background-image: radial-gradient(circle at 70% 50%, #1c1412 0 9px, transparent 9.5px); }
+.rp-rec span:last-child { display: flex; flex-direction: column; }
+.rp-rec b { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.rp-rec small { font-family: var(--hand); font-size: 12.5px; color: var(--ink-soft); }
+.rp-note { margin: 12px 0 0; font-family: var(--hand); font-size: 13px; color: var(--ink-soft); text-align: center; }
+
+/* ---------- the cat peeks, and naps on windows ---------- */
+
+.cat.is-peek .eyes-open { opacity: 1; }
+.cat.is-peek .eyes-shut, .cat.is-peek .zzz { opacity: 0; }
+.cat .eyes-open ellipse { transition: transform .12s; }
+.cat.is-away { opacity: 0; pointer-events: none; transition: opacity .6s; }
+.cat { transition: opacity .6s; }
+.cat-mini { position: absolute; left: auto; bottom: auto; width: 120px; pointer-events: auto; z-index: 2; padding: 0; background: none; border: 0; cursor: pointer; animation: cat-arrive .7s ease-out; }
+.cat-mini.is-leaving { animation: cat-leave .7s ease-in forwards; }
+@keyframes cat-arrive { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes cat-leave { to { opacity: 0; transform: translate(40px, -24px) scale(.9); } }
+
+/* ---------- snow, and the toast that says you found it ---------- */
+
+.desk-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 480; }
+.desk-toast { position: fixed; top: calc(var(--mb) + 14px); left: 50%; z-index: 1200; transform: translateX(-50%); padding: 8px 16px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 14px 10px 13px 11px; font-family: var(--hand); font-size: 15px; box-shadow: 3px 4px 0 rgba(14, 8, 7, .35); transition: opacity .7s, transform .7s; }
+.desk-toast.is-gone { opacity: 0; transform: translate(-50%, -8px); }

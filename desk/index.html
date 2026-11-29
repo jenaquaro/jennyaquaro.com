@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Borel&family=Parisienne&family=Klee+One:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="desk.css?v=15">
+  <link rel="stylesheet" href="desk.css?v=16">
 </head>
 <body class="boot" data-time="night">
 
@@ -104,6 +104,17 @@
       <path d="M39 37l2.6 3.6L39 44l-2.6-3.4Z" fill="#2a1a16" transform="rotate(7 39 40)"/>
     </symbol>
 
+    <symbol id="i-records" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="12" width="52" height="42" rx="6" fill="#96623f"/>
+        <circle cx="27" cy="33" r="16" fill="#1c1412"/>
+        <circle cx="27" cy="33" r="6" fill="#e6ad52" stroke-width="1.6"/>
+        <path d="M50 17l-3 21-8 6" fill="none" stroke-width="2.6"/>
+        <circle cx="50" cy="17" r="3" fill="#dccba8"/>
+      </g>
+      <path d="M17 24a14 14 0 0 1 10-5" stroke="rgba(255,240,210,.35)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+
     <symbol id="i-g-mines" viewBox="0 0 64 64">
       <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
         <path d="M10 12h44v40H10Z" fill="#eadcbf"/>
@@ -175,7 +186,7 @@
           <!-- night: moon and stars, hills, a few pines and one house with its light on -->
           <g class="sky sky-night is-on" data-sky="night">
             <rect x="44" y="34" width="352" height="470" fill="#1b2c38"/>
-            <path class="moon" d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
+            <path class="moon" data-moon="333.1 134.1 54" d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
             <g fill="#f3e2bf" class="stars">
               <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
               <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
@@ -227,7 +238,7 @@
             <path d="M44 176C120 164 190 186 262 172C320 162 360 176 396 168V500H44Z" fill="#7b5073"/>
             <path d="M44 272C110 284 180 262 250 274C310 284 356 266 396 274V500H44Z" fill="#bb6860"/>
             <path d="M44 344C120 334 200 352 270 340C320 332 362 346 396 338V500H44Z" fill="#e59d52"/>
-            <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
+            <path data-moon="333.1 134.1 54" d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
             <g fill="#f3e2bf" class="stars">
               <use href="#spark" transform="translate(118 112) scale(.7)" class="tw"/>
               <circle cx="176" cy="84" r="2" class="tw tw-b"/><circle cx="244" cy="138" r="1.8"/><circle cx="84" cy="152" r="1.6" class="tw tw-c"/><circle cx="360" cy="112" r="1.7" class="tw tw-d"/>
@@ -444,7 +455,7 @@
         <g class="skies">
           <g class="sky sky-night is-on" data-sky="night">
             <rect x="10" y="8" width="100" height="112" fill="#1b2c38"/>
-            <path d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
+            <path data-moon="86.9 38.1 15" d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
             <g fill="#f3e2bf"><use href="#spark" transform="translate(36 42) scale(.42)" class="tw"/><circle cx="46" cy="84" r="1.3" class="tw tw-b"/><circle cx="90" cy="80" r="1.2"/><circle cx="28" cy="70" r="1.1" class="tw tw-c"/></g>
             <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#0f1920"/>
           </g>
@@ -464,7 +475,7 @@
           <g class="sky sky-dusk" data-sky="dusk" opacity="0">
             <rect x="10" y="8" width="100" height="112" fill="#44395d"/>
             <path d="M10 52C36 46 60 58 84 50C94 47 102 51 110 49V120H10Z" fill="#7b5073"/><path d="M10 74C36 80 58 70 84 76C94 78 102 73 110 75V120H10Z" fill="#bb6860"/><path d="M10 92C40 88 70 96 110 90V120H10Z" fill="#e59d52"/>
-            <path d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
+            <path data-moon="86.9 38.1 15" d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
             <g fill="#f3e2bf"><use href="#spark" transform="translate(36 36) scale(.36)" class="tw"/><circle cx="56" cy="26" r="1.2" class="tw tw-b"/></g>
             <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#261d30"/>
           </g>
@@ -563,6 +574,7 @@
       <li><button type="button" data-open="mail"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Mail</span></button></li>
       <li><button type="button" data-open="resume"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-resume"/></svg><span>Resume</span></button></li>
       <li><button type="button" data-open="games"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-games"/></svg><span>Game box</span></button></li>
+      <li><button type="button" data-open="records"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-records"/></svg><span>Record player</span></button></li>
     </ul>
 
     <!-- faelights drift here. desk.js makes them. -->
@@ -684,6 +696,8 @@
   </template>
 
   <script src="games.js?v=5"></script>
-  <script src="desk.js?v=9"></script>
+  <script src="records.js?v=1"></script>
+  <script src="desk.js?v=10"></script>
+  <script src="extras.js?v=1"></script>
 </body>
 </html>
