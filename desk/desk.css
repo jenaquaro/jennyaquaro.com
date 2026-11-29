@@ -969,7 +969,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   /* the word stays for screen readers */
   .mb-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .nook-window, .fae-out, .dock, .blanket .steam, .books, .succulent, .shelf-plant, .tall-plant { display: none; }
+  .nook-window, .fae-out, .dock, .books, .succulent, .shelf-plant, .tall-plant { display: none; }
   .candle::before { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
   /* no window on a phone, so the cat is part of the room and the candle lights it */
   .cat { z-index: 1; }
