@@ -12,10 +12,15 @@
   const MENUBAR = 32;
 
   // x and y are where a window likes to open, as a share of the free space
+  // case-study pages and the window that opens each one
+  const CASES = { 'moodreads.html': 'moodreads', 'autoshop.html': 'autoshop', 'coastal.html': 'coastal', 'marvin.html': 'marvincase' };
+
   const apps = {
-    tbr:       { title: 'Case studies',       w: 600, h: 440, x: 0.2,  y: 0.3 },
+    tbr:       { title: 'Case studies',       w: 960, h: 440, x: 0.2,  y: 0.3 },
     moodreads: { title: 'MoodReads',          w: 740, h: 0,   x: 0.4,  y: 0,    page: 'moodreads.html' },
     autoshop:  { title: 'Autoshop Solutions', w: 740, h: 0,   x: 0.48, y: 0,    page: 'autoshop.html' },
+    coastal:   { title: 'Coastal Air Plus',   w: 740, h: 0,   x: 0.52, y: 0,    page: 'coastal.html' },
+    marvincase:{ title: 'MARVIN',             w: 740, h: 0,   x: 0.56, y: 0,    page: 'marvin.html' },
     phone:     { title: 'Approval board',     w: 700, h: 690, x: 0.96, y: 0.3 },
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
     notebook:  { title: 'My work',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
@@ -248,8 +253,8 @@
       const to = new URL(href, base);
       a.setAttribute('href', to.href);
       const file = to.pathname.split('/').pop();
-      if (to.origin === location.origin && !to.hash && (file === 'moodreads.html' || file === 'autoshop.html')) {
-        a.dataset.open = file.replace('.html', '');
+      if (to.origin === location.origin && !to.hash && CASES[file]) {
+        a.dataset.open = CASES[file];
       } else if (to.origin !== location.origin && to.protocol !== 'mailto:') {
         a.target = '_blank';
         a.rel = 'noopener';
@@ -565,7 +570,7 @@
     open.set(id, w);
 
     const done = () => { if (open.get(id) === w) syncReach(); };
-    if (id === 'moodreads' || id === 'autoshop') buildCase(body, app.page).then(done, () => fallback(body, app.page));
+    if (app.page && CASES[app.page] === id) buildCase(body, app.page).then(done, () => fallback(body, app.page));
     else if (id === 'notebook') buildNotebook(body).then(done, () => fallback(body, app.page));
     else if (id === 'mail') buildMail(body).then(done, () => fallback(body, app.page));
     else if (window.DeskGames && window.DeskGames[id]) w.stop = window.DeskGames[id](body, el, play);
@@ -1000,7 +1005,7 @@
 
   setTimeout(() => document.body.classList.remove('boot'), calm.matches ? 0 : 350);
 
-  const warm = () => ['moodreads.html', 'autoshop.html'].forEach((f) => getPage(f).catch(() => {}));
+  const warm = () => Object.keys(CASES).forEach((f) => getPage(f).catch(() => {}));
   if ('requestIdleCallback' in window) window.requestIdleCallback(warm);
   else setTimeout(warm, 600);
 })();
