@@ -16,7 +16,7 @@
     tbr:       { title: 'To-be-read stack',          w: 600, h: 440, x: 0.2,  y: 0.3 },
     moodreads: { title: 'MoodReads',          w: 740, h: 0,   x: 0.4,  y: 0,    page: 'moodreads.html' },
     autoshop:  { title: 'Autoshop Solutions', w: 740, h: 0,   x: 0.48, y: 0,    page: 'autoshop.html' },
-    phone:     { title: 'Approval board',     w: 700, h: 566, x: 0.96, y: 0.3 },
+    phone:     { title: 'Approval board',     w: 700, h: 690, x: 0.96, y: 0.3 },
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
     notebook:  { title: 'Notebook',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
     mail:      { title: 'Mail',               w: 560, h: 330, x: 0.93, y: 0.5,  page: 'index.html' },
@@ -353,12 +353,33 @@
 
   /* ---------- approval board: draft, edit, rule ---------- */
 
+  // Real edits from the approval board, all live on moodreads.app (Jenny picked these 11-28)
+  const EDITS = [
+    { draft: 'no books have both of these tagged yet.',
+      mine: 'no books have both of these tagged yet. @ your favorite author.',
+      rule: 'Add a friendly line spoken straight to the reader. (4 edits)' },
+    { draft: 'The 20 Goodreads Choice 2026 romantasy nominees, grouped by whether you can start with them. Spice levels and series order included where we have them.',
+      mine: 'The 20 Goodreads Choice 2026 romantasy nominees are here! We grouped them by whether you can start with them. Spice levels and series order included.',
+      rule: 'Split long sentences into shorter ones. (3 edits)' },
+    { draft: '\u2026from the MoodReads catalog, which can be incomplete. When a detail is missing, the card says so.',
+      mine: '\u2026from the MoodReads catalog.',
+      rule: 'Cut hedges about missing catalog data. (3 edits)' },
+  ];
+
   function runBoard(win) {
     const board = $('.board', win);
     let timers = [];
+    let at = 0;
+    const fill = () => {
+      const e = EDITS[at % EDITS.length];
+      $('.draft-line', win).textContent = e.draft;
+      $('.edit-line', win).textContent = e.mine;
+      $('.rule-line', win).textContent = e.rule;
+    };
     const stop = () => { timers.forEach(clearTimeout); timers = []; };
     const play = () => {
       stop();
+      fill();
       if (calm.matches) { board.dataset.step = '3'; return; }
       board.dataset.step = '0';
       [[1100, '1'], [2300, '2'], [3900, '3']].forEach((step) => {
@@ -366,8 +387,7 @@
       });
     };
     const replay = $('.board-replay', win);
-    replay.hidden = calm.matches;
-    replay.addEventListener('click', play);
+    replay.addEventListener('click', () => { at += 1; play(); });
     play();
     return stop;
   }
@@ -480,7 +500,7 @@
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const w = Math.min(app.w, vw - 24);
-    const h = Math.min(app.h || vh - MENUBAR - 130, vh - MENUBAR - 24);
+    const h = Math.min(app.h || vh - MENUBAR - 130, vh - MENUBAR - 104); // clear the dock
     let left = Math.max(12, (vw - w) * app.x);
     let top = MENUBAR + 12 + Math.max(0, vh - MENUBAR - 110 - h) * app.y;
     // don't land exactly on a window that's already there

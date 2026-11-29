@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Borel&family=Parisienne&family=Klee+One:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="desk.css?v=3">
+  <link rel="stylesheet" href="desk.css?v=4">
 </head>
 <body class="boot" data-time="night">
 
@@ -582,16 +582,16 @@
     </div>
   </template>
 
-  <!-- Approval board: a made-up example of the loop -->
+  <!-- Approval board: three real edits, live on moodreads.app (filled from desk.js) -->
   <template id="t-phone">
     <div class="board-wrap">
       <div class="handset">
         <div class="handset-top" aria-hidden="true"></div>
         <div class="board" data-step="0">
-          <p class="board-tag">Example - made up to show the loop</p>
+          <p class="board-tag">Real edits from my board</p>
           <div class="board-card card-draft">
-            <h3>Draft</h3>
-            <p class="draft-line">This isn't just a romance - it's a journey you won't forget.</p>
+            <h3>Agent draft</h3>
+            <p class="draft-line"></p>
             <div class="board-actions" aria-hidden="true">
               <span class="act act-approve">Approve</span>
               <span class="act act-rewrite">Rewrite</span>
@@ -599,13 +599,13 @@
           </div>
           <div class="board-card card-edit">
             <h3>My edit</h3>
-            <p>It's enemies to lovers and the slow burn pays off.</p>
+            <p class="edit-line"></p>
           </div>
           <div class="board-card card-rule">
-            <h3>This edit becomes a rule</h3>
-            <p>Say what the book is. No "isn't just X, it's Y."</p>
+            <h3>This became a rule</h3>
+            <p class="rule-line"></p>
           </div>
-          <button type="button" class="board-replay">Play it again</button>
+          <button type="button" class="board-replay">Next edit</button>
         </div>
       </div>
       <div class="board-note" data-from="moodreads.html" data-pick="ol.steps li:nth-child(5), ol.steps + p"></div>
@@ -638,6 +638,6 @@
     </div>
   </template>
 
-  <script src="desk.js?v=3"></script>
+  <script src="desk.js?v=4"></script>
 </body>
 </html>

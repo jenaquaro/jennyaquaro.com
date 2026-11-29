@@ -810,7 +810,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 }
 .board-card { margin: 0 0 10px; padding: 9px 12px 11px; border: 1.5px solid var(--ink); border-radius: 5px 8px 6px 9px / 8px 5px 9px 6px; background: #fbf5e7; transition: opacity .35s, transform .35s; }
 .board-card h3 { margin: 0 0 3px; font-family: var(--hand); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
-.board-card p { margin: 0; font-family: var(--serif); font-size: 16.5px; line-height: 1.35; }
+.board-card p { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.35; }
 .draft-line { text-decoration: line-through transparent 2px; transition: text-decoration-color .3s, color .3s; }
 .board-actions { display: flex; gap: 8px; margin-top: 9px; }
 .act { padding: 1px 11px 2px; border: 1.5px solid var(--ink); border-radius: 12px; font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
