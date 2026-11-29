@@ -882,8 +882,9 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note h2 a { color: inherit; text-decoration: none; }
 .note h2 a:hover { text-decoration: underline; }
 .note .numbers { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 30px 0 30px; font-family: var(--hand); font-size: 15px; color: var(--ink-soft); }
+.note .numbers, .note .numbers span { line-height: 30px; }
 .note .numbers b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 30px; color: var(--ink); }
-.note .more { font-family: var(--hand); font-weight: 600; font-size: 16px; }
+.note .more { display: block; width: fit-content; line-height: 30px; font-family: var(--hand); font-weight: 600; font-size: 16px; }
 .note .feature > div > p:last-of-type { margin-bottom: 0; }
 .note ul.work-list { list-style: none; }
 .note .work-list > li { margin: 0 0 30px; }
@@ -1130,13 +1131,13 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note .shot { margin: 14px 0 30px; }
 .note .shot-tall { max-width: 260px; }
 .note .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); box-shadow: 3px 4px 0 rgba(42, 26, 22, 0.18); transform: rotate(-0.6deg); }
-.note .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; max-width: 480px; }
+.note .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 30px; max-width: 480px; }
 .note .reels figure { margin: 0; }
 .note .reels video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); background: #111; }
 .note .reels figcaption { font-family: var(--hand); font-size: 14px; line-height: 1.25; color: var(--ink-soft); margin-top: 4px; }
 .note .shot img + img { margin-top: 14px; transform: rotate(0.5deg); }
 .note .reels-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 330px; }
-.note .ig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 460px; margin: 12px 0 20px; }
+.note .ig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 460px; margin: 12px 0 30px; }
 .note .ig { margin: 0; background: #0c1014; color: #f5f5f5; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--ink); box-shadow: 3px 4px 0 rgba(42, 26, 22, 0.18); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; line-height: 1.35; }
 .note .ig-head { display: flex; align-items: center; gap: 7px; padding: 7px 9px; }
 .note .ig-head img { width: 24px; height: 24px; border-radius: 50%; }

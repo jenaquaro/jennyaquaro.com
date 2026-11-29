@@ -238,3 +238,39 @@
   window.addEventListener('resize', () => { if (!quiet) fit(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAndTell);
 })();
+
+/* ---------- notebook: pictures and videos aren't a whole number of lines tall, so pad each
+   one down to the next rule and the writing after it lands back on the lines ---------- */
+(function () {
+  'use strict';
+  const RULE = 30;
+  const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .numbers';
+  function snap(note) {
+    const top = note.getBoundingClientRect().top + parseFloat(getComputedStyle(note).paddingTop);
+    note.querySelectorAll(MEDIA).forEach((m) => {
+      if (m.parentElement.closest(MEDIA)) return;
+      const pad = parseFloat(m.style.paddingBottom) || 0;
+      const end = m.getBoundingClientRect().bottom - pad - top;
+      const extra = Math.round(((RULE - (end % RULE)) % RULE) * 100) / 100;
+      if (Math.abs(extra - pad) > 0.5) m.style.paddingBottom = extra + 'px';
+    });
+  }
+  const watched = new WeakSet();
+  let raf = null;
+  const ro = new ResizeObserver((entries) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => entries.forEach((e) => e.target.isConnected && snap(e.target)));
+  });
+  function look() {
+    document.querySelectorAll('.win[data-app="notebook"] .note').forEach((n) => {
+      if (watched.has(n)) return;
+      watched.add(n);
+      ro.observe(n);
+      n.addEventListener('load', () => snap(n), true);
+      snap(n);
+    });
+  }
+  const wins = document.getElementById('windows');
+  if (wins) new MutationObserver(look).observe(wins, { childList: true, subtree: true });
+  look();
+})();
