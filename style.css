@@ -48,18 +48,33 @@ img { max-width: 100%; display: block; }
 .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 760px) { .wrap { padding: 0 2.5rem; } }
 
-/* ATS bar: the link to the fun version */
+/* ATS bar: a little night-sky strip from the desk, for the humans */
 .ats-bar {
   margin: 0;
-  background: var(--slot);
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-soft);
+  background: #2a1c1a radial-gradient(ellipse 60% 140% at 85% 50%, rgba(224, 184, 112, 0.18), transparent 70%);
+  color: #e9d8b6;
   font-family: var(--sans);
   font-size: 0.875rem;
   line-height: 1.4;
 }
-.ats-bar span { display: block; max-width: 68rem; margin: 0 auto; padding: 0.55rem 1rem; }
-@media (min-width: 760px) { .ats-bar span { padding: 0.55rem 2.5rem; } }
+.ats-bar > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; max-width: 68rem; margin: 0 auto; padding: 0.6rem 1rem; }
+@media (min-width: 760px) { .ats-bar > span { padding: 0.6rem 2.5rem; } }
+.ats-note { opacity: 0.85; }
+.ats-cta {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.35rem 0.9rem 0.4rem;
+  border: 1px solid #e0b870; border-radius: 999px;
+  background: rgba(224, 184, 112, 0.12);
+  color: #f6e7c8;
+  font-family: var(--serif); font-style: italic; font-size: 1.02rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.ats-cta:hover { background: rgba(224, 184, 112, 0.26); transform: translateY(-1px); }
+.ats-cta:focus-visible { outline: 2px solid #f0c45c; outline-offset: 3px; }
+.ats-spark { width: 0.85rem; height: 0.85rem; fill: #f0c45c; animation: ats-twinkle 2.4s ease-in-out infinite; }
+@keyframes ats-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(0.7) rotate(20deg); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .ats-spark { animation: none; } .ats-cta:hover { transform: none; } }
 
 /* Top bar */
 .top {
