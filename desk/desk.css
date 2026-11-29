@@ -1361,3 +1361,24 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .app-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 10px 0 16px; align-items: start; }
 .app-shots > div { display: grid; gap: 10px; }
 .app-shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
+/* four case studies on the shelf (Jenny 11-29) */
+.shelf { gap: 22px; }
+.shelf .book { width: 196px; min-height: 296px; padding: 18px 16px 20px 28px; }
+.shelf .book-title { font-size: 25px; }
+.shelf .book-dek { font-size: 14px; }
+.book-coastal { background: #3f6f86; transform: rotate(-1deg); }
+.book-coastal.book { min-height: 304px; }
+.book-marvin { background: var(--night); transform: rotate(2deg); }
+.book-marvin.book { min-height: 284px; }
+@media (max-width: 699px) {
+  .shelf .book { width: min(100%, 320px); min-height: 0; padding-bottom: 20px; }
+  .book-coastal, .book-marvin { transform: none; }
+}
+.note .reviews { gap: 30px 18px; }
+.note .reviews figure { box-sizing: border-box; }
+.note .app-shots { margin: 0 0 30px; }
+/* Firefox makes native list markers half a line taller, so draw the bullet ourselves */
+.note ul.samples { list-style: none; }
+.note ul.samples > li { position: relative; }
+.note ul.samples > li::before { content: "\25E6"; position: absolute; left: -1.05rem; top: 0; line-height: 30px; color: var(--ink); }

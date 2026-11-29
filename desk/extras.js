@@ -252,14 +252,27 @@
   'use strict';
   const RULE = 30;
   const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .numbers, .reviews, .app-shots';
+  // (Jenny 11-29: "in the lines on every browser") each block starts AND ends on a rule,
+  // sticky notes are whole lines tall, and margins count, so no browser's rounding drifts
   function snap(note) {
     const top = note.getBoundingClientRect().top + parseFloat(getComputedStyle(note).paddingTop);
+    const off = (y) => (((y - top) % RULE) + RULE) % RULE;
+    const up = (v) => Math.round(((RULE - v) % RULE) * 100) / 100;
+    note.querySelectorAll('.reviews > figure').forEach((f) => {
+      f.style.minHeight = '';
+      const h = f.getBoundingClientRect().height;
+      f.style.minHeight = Math.ceil((h - 0.5) / RULE) * RULE + 'px';
+    });
     note.querySelectorAll(MEDIA).forEach((m) => {
       if (m.parentElement.closest(MEDIA)) return;
-      const pad = parseFloat(m.style.paddingBottom) || 0;
-      const end = m.getBoundingClientRect().bottom - pad - top;
-      const extra = Math.round(((RULE - (end % RULE)) % RULE) * 100) / 100;
-      if (Math.abs(extra - pad) > 0.5) m.style.paddingBottom = extra + 'px';
+      if (m.dataset.mt === undefined) m.dataset.mt = parseFloat(getComputedStyle(m).marginTop) || 0;
+      m.style.marginTop = m.dataset.mt + 'px';
+      m.style.paddingBottom = '';
+      const t = off(m.getBoundingClientRect().top);
+      if (t > 0.5 && RULE - t > 0.5) m.style.marginTop = (+m.dataset.mt + up(t)) + 'px';
+      const mb = parseFloat(getComputedStyle(m).marginBottom) || 0;
+      const b = off(m.getBoundingClientRect().bottom + mb);
+      if (b > 0.5 && RULE - b > 0.5) m.style.paddingBottom = up(b) + 'px';
     });
   }
   const watched = new WeakSet();
