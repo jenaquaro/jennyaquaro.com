@@ -1132,3 +1132,5 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note .reels figure { margin: 0; }
 .note .reels video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); background: #111; }
 .note .reels figcaption { font-family: var(--hand); font-size: 14px; line-height: 1.25; color: var(--ink-soft); margin-top: 4px; }
+.note .shot img + img { margin-top: 14px; transform: rotate(0.5deg); }
+.note .reels-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 330px; }
