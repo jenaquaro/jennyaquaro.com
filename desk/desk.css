@@ -1151,3 +1151,82 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note .ig p.ig-views { margin: 0; padding: 2px 9px 0; }
 .note .ig p.ig-cap { margin: 0; padding: 4px 9px 9px; font-size: inherit; line-height: inherit; }
 .note .ig p.ig-cap { padding-bottom: 0; margin: 4px 0 9px; padding-top: 0; }
+
+/* ---------- the game box ---------- */
+
+.win[data-app="games"] .win-body { background: var(--paper); }
+.gbox { padding: 16px 18px 20px; }
+.gbox-note { margin: 0 0 12px; font-family: var(--hand); font-size: 15px; color: var(--ink-soft); }
+.gbox-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.gbox-game { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 12px 8px 8px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 12px 9px 13px 10px; color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s, background .15s; }
+.gbox-game:hover { background: #f1e4c8; transform: rotate(-.4deg) translateY(-1px); }
+.gbox-game .ic { flex: none; width: 52px; height: 52px; color: var(--ink); }
+.gbox-game span { display: flex; flex-direction: column; gap: 1px; }
+.gbox-game b { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.gbox-game small { font-family: var(--hand); font-size: 13.5px; color: var(--ink-soft); line-height: 1.3; }
+.gbox-game em { font-family: var(--hand); font-style: normal; font-size: 12.5px; color: var(--ox); }
+
+/* Spoiler sweeper */
+.win[data-app="mines"] .win-body { background: var(--paper-2); }
+.mines { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 14px 16px; min-height: 100%; }
+.mines-top { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 324px; font-family: var(--mono); font-size: 15px; color: var(--ink); }
+.mines-top span { min-width: 64px; padding: 3px 8px; background: #241715; color: var(--mustard-2); border-radius: 6px; text-align: center; }
+.mines-face { width: 40px; height: 40px; font-size: 22px; line-height: 1; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; cursor: pointer; box-shadow: 2px 2px 0 rgba(42, 26, 22, .2); }
+.mines-face:active { transform: translate(1px, 1px); box-shadow: none; }
+.mines-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; width: 100%; max-width: 324px; padding: 6px; background: var(--wood-2); border: 1.5px solid var(--ink); border-radius: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mc { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: linear-gradient(#e9c98a, #d6a95e); box-shadow: inset 0 -3px 0 rgba(106, 66, 43, .45), inset 0 2px 0 rgba(255, 246, 220, .6); font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.mc:hover:not(.is-open) { filter: brightness(1.06); }
+.mc.is-open { background: var(--paper); box-shadow: inset 0 0 0 1px rgba(106, 66, 43, .2); cursor: default; }
+.mc[data-n="1"] { color: var(--teal); }
+.mc[data-n="2"] { color: var(--sage); }
+.mc[data-n="3"] { color: var(--ox-2); }
+.mc[data-n="4"] { color: #5b3d7a; }
+.mc[data-n="5"], .mc[data-n="6"], .mc[data-n="7"], .mc[data-n="8"] { color: var(--ox); }
+.mc.is-flag::after { content: ""; display: block; width: 38%; height: 58%; margin: 0 auto; background: var(--ox-2); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+.mc.is-spoiler { background: #f3d5c8; color: var(--ox); }
+.mc.is-boom { background: var(--ox-2); color: var(--paper); }
+.mc.is-wrong { background: #cfc3a8; }
+.mines-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--hand); font-size: 14px; color: var(--ink-soft); text-align: center; }
+.mines-flag { padding: 4px 12px; font-family: var(--hand); font-size: 14px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; color: var(--ink); cursor: pointer; }
+.mines-flag[aria-pressed="true"] { background: var(--ox-2); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .mines-flag { display: none; } }
+
+/* Solitaire */
+.win[data-app="cards"] .win-body { background: #2f4a44; background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 6px 6px; }
+.sol { padding: 10px 12px 18px; }
+.sol-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--hand); color: var(--paper); }
+.sol-btn { padding: 3px 12px; font-family: var(--hand); font-size: 14px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; color: var(--ink); cursor: pointer; }
+.sol-btn:disabled { opacity: .5; cursor: default; }
+.sol-info { margin-left: auto; font-size: 14px; opacity: .9; }
+.sol-table { --cw: 60px; --ch: 84px; --fan: 23px; --fan-down: 10px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.sol-row { display: grid; grid-template-columns: repeat(7, var(--cw)); gap: 8px; margin-bottom: 14px; }
+.sol-tabs { display: grid; grid-template-columns: repeat(7, var(--cw)); gap: 8px; align-items: start; }
+.sol-col { position: relative; min-height: calc(var(--ch) + 6 * var(--fan)); }
+.sol-col .pc { position: absolute; left: 0; top: calc(var(--down) * var(--fan-down) + (var(--i) - var(--down)) * var(--fan)); }
+.pc, .pslot { display: block; width: var(--cw); height: var(--ch); padding: 0; border-radius: calc(var(--cw) * .09); cursor: pointer; }
+.pslot { position: relative; background: rgba(0, 0, 0, .12); border: 1.5px dashed rgba(245, 236, 217, .45); }
+.slot-mark { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--cw) * .42); color: rgba(245, 236, 217, .45); }
+.pc { position: relative; background: #fffaf0; border: 1.5px solid var(--ink); color: var(--ink); font-family: var(--serif); text-align: left; box-shadow: 0 1px 0 rgba(0, 0, 0, .25); transition: transform .12s; }
+.pc.is-red { color: var(--ox-2); }
+.pc.is-back { background: var(--ox); background-image: repeating-linear-gradient(45deg, rgba(244, 208, 131, .28) 0 2px, transparent 2px 7px), repeating-linear-gradient(-45deg, rgba(244, 208, 131, .28) 0 2px, transparent 2px 7px); box-shadow: inset 0 0 0 3px #fffaf0, 0 1px 0 rgba(0, 0, 0, .25); cursor: default; }
+.sol-stock.pc.is-back { cursor: pointer; }
+.c-tl { position: absolute; top: 3px; left: 4px; display: flex; flex-direction: column; align-items: center; font-size: calc(var(--cw) * .22); font-weight: 700; line-height: 1; }
+.c-tl i { font-style: normal; font-size: .9em; }
+.c-mid { position: absolute; right: 8%; bottom: 6%; font-size: calc(var(--cw) * .46); line-height: 1; }
+.pc.is-sel { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--mustard-2), 0 4px 8px rgba(0, 0, 0, .3); z-index: 2; }
+.pc:focus-visible, .pslot:focus-visible { outline: 3px solid var(--mustard-2); outline-offset: 1px; }
+.pc.is-hop { animation: card-hop .6s ease-in-out 3 alternate; }
+@keyframes card-hop { to { transform: translateY(-14px) rotate(-4deg); } }
+
+/* Night moths */
+.win[data-app="moths"] .win-body { background: #121d27; overflow: hidden; }
+.moths { position: relative; height: 100%; min-height: 300px; }
+.moths-cv { display: block; touch-action: none; outline: none; }
+.moths-hud { position: absolute; top: 8px; left: 12px; right: 12px; font-family: var(--mono); font-size: 13px; color: var(--mustard-2); pointer-events: none; white-space: pre; }
+.moths-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; color: var(--paper); font-family: var(--hand); font-size: 15px; background: rgba(18, 29, 39, .55); }
+.moths-msg[hidden] { display: none; }
+.moths-msg b { font-family: var(--script); font-size: 34px; font-weight: 400; color: var(--mustard-2); }
+.moths-msg span { max-width: 30ch; }
+.moths-msg small { font-size: 13px; opacity: .75; }
+.moths-go { margin-top: 6px; padding: 6px 20px; font-family: var(--hand); font-size: 16px; background: var(--mustard); border: 1.5px solid var(--ink); border-radius: 16px; color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 rgba(0, 0, 0, .3); }
+.slot-mark.is-red { color: rgba(222, 130, 110, .55); }

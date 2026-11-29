@@ -20,7 +20,11 @@
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
     notebook:  { title: 'Notebook',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
     mail:      { title: 'Mail',               w: 560, h: 330, x: 0.93, y: 0.5,  page: 'index.html' },
-    resume:    { title: 'Resume',             w: 430, h: 410, x: 0.7,  y: 0.35 }
+    resume:    { title: 'Resume',             w: 430, h: 410, x: 0.7,  y: 0.35 },
+    games:     { title: 'Game box',           w: 420, h: 360, x: 0.3,  y: 0.45 },
+    mines:     { title: 'Spoiler sweeper',    w: 380, h: 500, x: 0.35, y: 0.2 },
+    cards:     { title: 'Solitaire',          w: 700, h: 600, x: 0.45, y: 0.1 },
+    moths:     { title: 'Night moths',        w: 460, h: 620, x: 0.55, y: 0.1 }
   };
 
   const open = new Map();   // id -> { el, opener, stop }
@@ -562,6 +566,7 @@
     if (id === 'moodreads' || id === 'autoshop') buildCase(body, app.page).then(done, () => fallback(body, app.page));
     else if (id === 'notebook') buildNotebook(body).then(done, () => fallback(body, app.page));
     else if (id === 'mail') buildMail(body).then(done, () => fallback(body, app.page));
+    else if (window.DeskGames && window.DeskGames[id]) w.stop = window.DeskGames[id](body, el, play);
     else {
       body.appendChild(fromTemplate(id));
       hydrate(body);
