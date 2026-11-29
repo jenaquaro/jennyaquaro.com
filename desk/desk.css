@@ -928,6 +928,8 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .sheet-link { display: inline-block; padding: 7px 16px 8px; background: var(--ink); color: var(--paper); border-radius: 9px 7px 10px 7px; font-family: var(--hand); font-size: 16px; font-weight: 600; text-decoration: none; }
 .sheet-link:hover { background: var(--ox); }
 .about { background: #fbf5e7; min-height: 100%; }
+.about-photo { width: 170px; margin: 0 auto 26px; padding: 10px 10px 34px; background: #fffaf0; border: 1.5px solid var(--ink); box-shadow: 3px 5px 0 rgba(42, 26, 22, .16); transform: rotate(-2.5deg); }
+.about-photo img { display: block; width: 100%; height: auto; border: 1px solid rgba(42, 26, 22, .25); }
 .about-label { margin: 0 0 8px; font-family: var(--hand); font-size: 15px; font-weight: 600; color: var(--ox); }
 .about .sheet-body + .about-label { margin-top: 26px; }
 .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
