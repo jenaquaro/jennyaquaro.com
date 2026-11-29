@@ -325,3 +325,14 @@ ol.steps b { font-weight: 600; }
 /* Screenshot inside a More work entry */
 .shot { margin: 1rem 0 0; }
 .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
+
+/* App screenshots strip on the case study */
+.demo, .screens { grid-column: 1 / -1 !important; display: grid; gap: 1rem; margin: 1.5rem 0; }
+.demo { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
+.screens { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 760px) { .screens { grid-template-columns: repeat(4, 1fr); } }
+.demo figure, .screens figure { margin: 0; }
+.demo video, .screens img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); background: #1b1424; }
+.demo figcaption, .screens figcaption, .screens-note { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.4; color: var(--ink-soft); margin-top: 0.5rem; }
+.screens-note { grid-column: 1 / -1; margin: 0 0 2rem; font-size: 0.875rem; }
+.shot-tall { max-width: 300px; }

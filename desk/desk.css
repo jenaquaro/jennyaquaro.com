@@ -1116,3 +1116,15 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 @supports (-moz-appearance: none) {
   .win-body, .sheet { scrollbar-width: thin; scrollbar-color: var(--bead) transparent; }
 }
+
+/* screenshots pulled in from the plain pages */
+.page .demo, .page .screens { display: grid; gap: 12px; margin: 18px 0; }
+.page .demo { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; }
+.page .screens { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .win.is-zoomed .page .screens { grid-template-columns: repeat(4, 1fr); } }
+.page .demo figure, .page .screens figure { margin: 0; }
+.page .demo video, .page .screens img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1.5px solid var(--ink); background: #1b1424; }
+.page .demo figcaption, .page .screens figcaption, .page .screens-note { font-family: var(--hand); font-size: 14px; line-height: 1.3; color: var(--ink-soft); margin-top: 6px; }
+.note .shot { margin: 14px 0 30px; }
+.note .shot-tall { max-width: 260px; }
+.note .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); box-shadow: 3px 4px 0 rgba(42, 26, 22, 0.18); transform: rotate(-0.6deg); }
