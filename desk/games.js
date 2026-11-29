@@ -32,7 +32,6 @@
 
   function games(body) {
     const box = h('div', 'gbox');
-    box.appendChild(h('p', 'gbox-note', 'Nobody needs these. They\'re here anyway.'));
     const list = h('ul', 'gbox-list');
     [
       ['mines', 'Minesweeper', 'Nine by nine, ten mines. The first click is always safe.', 'i-g-mines'],

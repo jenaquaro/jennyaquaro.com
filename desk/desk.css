@@ -1160,7 +1160,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 /* ---------- the game box ---------- */
 
 .win[data-app="games"] .win-body { background: var(--paper); }
-.gbox { padding: 16px 18px 20px; }
+.gbox { padding: 18px 18px 20px; }
 .gbox-note { margin: 0 0 12px; font-family: var(--hand); font-size: 15px; color: var(--ink-soft); }
 .gbox-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .gbox-game { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 12px 8px 8px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 12px 9px 13px 10px; color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s, background .15s; }
@@ -1285,3 +1285,8 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 }
 /* the window is mirrored so the moon shows, so mirror the moon back and its phase stays true */
 .edge-window [data-moon], .edge-window .moon-ghost { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+
+/* phones: the name sets a little tighter, so move the sparkle back into the J's loop */
+@media (max-width: 699px) {
+  .hello-sparks .j-spark { transform: translate(26px, 214px) scale(1.25); }
+}
