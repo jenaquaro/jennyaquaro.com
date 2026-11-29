@@ -430,3 +430,10 @@ ol.steps b { font-weight: 600; }
 .chart .dot { fill: var(--accent); }
 .chart-wide { margin: 1.5rem 0; }
 .chart .note { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
+:root { --series-2: #3d6e6a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --series-2: #8fc0bb; } }
+.chart .mark { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .area.s2 { fill: none; }
+.chart .line.s2 { stroke: var(--series-2); }
+.chart .dot.s2 { fill: var(--series-2); }
+.chart.duo .area.s1 { fill: var(--accent-wash); opacity: .8; }

@@ -1331,3 +1331,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .chart .dot { fill: var(--ox); }
 .page .chart-wide { margin: 20px 0; }
 .page .chart .note { font-family: var(--hand); font-size: 13px; fill: var(--ink); }
+.page .chart .mark { stroke: rgba(42, 26, 22, .35); stroke-width: 1; stroke-dasharray: 3 4; }
+.page .chart .area.s2 { fill: none; }
+.page .chart .line.s2 { stroke: #3d6e6a; }
+.page .chart .dot.s2 { fill: #3d6e6a; }
