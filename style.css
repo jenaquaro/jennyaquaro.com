@@ -451,3 +451,4 @@ ol.steps b { font-weight: 600; }
 .reviews figure { margin: 0; padding: .9rem 1rem; background: var(--slot); border-radius: 4px; }
 .reviews blockquote { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1rem; line-height: 1.45; color: var(--ink); }
 .reviews figcaption { font-family: var(--sans); font-size: .8rem; color: var(--ink-soft); }
+.desk-only { display: none; }

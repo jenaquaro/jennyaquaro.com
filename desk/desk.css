@@ -1340,3 +1340,19 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .posts figure { break-inside: avoid; margin: 0 0 12px; }
 .page .posts img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); background: #fff; }
 .page .posts figcaption { margin-top: 5px; font-family: var(--hand); font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
+
+/* reader reviews: sticky notes in the notebook (Jenny 11-29) */
+.note .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px 18px; align-items: start; margin: 30px 0; }
+.note .reviews figure { margin: 0; padding: 12px 14px 12px; background: #fbefb4; box-shadow: 0 1px 2px rgba(42,26,22,.18), 0 4px 10px rgba(42,26,22,.08); transform: rotate(-.8deg); }
+.note .reviews figure:nth-child(3n+2) { background: #f6dcd2; transform: rotate(.7deg); }
+.note .reviews figure:nth-child(3n) { background: #e3e8cf; transform: rotate(-.3deg); }
+.note .reviews blockquote { margin: 0 0 6px; font-size: 15px; line-height: 21px; color: var(--ink); }
+.note .reviews figcaption { font-family: var(--hand); font-size: 12.5px; line-height: 17px; color: var(--ink-soft); }
+.note .desk-only { display: grid; }
+.page .review { margin: 4px 0 22px; }
+.page .review .pull { margin-bottom: 6px; }
+.page .review figcaption { padding-left: 19px; font-size: 13px; color: var(--ink-soft); }
+.page .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; align-items: start; margin: 0 0 24px; }
+.page .reviews figure { margin: 0; padding: 12px 14px; background: var(--paper-2); border-radius: 4px; }
+.page .reviews blockquote { margin: 0 0 6px; font-family: var(--serif); font-size: 15.5px; line-height: 1.45; }
+.page .reviews figcaption { font-size: 12.5px; color: var(--ink-soft); }
