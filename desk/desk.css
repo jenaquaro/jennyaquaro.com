@@ -951,7 +951,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   :root {
     --mb: 44px;
     --desk-h: 76px;
-    --lamp-h: min(27vh, 230px);
+    --lamp-h: var(--fit-lamp, min(27vh, 230px));
     --lamp-right: 18px;
     --glow: calc(var(--lamp-h) * 3.4);
     --candle-w: 38px;
@@ -1003,8 +1003,9 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   .icons .ic { width: 50px; height: 50px; }
   .icons span { font-size: 12.5px; line-height: 1.2; white-space: normal; }
 
-  .blanket { left: 14px; width: 188px; bottom: calc(var(--desk-h) * .8); }
-  .cat { left: 34px; bottom: calc(var(--desk-h) * .8 + 42px); width: 128px; }
+  /* --fit is set by extras.js from the room left under the icons, so the desk fills any phone */
+  .blanket { left: 14px; width: calc(188px * var(--fit, 1)); bottom: calc(var(--desk-h) * .8); }
+  .cat { left: calc(34px * var(--fit, 1)); bottom: calc(var(--desk-h) * .8 + 42px * var(--fit, 1)); width: calc(128px * var(--fit, 1)); }
 
   /* sheets */
   .windows { z-index: 950; }
@@ -1079,16 +1080,12 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 @media (max-width: 699px) and (max-height: 700px) {
   .hello-line { display: none; }
   .icons { top: calc(var(--mb) + 170px); }
-  .lamp, .lamp-btn, .glow { display: none; }
 }
 /* the small window: over the cat on a tall phone, or where the lamp would be on a short one */
 @media (max-width: 699px) and (min-height: 820px) {
   .pocket-window { display: block; left: 106px; bottom: calc(var(--desk-h) * .8 + 100px); width: 90px; }
 }
 /* a medium phone: the two rows of icons reach down to where the lamp's shade would be, so the small window stands in for it */
-@media (max-width: 699px) and (min-height: 701px) and (max-height: 800px) {
-  .lamp, .lamp-btn, .glow { display: none; }
-}
 @media (max-width: 699px) and (min-height: 640px) and (max-height: 800px) {
   .pocket-window { display: block; right: 16px; bottom: calc(var(--desk-h) + 12px); width: 88px; }
 }
@@ -1300,13 +1297,9 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 /* Safari clips a script letter's swash at the edge of the text box, so give the J room inside it */
 .hello-name { padding-left: .5em; margin-left: -.5em; padding-right: .15em; }
 
-/* phones: one bigger window up top, no window on the desk, and the tall plant in its place */
+/* phones: one window up top sized by the screen, no window on the desk, and the tall plant behind the lamp */
 @media (max-width: 699px) {
   .pocket-window:not(.edge-window) { display: none !important; }
-  .pocket-window.edge-window { width: 176px; right: -86px; top: calc(var(--mb) + 52px); }
-  .tall-plant { display: block; --tall: min(27vh, 250px); right: -30px; }
-}
-@media (max-width: 699px) and (max-height: 700px) {
-  .pocket-window.edge-window { width: 140px; right: -68px; top: calc(var(--mb) + 34px); }
-  .tall-plant { --tall: 26vh; }
+  .pocket-window.edge-window { width: 42vw; right: -20vw; top: calc(var(--mb) + 6vh); }
+  .tall-plant { display: block; --tall: var(--fit-plant, min(27vh, 250px)); right: -30px; }
 }

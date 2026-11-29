@@ -209,3 +209,32 @@
     raf = requestAnimationFrame(frame);
   }
 })();
+
+/* ---------- phones: size the desk to the room that's left under the icons ---------- */
+(function () {
+  'use strict';
+  const phone = window.matchMedia('(max-width: 699px)');
+  const root = document.documentElement;
+  function fit() {
+    if (!phone.matches) { ['--fit', '--fit-lamp', '--fit-plant'].forEach((v) => root.style.removeProperty(v)); return; }
+    const icons = document.querySelector('.icons');
+    if (!icons) return;
+    const deskTop = window.innerHeight - 76 * 0.84;
+    const room = deskTop - icons.getBoundingClientRect().bottom - 10;
+    const lamp = Math.max(80, Math.min(260, room * 0.96));
+    root.style.setProperty('--fit-lamp', Math.round(lamp) + 'px');
+    root.style.setProperty('--fit-plant', Math.round(Math.max(120, Math.min(300, room * 0.98))) + 'px');
+    root.style.setProperty('--fit', Math.max(0.6, Math.min(1.05, room / 175)).toFixed(3));
+  }
+  // after sizing, let the desk re-measure its drawings so their line weights match the new size
+  let quiet = false;
+  function fitAndTell() {
+    fit();
+    quiet = true;
+    window.dispatchEvent(new Event('resize'));
+    quiet = false;
+  }
+  fitAndTell();
+  window.addEventListener('resize', () => { if (!quiet) fit(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAndTell);
+})();
