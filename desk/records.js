@@ -189,6 +189,7 @@
     if (crackleSrc) { try { crackleSrc.stop(t + (quick ? 0.06 : 0.85)); } catch (e) { /* done */ } crackleSrc = null; }
   }
 
+  let current = -1; // survives the window closing, so the music can keep playing
   function records(body, win) {
     const wrap = h('div', 'rp');
     const deck = h('div', 'rp-deck');
@@ -230,8 +231,6 @@
 
     const label = deck.querySelector('.rp-label');
     const bars = Array.from(deck.querySelectorAll('.rp-meter rect'));
-    let current = -1;
-
     function show() {
       wrap.classList.toggle('is-playing', playing);
       btns.forEach((b, i) => b.setAttribute('aria-pressed', String(playing && i === current)));
@@ -250,8 +249,8 @@
       show();
     }
     show();
-    // the music keeps going while the window is minimized, and stops when it closes
-    return () => { onBeat = null; stopNow(); };
+    // the music keeps going when the window closes; open it again to stop it
+    return () => { onBeat = null; };
   }
 
   window.DeskGames = window.DeskGames || {};
