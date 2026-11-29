@@ -1297,3 +1297,5 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   .hello-sparks .top-spark { transform: translate(440px, 92px) scale(2.1); }
   .hello-sparks .top-spark-2 { transform: translate(478px, 140px) scale(1); }
 }
+/* Safari clips a script letter's swash at the edge of the text box, so give the J room inside it */
+.hello-name { padding-left: .5em; margin-left: -.5em; padding-right: .15em; }
