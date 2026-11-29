@@ -1329,3 +1329,5 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .chart .area { fill: rgba(140, 47, 42, .12); }
 .page .chart .line { fill: none; stroke: var(--ox); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .page .chart .dot { fill: var(--ox); }
+.page .chart-wide { margin: 20px 0; }
+.page .chart .note { font-family: var(--hand); font-size: 13px; fill: var(--ink); }

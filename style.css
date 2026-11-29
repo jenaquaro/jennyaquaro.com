@@ -428,3 +428,5 @@ ol.steps b { font-weight: 600; }
 .chart .area { fill: var(--accent-wash); }
 .chart .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .chart .dot { fill: var(--accent); }
+.chart-wide { margin: 1.5rem 0; }
+.chart .note { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
