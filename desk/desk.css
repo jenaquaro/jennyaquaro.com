@@ -1093,3 +1093,24 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   .steam path { opacity: .6; transform: none; }
   .cat .zzz path { opacity: .8; }
 }
+
+/* ---------- scrollbars: a wooden bead on a thread, like the lamp's pull chain ---------- */
+.win-body, .sheet { --thread: var(--paper-3); --bead: var(--wood); --bead-hover: var(--ox-2); }
+.win[data-app="marvin"] .win-body { --thread: #4a3a33; --bead: #c9a46a; --bead-hover: #e8c27c; }
+.win-body::-webkit-scrollbar, .sheet::-webkit-scrollbar { width: 14px; height: 14px; }
+.win-body::-webkit-scrollbar-track, .sheet::-webkit-scrollbar-track {
+  background: linear-gradient(var(--thread), var(--thread)) center / 2px 100% no-repeat;
+  margin: 8px 0;
+}
+.win-body::-webkit-scrollbar-thumb, .sheet::-webkit-scrollbar-thumb {
+  background: var(--bead);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 36px;
+}
+.win-body::-webkit-scrollbar-thumb:hover, .sheet::-webkit-scrollbar-thumb:hover { background-color: var(--bead-hover); }
+.win-body::-webkit-scrollbar-corner, .sheet::-webkit-scrollbar-corner { background: transparent; }
+@supports (-moz-appearance: none) {
+  .win-body, .sheet { scrollbar-width: thin; scrollbar-color: var(--bead) transparent; }
+}
