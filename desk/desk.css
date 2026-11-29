@@ -1299,3 +1299,14 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 }
 /* Safari clips a script letter's swash at the edge of the text box, so give the J room inside it */
 .hello-name { padding-left: .5em; margin-left: -.5em; padding-right: .15em; }
+
+/* phones: one bigger window up top, no window on the desk, and the tall plant in its place */
+@media (max-width: 699px) {
+  .pocket-window:not(.edge-window) { display: none !important; }
+  .pocket-window.edge-window { width: 176px; right: -86px; top: calc(var(--mb) + 52px); }
+  .tall-plant { display: block; --tall: min(27vh, 250px); right: -30px; }
+}
+@media (max-width: 699px) and (max-height: 700px) {
+  .pocket-window.edge-window { width: 140px; right: -68px; top: calc(var(--mb) + 34px); }
+  .tall-plant { --tall: 26vh; }
+}
