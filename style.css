@@ -447,13 +447,13 @@ ol.steps b { font-weight: 600; }
 .review { margin: .25rem 0 1.75rem; }
 .review .pull { margin-bottom: .4rem; }
 .review figcaption { padding-left: 1.5rem; font-size: .85rem; color: var(--ink-soft); font-family: var(--sans); }
-.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; align-items: start; max-width: var(--measure); margin: 0 0 1.5rem; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); gap: 1rem; align-items: start; max-width: var(--measure); min-width: 0; margin: 0 0 1.5rem; }
 .reviews figure { margin: 0; padding: .9rem 1rem; background: var(--slot); border-radius: 4px; }
 .reviews blockquote { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1rem; line-height: 1.45; color: var(--ink); }
 .reviews figcaption { font-family: var(--sans); font-size: .8rem; color: var(--ink-soft); }
-.desk-only { display: none; }
 
 /* side project screenshots (Jenny 11-29) */
 .app-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 10px 0 16px; align-items: start; }
 .app-shots > div { display: grid; gap: 10px; }
 .app-shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.feature > div { min-width: 0; }
