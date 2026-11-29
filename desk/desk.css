@@ -1382,3 +1382,4 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note ul.samples { list-style: none; }
 .note ul.samples > li { position: relative; }
 .note ul.samples > li::before { content: "\25E6"; position: absolute; left: -1.05rem; top: 0; line-height: 30px; color: var(--ink); }
+.cat-mini.is-high { position: fixed; }

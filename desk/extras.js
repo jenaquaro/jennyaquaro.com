@@ -104,9 +104,17 @@
   function follow() {
     if (!napper) return;
     const w = napper._win;
-    napper.style.left = (w.offsetLeft + w.offsetWidth - 150) + 'px';
-    napper.style.top = (w.offsetTop - 52) + 'px';
-    napper.style.zIndex = (+w.style.zIndex || 0) + 1;
+    // a window pushed up against the menu bar leaves no room above it, and the bar would
+    // hide the cat's head, so she climbs onto her own layer above the bar (Jenny 11-29)
+    const r = w.getBoundingClientRect();
+    const bar = $('.menubar');
+    const high = bar && r.top - 52 < bar.getBoundingClientRect().bottom;
+    const home = high ? document.body : $('#windows');
+    if (napper.parentNode !== home) home.appendChild(napper);
+    napper.classList.toggle('is-high', !!high);
+    napper.style.left = (high ? r.left : w.offsetLeft) + w.offsetWidth - 150 + 'px';
+    napper.style.top = (high ? Math.max(2, r.top - 52) : w.offsetTop - 52) + 'px';
+    napper.style.zIndex = high ? 901 : (+w.style.zIndex || 0) + 1;
     requestAnimationFrame(follow);
   }
   function goHome(woke) {
