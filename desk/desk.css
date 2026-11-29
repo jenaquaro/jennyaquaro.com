@@ -1128,3 +1128,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .note .shot { margin: 14px 0 30px; }
 .note .shot-tall { max-width: 260px; }
 .note .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); box-shadow: 3px 4px 0 rgba(42, 26, 22, 0.18); transform: rotate(-0.6deg); }
+.note .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; max-width: 480px; }
+.note .reels figure { margin: 0; }
+.note .reels video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--ink); background: #111; }
+.note .reels figcaption { font-family: var(--hand); font-size: 14px; line-height: 1.25; color: var(--ink-soft); margin-top: 4px; }

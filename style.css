@@ -336,3 +336,8 @@ ol.steps b { font-weight: 600; }
 .demo figcaption, .screens figcaption, .screens-note { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.4; color: var(--ink-soft); margin-top: 0.5rem; }
 .screens-note { grid-column: 1 / -1; margin: 0 0 2rem; font-size: 0.875rem; }
 .shot-tall { max-width: 300px; }
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0 0.5rem; max-width: 560px; }
+.reels figure { margin: 0; }
+.reels video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); background: #111; }
+.reels figcaption { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); margin-top: 0.4rem; }
+@media (max-width: 480px) { .reels { gap: 0.5rem; } .reels figcaption { font-size: 0.75rem; } }

@@ -234,6 +234,7 @@
     const copy = document.importNode(node, true);
     $$('script, style', copy).forEach((el) => el.remove());
     $$('[src]', copy).forEach((el) => el.setAttribute('src', new URL(el.getAttribute('src'), base).href));
+    $$('[poster]', copy).forEach((el) => el.setAttribute('poster', new URL(el.getAttribute('poster'), base).href));
     const links = copy.matches && copy.matches('a[href]') ? [copy].concat($$('a[href]', copy)) : $$('a[href]', copy);
     links.forEach((a) => {
       const href = a.getAttribute('href');
