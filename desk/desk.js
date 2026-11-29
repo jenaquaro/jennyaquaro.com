@@ -26,6 +26,190 @@
   const open = new Map();   // id -> { el, opener, stop }
   let z = 10;
 
+  /* ---------- what the room remembers ---------- */
+
+  // The lamp, the candle and the sound setting. Storage can be blocked, so nothing depends on it.
+  const KEEP = 'desk-room';
+  const kept = (function () {
+    try {
+      const was = JSON.parse(window.localStorage.getItem(KEEP));
+      return was && typeof was === 'object' ? was : {};
+    } catch (e) {
+      return {};
+    }
+  })();
+  let lampOn = kept.lamp !== 0;
+  let candleLit = kept.candle !== 0;
+  let soundOn = kept.sound === 1;
+
+  function keep() {
+    try {
+      window.localStorage.setItem(KEEP, JSON.stringify({ lamp: +lampOn, candle: +candleLit, sound: +soundOn }));
+    } catch (e) { /* the room still works, it just won't be remembered */ }
+  }
+
+  /* ---------- sounds ---------- */
+
+  // Off until the Sound button turns them on. Every sound is made here from noise and a
+  // couple of oscillators, kept low and soft. The AudioContext isn't made until the first
+  // press that needs it.
+  const soundBtn = $('#sound');
+  const live = new Set();
+  let ac = null;
+  let mix = null;
+  let hiss = null;
+
+  function audio() {
+    if (!soundOn || document.hidden) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!ac) {
+        ac = new AC();
+        mix = ac.createGain();
+        mix.gain.value = 0.55;
+        const soften = ac.createBiquadFilter();
+        soften.type = 'lowpass';
+        soften.frequency.value = 5200;
+        mix.connect(soften);
+        soften.connect(ac.destination);
+        // two seconds of noise that every sound borrows from
+        hiss = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+        const data = hiss.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+    } catch (e) {
+      return null;
+    }
+    return ac;
+  }
+
+  function track(src, t, dur) {
+    live.add(src);
+    src.onended = () => live.delete(src);
+    src.start(t);
+    src.stop(t + dur);
+    return src;
+  }
+
+  function noise(a, t, dur) {
+    const src = a.createBufferSource();
+    src.buffer = hiss;
+    src.loop = true;
+    src.loopStart = Math.random();
+    return track(src, t, dur);
+  }
+
+  function tone(a, t, dur, type, hz) {
+    const osc = a.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(hz, t);
+    return track(osc, t, dur);
+  }
+
+  function filter(a, type, hz, q) {
+    const f = a.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = hz;
+    f.Q.value = q || 0.7;
+    return f;
+  }
+
+  // a gain that rises to its peak and dies away, already wired to the mix
+  function swell(a, t, peak, rise, fall) {
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + rise);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + rise + fall);
+    g.connect(mix);
+    return g;
+  }
+
+  const play = {
+    // the lamp's pull chain: a small bead tick and the switch under it
+    chain(on, soft) {
+      const a = audio();
+      if (!a) return;
+      const t = a.currentTime + 0.01;
+      const k = soft ? 0.5 : 1;
+      noise(a, t, 0.08).connect(filter(a, 'bandpass', on ? 2000 : 1650, 2.2)).connect(swell(a, t, 0.5 * k, 0.002, 0.04));
+      const thunk = tone(a, t, 0.12, 'sine', on ? 150 : 124);
+      thunk.frequency.exponentialRampToValueAtTime(72, t + 0.07);
+      thunk.connect(swell(a, t, 0.1 * k, 0.003, 0.08));
+    },
+    // the candle blown out: one short breath that closes down as it fades
+    breath() {
+      const a = audio();
+      if (!a) return;
+      const t = a.currentTime + 0.01;
+      const low = filter(a, 'lowpass', 1500, 0.5);
+      low.frequency.setValueAtTime(1500, t);
+      low.frequency.exponentialRampToValueAtTime(380, t + 0.42);
+      noise(a, t, 0.55).connect(filter(a, 'highpass', 240, 0.5)).connect(low).connect(swell(a, t, 0.3, 0.05, 0.4));
+    },
+    // relit: a little scratch, then the flame catching
+    strike(wait) {
+      const a = audio();
+      if (!a) return;
+      const t = a.currentTime + 0.01 + (wait || 0);
+      noise(a, t, 0.1).connect(filter(a, 'bandpass', 2900, 0.9)).connect(swell(a, t, 0.14, 0.004, 0.06));
+      noise(a, t + 0.05, 0.32).connect(filter(a, 'lowpass', 650, 0.5)).connect(swell(a, t + 0.05, 0.15, 0.04, 0.22));
+    },
+    // the cat: low noise and a hum, pulsed about 24 times a second, over two slow breaths
+    purr() {
+      const a = audio();
+      if (!a) return;
+      const t = a.currentTime + 0.02;
+      const pulse = a.createGain();
+      pulse.gain.value = 0.55;
+      const beat = tone(a, t, 2.1, 'sine', 25);
+      beat.frequency.linearRampToValueAtTime(22, t + 2);
+      const depth = a.createGain();
+      depth.gain.value = 0.45;
+      beat.connect(depth);
+      depth.connect(pulse.gain);
+      noise(a, t, 2.1).connect(filter(a, 'lowpass', 300, 0.6)).connect(pulse);
+      const hum = a.createGain();
+      hum.gain.value = 0.35;
+      tone(a, t, 2.1, 'triangle', 54).connect(hum);
+      hum.connect(pulse);
+      const body = a.createGain();
+      body.gain.setValueAtTime(0.0001, t);
+      body.gain.linearRampToValueAtTime(0.5, t + 0.3);
+      body.gain.linearRampToValueAtTime(0.3, t + 0.95);
+      body.gain.linearRampToValueAtTime(0.46, t + 1.3);
+      body.gain.linearRampToValueAtTime(0.0001, t + 2.05);
+      pulse.connect(body);
+      body.connect(mix);
+    },
+    // a window opening: a very quiet slide of paper
+    paper() {
+      const a = audio();
+      if (!a) return;
+      const t = a.currentTime + 0.01;
+      noise(a, t, 0.14).connect(filter(a, 'bandpass', 2300, 0.6)).connect(swell(a, t, 0.045, 0.015, 0.09));
+    }
+  };
+
+  // stop whatever is playing. Used when sound is turned off and when the tab is hidden.
+  function hush() {
+    live.forEach((src) => { try { src.stop(); } catch (e) { /* already done */ } });
+    live.clear();
+    if (ac && ac.state === 'running') ac.suspend().catch(() => {});
+  }
+
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    keep();
+    // one soft tick, so turning it on tells you it worked
+    if (soundOn) play.chain(true, true);
+    else hush();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+
   /* ---------- the plain pages ---------- */
 
   const pages = {};
@@ -365,6 +549,7 @@
     }
 
     markDock(id, true);
+    play.paper();
     if (!calm.matches) {
       el.classList.add('is-opening');
       el.addEventListener('animationend', () => el.classList.remove('is-opening'), { once: true });
@@ -517,7 +702,7 @@
   // Each drawing is sized by the viewport, so tell it how many of its own units make one
   // screen pixel. The stylesheet multiplies its line widths by that.
   function fitPen() {
-    $$('.scene > svg[viewBox], .nook-front, .cat svg, .lamp-btn svg, .candle svg').forEach((svg) => {
+    $$('.scene > svg[viewBox], .nook-front, .pocket-window, .cat svg, .lamp-btn svg, .candle svg').forEach((svg) => {
       const wide = svg.getBoundingClientRect().width;
       if (wide) svg.style.setProperty('--u', (svg.viewBox.baseVal.width / wide).toFixed(3));
     });
@@ -536,6 +721,7 @@
     cat.classList.toggle('is-awake', awake);
     cat.setAttribute('aria-pressed', String(awake));
     if (awake) {
+      play.purr();
       nap = setTimeout(() => {
         cat.classList.remove('is-awake');
         cat.setAttribute('aria-pressed', 'false');
@@ -549,8 +735,6 @@
   const lamp = $('#lamp');
   const lampArt = $('.scene .lamp');
   const candle = $('#candle');
-  let lampOn = true;
-  let candleLit = true;
 
   function setRoom() {
     room.classList.toggle('lights-off', !lampOn);
@@ -569,20 +753,76 @@
 
   lamp.addEventListener('click', () => {
     lampOn = !lampOn;
+    play.chain(lampOn);
     if (lampOn) {
+      if (!candleLit) play.strike(0.22);
       candleLit = true;
       candle.classList.remove('is-puffing');
     }
     replay(lampArt, 'is-tugged');
     setRoom();
+    keep();
   });
 
   candle.addEventListener('click', () => {
     candleLit = !candleLit;
-    if (candleLit) candle.classList.remove('is-puffing');
-    else replay(candle, 'is-puffing');
+    if (candleLit) {
+      play.strike();
+      candle.classList.remove('is-puffing');
+    } else {
+      play.breath();
+      replay(candle, 'is-puffing');
+    }
     setRoom();
+    keep();
   });
+
+  /* ---------- the sky by the visitor's clock ---------- */
+
+  const TIMES = ['night', 'dawn', 'day', 'dusk'];
+  // ?time=day and so on, for looking at one sky
+  const fixedTime = new URLSearchParams(location.search).get('time');
+  let sky = 'night';
+  let skyTimer = null;
+
+  function timeNow() {
+    if (TIMES.indexOf(fixedTime) !== -1) return fixedTime;
+    const h = new Date().getHours();
+    if (h < 5 || h >= 21) return 'night';
+    if (h < 10) return 'dawn';
+    if (h < 17) return 'day';
+    return 'dusk';
+  }
+
+  // The same four skies show above the dark when the lamp is off
+  $('.nook-night .skies').append(...$$('.scene .skies > .sky').map((g) => g.cloneNode(true)));
+
+  // Bring the new sky to the front and fade it in over the old one, then let the old one go
+  function setSky(name, now) {
+    if (name === sky) return;
+    sky = name;
+    room.dataset.time = name;
+    clearTimeout(skyTimer);
+    const settle = () => $$('.sky.is-on').forEach((g) => { if (g.dataset.sky !== sky) g.classList.remove('is-on'); });
+    $$('.skies').forEach((set) => {
+      const next = $('[data-sky="' + name + '"]', set);
+      set.appendChild(next);
+      void next.getBoundingClientRect();
+      next.classList.add('is-on');
+    });
+    if (now || calm.matches) settle();
+    else skyTimer = setTimeout(settle, 3400);
+  }
+
+  // Come back to the room as it was left, with no fade and no smoke
+  room.classList.add('restoring');
+  setSky(timeNow(), true);
+  setRoom();
+  requestAnimationFrame(() => requestAnimationFrame(() => room.classList.remove('restoring')));
+  setInterval(() => {
+    setSky(timeNow());
+    if (calm.matches) stillFae();
+  }, 20000);
 
   /* ---------- faelights ---------- */
 
@@ -601,9 +841,10 @@
     { x: 0.80, y: 0.60, r: 30 },
     { x: 0.15, y: 0.71, r: 26 }
   ];
+  // the two outside keep to the dark hours: both at night, one at dusk, one faint at dawn
   const OUTSIDE = [
-    { x: 0.30, y: 0.50, r: 0.075 },
-    { x: 0.70, y: 0.49, r: 0.07 }
+    { x: 0.30, y: 0.50, r: 0.075, when: { night: 1, dusk: 0.85, dawn: 0.45 } },
+    { x: 0.70, y: 0.49, r: 0.07, when: { night: 1 } }
   ];
 
   const faeRoom = $('.fae');
@@ -629,6 +870,7 @@
     const rnd = (n) => Math.abs(seed(n));
     return {
       el, spec, outside,
+      k: outside ? spec.when[sky] || 0 : 1,
       size: 0.72 + rnd(1) * 0.5,
       // two slow sways and a small bob on each axis
       fx: 0.035 + rnd(2) * 0.03, fy: 0.03 + rnd(3) * 0.03,
@@ -690,7 +932,8 @@
       }
       const fade = 0.5 + 0.5 * Math.sin(t * m.ff * 6.28 + m.pf);
       const shimmer = 0.86 + 0.14 * Math.sin(t * m.ft + m.pt);
-      const glow = Math.min(1, (0.1 + 0.82 * fade * fade) * shimmer * (lampOn ? 0.86 : 1.15));
+      if (m.outside) m.k += ((m.spec.when[sky] || 0) - m.k) * 0.02;
+      const glow = Math.min(1, (0.1 + 0.82 * fade * fade) * shimmer * (lampOn ? 0.86 : 1.15)) * m.k;
       m.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) scale(' + (m.size * gain).toFixed(3) + ')';
       m.el.style.opacity = glow.toFixed(3);
     });
@@ -701,7 +944,7 @@
     motes.forEach((m) => {
       const p = moteAt(m, 40);
       m.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) scale(' + m.size.toFixed(3) + ')';
-      m.el.style.opacity = '0.38';
+      m.el.style.opacity = (0.38 * (m.outside ? m.spec.when[sky] || 0 : 1)).toFixed(2);
     });
   }
 

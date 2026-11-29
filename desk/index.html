@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Borel&family=Parisienne&family=Klee+One:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="desk.css?v=2">
+  <link rel="stylesheet" href="desk.css?v=3">
 </head>
-<body class="boot">
+<body class="boot" data-time="night">
 
   <!-- Shared art: the leaf, the sparkle and the six icons -->
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -100,6 +100,14 @@
       <button type="button" data-open="mail">Contact</button>
       <a class="mb-ats" href="../index.html">ATS version</a>
     </nav>
+    <button class="mb-sound" id="sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9.5H7.5L12 5.5V18.5L7.5 14.5H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path class="snd-on" d="M15.4 9.3C16.7 10.8 16.7 13.2 15.4 14.7M18.1 6.9C20.7 9.8 20.7 14.2 18.1 17.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="snd-off" d="M15.8 9.6 20.6 14.4M20.6 9.6 15.8 14.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Sound</span>
+    </button>
     <time class="mb-clock" id="clock"></time>
   </header>
 
@@ -117,22 +125,78 @@
 
       <svg class="nook-window" viewBox="0 0 440 560" focusable="false">
         <path d="M44 500V192C44 94 122 34 220 34C318 34 396 94 396 192V500Z" fill="#1b2c38"/>
-        <!-- moon and stars -->
-        <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
-        <g fill="#f3e2bf" class="stars">
-          <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
-          <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
-          <use href="#spark" transform="translate(338 262) scale(.7)" class="tw tw-c"/>
-          <use href="#spark" transform="translate(92 268) scale(.5)" class="tw tw-d"/>
-          <circle cx="150" cy="238" r="2.2" class="tw tw-c"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2" class="tw tw-d"/>
-          <circle cx="298" cy="306" r="1.8" class="tw tw-b"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
+        <!-- four skies, one for each time of day. desk.js fades between them by the visitor's clock. -->
+        <defs><clipPath id="glass-b"><path d="M44 500V192C44 94 122 34 220 34C318 34 396 94 396 192V500Z"/></clipPath></defs>
+        <g clip-path="url(#glass-b)">
+          <g class="skies">
+          <!-- night: moon and stars, hills, a few pines and one house with its light on -->
+          <g class="sky sky-night is-on" data-sky="night">
+            <rect x="44" y="34" width="352" height="470" fill="#1b2c38"/>
+            <path class="moon" d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
+            <g fill="#f3e2bf" class="stars">
+              <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
+              <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
+              <use href="#spark" transform="translate(338 262) scale(.7)" class="tw tw-c"/>
+              <use href="#spark" transform="translate(92 268) scale(.5)" class="tw tw-d"/>
+              <circle cx="150" cy="238" r="2.2" class="tw tw-c"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2" class="tw tw-d"/>
+              <circle cx="298" cy="306" r="1.8" class="tw tw-b"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
+            </g>
+            <!-- these only come out when the lamp is off -->
+            <g fill="#f3e2bf" class="more-stars" opacity="0"><circle cx="100" cy="118" r="1.4"/><circle cx="206" cy="160" r="1.3"/><circle cx="262" cy="74" r="1.4"/><circle cx="352" cy="204" r="1.3"/><circle cx="238" cy="318" r="1.4"/><circle cx="128" cy="322" r="1.3"/><circle cx="366" cy="318" r="1.3"/></g>
+            <path class="hill-far" d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#142029"/>
+            <path class="hill-near" d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0f1920"/>
+            <path class="hill-near" d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0f1920"/>
+            <path class="hill-near" d="M159 438v-19l17-13 17 13v19Z" fill="#0f1920"/>
+            <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+          </g>
+          <!-- dawn: pink and gold, a pale moon still up and the sun coming over the hill -->
+          <g class="sky sky-dawn" data-sky="dawn" opacity="0">
+            <rect x="44" y="34" width="352" height="470" fill="#a99bb1"/>
+            <path d="M44 176C120 164 190 186 262 172C320 162 360 176 396 168V500H44Z" fill="#dcaaa0"/>
+            <path d="M44 272C110 284 180 262 250 274C310 284 356 266 396 274V500H44Z" fill="#efc194"/>
+            <path d="M44 344C120 334 200 352 270 340C320 332 362 346 396 338V500H44Z" fill="#f7dc9e"/>
+            <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f6e9dc" opacity=".5"/>
+            <circle cx="178" cy="398" r="33" fill="#fbeab8"/>
+            <circle cx="178" cy="398" r="24" fill="#fff6d8"/>
+            <path class="hill-far" d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#9a8794"/>
+            <path class="hill-near" d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#6f7460"/>
+            <path class="hill-near" d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#5f6552"/>
+            <path class="hill-near" d="M159 438v-19l17-13 17 13v19Z" fill="#5a4b4c"/>
+            <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+          </g>
+          <!-- day: soft blue, the sun and two clouds -->
+          <g class="sky sky-day" data-sky="day" opacity="0">
+            <rect x="44" y="34" width="352" height="470" fill="#9fbfcb"/>
+            <path d="M44 272C110 284 180 262 250 274C310 284 356 266 396 274V500H44Z" fill="#c3d8d5"/>
+            <circle cx="318" cy="128" r="29" fill="#fbe7a6"/>
+            <path class="cloud" d="M82 166C70 166 66 152 78 148C78 134 98 128 106 138C114 122 142 124 146 142C160 138 172 150 164 162C162 166 158 166 154 166Z" fill="#f5ecd9"/>
+            <g transform="translate(404 178) scale(-.72 .72)"><path class="cloud cloud-b" d="M82 166C70 166 66 152 78 148C78 134 98 128 106 138C114 122 142 124 146 142C160 138 172 150 164 162C162 166 158 166 154 166Z" fill="#f5ecd9"/></g>
+            <path class="hill-far" d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#93a06c"/>
+            <path class="hill-near" d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#6d7b4d"/>
+            <path class="hill-near" d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#55633f"/>
+            <path class="hill-near" d="M159 438v-19l17-13 17 13v19Z" fill="#eadcbf"/>
+            <path d="M155 420.5 176 404.5 197 420.5Z" fill="#b5483c"/>
+            <path d="M171.5 423h9v10h-9Z" fill="#3d5f5d"/>
+          </g>
+          <!-- dusk: amber and violet, the moon and the first stars -->
+          <g class="sky sky-dusk" data-sky="dusk" opacity="0">
+            <rect x="44" y="34" width="352" height="470" fill="#44395d"/>
+            <path d="M44 176C120 164 190 186 262 172C320 162 360 176 396 168V500H44Z" fill="#7b5073"/>
+            <path d="M44 272C110 284 180 262 250 274C310 284 356 266 396 274V500H44Z" fill="#bb6860"/>
+            <path d="M44 344C120 334 200 352 270 340C320 332 362 346 396 338V500H44Z" fill="#e59d52"/>
+            <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#f4e3b5"/>
+            <g fill="#f3e2bf" class="stars">
+              <use href="#spark" transform="translate(118 112) scale(.7)" class="tw"/>
+              <circle cx="176" cy="84" r="2" class="tw tw-b"/><circle cx="244" cy="138" r="1.8"/><circle cx="84" cy="152" r="1.6" class="tw tw-c"/><circle cx="360" cy="112" r="1.7" class="tw tw-d"/>
+            </g>
+            <path class="hill-far" d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#3a2e48"/>
+            <path class="hill-near" d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#261d30"/>
+            <path class="hill-near" d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#261d30"/>
+            <path class="hill-near" d="M159 438v-19l17-13 17 13v19Z" fill="#261d30"/>
+            <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+          </g>
+          </g>
         </g>
-        <!-- hills, a few pines and one house with its light on -->
-        <path d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#142029"/>
-        <path d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0f1920"/>
-        <path d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0f1920"/>
-        <path d="M159 438v-19l17-13 17 13v19Z" fill="#0f1920"/>
-        <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
         <!-- frame: one ring, so the fill and its outline can't drift apart -->
         <path d="M30 504V191C31 85 113 21 220 20C327 20 409 86 410 190V504ZM50 504V192C50 98 125 41 220 40C315 40 390 96 390 191V504Z" fill="#8b5a3a" fill-rule="evenodd" class="ol" stroke="#f3e2bf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- sill -->
@@ -293,27 +357,11 @@
     <!-- lights out: this darkens the room and leaves a pool of light around the candle -->
     <div class="dark" aria-hidden="true"></div>
 
-    <!-- the sky again, above the dark, so the moon is what's left when the lights go out -->
+    <!-- the sky again, above the dark, so the window is what's left when the lights go out.
+         desk.js copies the four skies in here. -->
     <svg class="nook-window nook-night" viewBox="0 0 440 560" aria-hidden="true" focusable="false">
       <defs><clipPath id="glass-n"><path d="M50 500V192C50 98 125 41 220 40C315 40 390 96 390 191V500Z"/></clipPath></defs>
-      <g clip-path="url(#glass-n)">
-        <rect x="44" y="34" width="352" height="470" fill="#1b2c38" opacity=".82"/>
-        <path d="M302 90A54 54 0 1 0 330 188A62 62 0 0 1 302 90Z" fill="#fbf0cd"/>
-        <g fill="#f3e2bf" class="stars">
-          <use href="#spark" transform="translate(120 150) scale(.9)" class="tw"/>
-          <use href="#spark" transform="translate(176 92) scale(.55)" class="tw tw-b"/>
-          <use href="#spark" transform="translate(338 262) scale(.7)" class="tw tw-c"/>
-          <use href="#spark" transform="translate(92 268) scale(.5)" class="tw tw-d"/>
-          <circle cx="150" cy="238" r="2.2" class="tw tw-c"/><circle cx="252" cy="246" r="1.8"/><circle cx="358" cy="128" r="2" class="tw tw-d"/>
-          <circle cx="298" cy="306" r="1.8" class="tw tw-b"/><circle cx="74" cy="186" r="1.8"/><circle cx="184" cy="300" r="2"/>
-        </g>
-        <g fill="#f3e2bf" opacity=".8"><circle cx="100" cy="118" r="1.4"/><circle cx="206" cy="160" r="1.3"/><circle cx="262" cy="74" r="1.4"/><circle cx="352" cy="204" r="1.3"/><circle cx="238" cy="318" r="1.4"/><circle cx="128" cy="322" r="1.3"/><circle cx="366" cy="318" r="1.3"/></g>
-        <path d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#101a21"/>
-        <path d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0b1318"/>
-        <path d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0b1318"/>
-        <path d="M159 438v-19l17-13 17 13v19Z" fill="#0b1318"/>
-        <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
-      </g>
+      <g clip-path="url(#glass-n)"><g class="skies"></g></g>
     </svg>
     <div class="fae-out" aria-hidden="true"></div>
     <svg class="nook-window nook-front" viewBox="0 0 440 560" aria-hidden="true" focusable="false">
@@ -346,6 +394,49 @@
       </g>
     </svg>
 
+    <!-- phones have no room for the big window, so they get a small one -->
+    <svg class="pocket-window" viewBox="0 0 120 132" aria-hidden="true" focusable="false">
+      <defs><clipPath id="glass-p"><path d="M16 116V58C16 30 36 14 60 14C84 14 104 30 104 58V116Z"/></clipPath></defs>
+      <g clip-path="url(#glass-p)">
+        <g class="skies">
+          <g class="sky sky-night is-on" data-sky="night">
+            <rect x="10" y="8" width="100" height="112" fill="#1b2c38"/>
+            <path d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
+            <g fill="#f3e2bf"><use href="#spark" transform="translate(36 42) scale(.42)" class="tw"/><circle cx="46" cy="84" r="1.3" class="tw tw-b"/><circle cx="90" cy="80" r="1.2"/><circle cx="28" cy="70" r="1.1" class="tw tw-c"/></g>
+            <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#0f1920"/>
+          </g>
+          <g class="sky sky-dawn" data-sky="dawn" opacity="0">
+            <rect x="10" y="8" width="100" height="112" fill="#a99bb1"/>
+            <path d="M10 52C36 46 60 58 84 50C94 47 102 51 110 49V120H10Z" fill="#dcaaa0"/><path d="M10 74C36 80 58 70 84 76C94 78 102 73 110 75V120H10Z" fill="#efc194"/><path d="M10 92C40 88 70 96 110 90V120H10Z" fill="#f7dc9e"/>
+            <circle cx="38" cy="100" r="13" fill="#fff6d8"/>
+            <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#6f7460"/>
+          </g>
+          <g class="sky sky-day" data-sky="day" opacity="0">
+            <rect x="10" y="8" width="100" height="112" fill="#9fbfcb"/>
+            <path d="M10 74C36 80 58 70 84 76C94 78 102 73 110 75V120H10Z" fill="#c3d8d5"/>
+            <circle cx="82" cy="38" r="10" fill="#fbe7a6"/>
+            <g transform="translate(-14 -6) scale(.5)"><path class="cloud" d="M82 166C70 166 66 152 78 148C78 134 98 128 106 138C114 122 142 124 146 142C160 138 172 150 164 162C162 166 158 166 154 166Z" fill="#f5ecd9"/></g>
+            <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#6d7b4d"/>
+          </g>
+          <g class="sky sky-dusk" data-sky="dusk" opacity="0">
+            <rect x="10" y="8" width="100" height="112" fill="#44395d"/>
+            <path d="M10 52C36 46 60 58 84 50C94 47 102 51 110 49V120H10Z" fill="#7b5073"/><path d="M10 74C36 80 58 70 84 76C94 78 102 73 110 75V120H10Z" fill="#bb6860"/><path d="M10 92C40 88 70 96 110 90V120H10Z" fill="#e59d52"/>
+            <path d="M78 26A15 15 0 1 0 86 53A17 17 0 0 1 78 26Z" fill="#f4e3b5"/>
+            <g fill="#f3e2bf"><use href="#spark" transform="translate(36 36) scale(.36)" class="tw"/><circle cx="56" cy="26" r="1.2" class="tw tw-b"/></g>
+            <path d="M10 104C30 94 46 98 62 102C78 106 94 94 110 99V120H10Z" fill="#261d30"/>
+          </g>
+        </g>
+      </g>
+      <g class="pw-frame">
+        <g fill="none" clip-path="url(#glass-p)">
+          <path d="M60 12V118M14 66H106" class="mun-pen" stroke="#f3e2bf" stroke-width="7"/>
+          <path d="M60 12V118M14 66H106" class="mun-wood" stroke="#8b5a3a" stroke-width="2.6"/>
+        </g>
+        <path d="M8 118V58C8 24 32 6 60 6C88 6 112 24 112 58V118ZM16 118V58C16 30 36 14 60 14C84 14 104 30 104 58V118Z" fill="#8b5a3a" fill-rule="evenodd" class="pw-wood ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M2 116H118L116 127H4Z" fill="#a06b44" class="pw-sill ol" stroke="#f3e2bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
+
     <div class="hello">
       <svg class="hello-sparks" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
         <g fill="#f4d083">
@@ -373,16 +464,25 @@
         </g>
         <!-- a loaf: body, tail wrapped along the front, head on top -->
         <path class="cat-fur ol" d="M40 110C22 110 20 92 30 78C46 54 84 45 118 46C152 47 177 66 177 90C177 102 171 110 160 110Z" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="cat-stripes" fill="none" stroke="#b5602a" stroke-width="3.6" stroke-linecap="round">
+          <path d="M98 50q5 9 1 19M116 47q6 10 1 21M134 49q6 10 2 20M151 55q5 9 2 18M165 66q3 7 1 13"/>
+        </g>
         <path class="cat-tail" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95Z"/>
+        <g class="cat-stripes cat-tail-stripes" fill="none" stroke="#b5602a" stroke-width="3.6" stroke-linecap="round">
+          <path d="M113 104l-2 9M131 104l-1.5 9.5M149 101l-1 9"/>
+        </g>
         <path class="cat-tail-line ln" d="M172 91C176 108 158 115 124 115C106 115 92 113 88 107C85 101 90 96 97 99C112 105 142 104 162 95" fill="none" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
         <path class="cat-fur ol" d="M27 86C25.5 77 27 68 31 62L29.5 43C29.5 40.5 31.5 39.5 33.5 41L48 52.5C52.5 51.5 57.5 51.5 62 52.5L76 40.5C78 39 80 40 80 42.5L79 62C83 68 84.5 77 83 86C80.5 100 68 107 55 107C42 107 29.5 100 27 86Z" stroke="#f3e2bf" stroke-width="2.38" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="cat-stripes" fill="none" stroke="#b5602a" stroke-width="3.2" stroke-linecap="round">
+          <path d="M48 60l2 7.5M55 58.5v8.5M62 60l-2 7.5M29.5 75l6 2M80.5 75l-6 2"/>
+        </g>
         <g class="ln ln-thin" fill="none" stroke="#f3e2bf" stroke-width="1.78" stroke-linejoin="round" stroke-linecap="round">
           <path d="M34.5 47.5 40 55M75.5 47 70.5 54.5" opacity=".7"/>
           <path d="M52.5 88.5h5l-2.5 3ZM55 91.5v2.5M50.5 95.5q2.250 2 4.5-1.5q2.250 3.5 4.5 1.5"/>
           <path d="M30 89 16 87M30 93.5 17 96.5M80 89 94 87M80 93.5 93 96.5" opacity=".85"/>
           <path class="eyes-shut" d="M38 81q5.5 4.5 11 0M61 81q5.5 4.5 11 0"/>
         </g>
-        <g class="eyes-open" fill="#f4d083" stroke="#2a1a16" stroke-width="1.4">
+        <g class="eyes-open" fill="#c8d67a" stroke="#2a1a16" stroke-width="1.4">
           <ellipse cx="43.5" cy="80.5" rx="4.8" ry="5.4"/><ellipse cx="66.5" cy="80.5" rx="4.8" ry="5.4"/>
           <ellipse cx="43.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/><ellipse cx="66.5" cy="80.5" rx="1.5" ry="4.2" fill="#2a1a16" stroke="none"/>
         </g>
@@ -538,6 +638,6 @@
     </div>
   </template>
 
-  <script src="desk.js?v=2"></script>
+  <script src="desk.js?v=3"></script>
 </body>
 </html>
