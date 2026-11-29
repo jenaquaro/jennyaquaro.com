@@ -1290,3 +1290,10 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 @media (max-width: 699px) {
   .hello-sparks .j-spark { transform: translate(26px, 214px) scale(1.25); }
 }
+
+/* phones: room on the left for the J's swash, and the two loose sparkles sit lower, off the menubar */
+@media (max-width: 699px) {
+  .hello { left: 36px; }
+  .hello-sparks .top-spark { transform: translate(440px, 92px) scale(2.1); }
+  .hello-sparks .top-spark-2 { transform: translate(478px, 140px) scale(1); }
+}
