@@ -13,12 +13,12 @@
 
   // x and y are where a window likes to open, as a share of the free space
   const apps = {
-    tbr:       { title: 'My work',         w: 600, h: 440, x: 0.2,  y: 0.3 },
+    tbr:       { title: 'Case studies',       w: 600, h: 440, x: 0.2,  y: 0.3 },
     moodreads: { title: 'MoodReads',          w: 740, h: 0,   x: 0.4,  y: 0,    page: 'moodreads.html' },
     autoshop:  { title: 'Autoshop Solutions', w: 740, h: 0,   x: 0.48, y: 0,    page: 'autoshop.html' },
     phone:     { title: 'Approval board',     w: 700, h: 690, x: 0.96, y: 0.3 },
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
-    notebook:  { title: 'About me',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
+    notebook:  { title: 'My work',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
     mail:      { title: 'Mail',               w: 560, h: 330, x: 0.93, y: 0.5,  page: 'index.html' },
     resume:    { title: 'Resume',             w: 430, h: 410, x: 0.7,  y: 0.35 },
     games:     { title: 'Game box',           w: 420, h: 360, x: 0.3,  y: 0.45 },
