@@ -19,6 +19,7 @@
     phone:     { title: 'Approval board',     w: 700, h: 690, x: 0.96, y: 0.3 },
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
     notebook:  { title: 'My work',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
+    about:     { title: 'About me',           w: 440, h: 580, x: 0.8,  y: 0.2 },
     mail:      { title: 'Mail',               w: 560, h: 330, x: 0.93, y: 0.5,  page: 'index.html' },
     resume:    { title: 'Resume',             w: 430, h: 410, x: 0.7,  y: 0.35 },
     games:     { title: 'Game box',           w: 420, h: 360, x: 0.3,  y: 0.45 },

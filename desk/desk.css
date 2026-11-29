@@ -927,6 +927,14 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .sheet p:last-child { margin: 0; }
 .sheet-link { display: inline-block; padding: 7px 16px 8px; background: var(--ink); color: var(--paper); border-radius: 9px 7px 10px 7px; font-family: var(--hand); font-size: 16px; font-weight: 600; text-decoration: none; }
 .sheet-link:hover { background: var(--ox); }
+.about { background: #fbf5e7; min-height: 100%; }
+.about-label { margin: 0 0 8px; font-family: var(--hand); font-size: 15px; font-weight: 600; color: var(--ox); }
+.about .sheet-body + .about-label { margin-top: 26px; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.about-tags li { padding: 4px 12px 5px; border: 1.5px solid var(--ink); border-radius: 14px 11px 15px 12px; background: #fffaf0; font-family: var(--hand); font-size: 15px; }
+.about-tags li:nth-child(odd) { transform: rotate(-1.2deg); }
+.about-tags li:nth-child(1) { background: #dfe8cf; }
+.about-sign { margin: 0; font-family: var(--script); font-size: 26px; color: var(--ox); }
 
 /* ---------- a shorter or narrower desktop ---------- */
 
