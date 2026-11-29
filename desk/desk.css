@@ -1166,15 +1166,15 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .gbox-game small { font-family: var(--hand); font-size: 13.5px; color: var(--ink-soft); line-height: 1.3; }
 .gbox-game em { font-family: var(--hand); font-style: normal; font-size: 12.5px; color: var(--ox); }
 
-/* Spoiler sweeper */
+/* Minesweeper */
 .win[data-app="mines"] .win-body { background: var(--paper-2); }
 .mines { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 14px 16px; min-height: 100%; }
 .mines-top { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 324px; font-family: var(--mono); font-size: 15px; color: var(--ink); }
 .mines-top span { min-width: 64px; padding: 3px 8px; background: #241715; color: var(--mustard-2); border-radius: 6px; text-align: center; }
 .mines-face { width: 40px; height: 40px; font-size: 22px; line-height: 1; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; cursor: pointer; box-shadow: 2px 2px 0 rgba(42, 26, 22, .2); }
 .mines-face:active { transform: translate(1px, 1px); box-shadow: none; }
-.mines-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; width: 100%; max-width: 324px; padding: 6px; background: var(--wood-2); border: 1.5px solid var(--ink); border-radius: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.mc { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: linear-gradient(#e9c98a, #d6a95e); box-shadow: inset 0 -3px 0 rgba(106, 66, 43, .45), inset 0 2px 0 rgba(255, 246, 220, .6); font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.mines-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 324px; padding: 6px; background: var(--wood-2); border: 1.5px solid var(--ink); border-radius: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mc { aspect-ratio: 1; min-width: 0; overflow: hidden; line-height: 1; padding: 0; border: 0; border-radius: 4px; background: linear-gradient(#e9c98a, #d6a95e); box-shadow: inset 0 -3px 0 rgba(106, 66, 43, .45), inset 0 2px 0 rgba(255, 246, 220, .6); font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
 .mc:hover:not(.is-open) { filter: brightness(1.06); }
 .mc.is-open { background: var(--paper); box-shadow: inset 0 0 0 1px rgba(106, 66, 43, .2); cursor: default; }
 .mc[data-n="1"] { color: var(--teal); }
@@ -1182,8 +1182,8 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .mc[data-n="3"] { color: var(--ox-2); }
 .mc[data-n="4"] { color: #5b3d7a; }
 .mc[data-n="5"], .mc[data-n="6"], .mc[data-n="7"], .mc[data-n="8"] { color: var(--ox); }
-.mc.is-flag::after { content: ""; display: block; width: 38%; height: 58%; margin: 0 auto; background: var(--ox-2); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
-.mc.is-spoiler { background: #f3d5c8; color: var(--ox); }
+.mc.is-flag::after { content: ""; display: block; width: 50%; height: 60%; margin: 0 auto; background: linear-gradient(var(--ox-2), var(--ox-2)) 0 0 / 100% 55% no-repeat, linear-gradient(var(--ink), var(--ink)) 0 0 / 2px 100% no-repeat; clip-path: polygon(0 0, 100% 27%, 6% 55%, 6% 100%, 0 100%); }
+.mc.is-mine { background: #f3d5c8; color: var(--ox); }
 .mc.is-boom { background: var(--ox-2); color: var(--paper); }
 .mc.is-wrong { background: #cfc3a8; }
 .mines-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--hand); font-size: 14px; color: var(--ink-soft); text-align: center; }

@@ -35,7 +35,7 @@
     box.appendChild(h('p', 'gbox-note', 'Nobody needs these. They\'re here anyway.'));
     const list = h('ul', 'gbox-list');
     [
-      ['mines', 'Spoiler sweeper', 'Clear the shelf without hitting a spoiler.', 'i-g-mines'],
+      ['mines', 'Minesweeper', 'Nine by nine, ten mines. The first click is always safe.', 'i-g-mines'],
       ['cards', 'Solitaire', 'Klondike, draw one. Tap a card and it goes where it can.', 'i-g-cards'],
       ['moths', 'Night moths', 'The moths want the lamp. Keep them off it.', 'i-g-moths']
     ].forEach(([id, name, line, icon]) => {
@@ -58,7 +58,7 @@
     return null;
   }
 
-  /* ---------- Spoiler sweeper ---------- */
+  /* ---------- Minesweeper ---------- */
 
   function mines(body) {
     const COLS = 9, ROWS = 9, COUNT = 10;
@@ -72,14 +72,14 @@
     top.append(left, face, clock);
     const grid = h('div', 'mines-grid');
     grid.setAttribute('role', 'grid');
-    grid.setAttribute('aria-label', 'Shelf of covered books');
+    grid.setAttribute('aria-label', 'Minefield');
     grid.style.setProperty('--cols', COLS);
     const foot = h('div', 'mines-foot');
     const flagBtn = h('button', 'mines-flag');
     flagBtn.type = 'button';
     flagBtn.setAttribute('aria-pressed', 'false');
-    flagBtn.textContent = 'Bookmark mode';
-    const tip = h('span', 'mines-tip', 'Right-click or long-press to bookmark a spoiler.');
+    flagBtn.textContent = 'Flag mode';
+    const tip = h('span', 'mines-tip', 'Right-click or long-press to flag a mine.');
     foot.append(flagBtn, tip);
     wrap.append(top, grid, foot);
     body.appendChild(wrap);
@@ -116,7 +116,7 @@
       return out;
     }
 
-    // the first book you open is never a spoiler, and neither are its neighbours
+    // the first square you open is never a mine, and neither are its neighbours
     function lay(safe) {
       const keep = new Set([safe].concat(around(safe)));
       let put = 0;
@@ -133,7 +133,7 @@
     }
 
     function count() {
-      left.textContent = '🔖 ' + (COUNT - cells.filter((c) => c.flag).length);
+      left.textContent = '🚩 ' + (COUNT - cells.filter((c) => c.flag).length);
     }
 
     function reveal(i) {
@@ -145,7 +145,7 @@
       if (c.n) {
         c.el.textContent = c.n;
         c.el.dataset.n = c.n;
-        c.el.setAttribute('aria-label', c.n + ' spoilers nearby');
+        c.el.setAttribute('aria-label', c.n + ' mines nearby');
       } else {
         c.el.setAttribute('aria-label', 'Clear');
         around(i).forEach(reveal);
@@ -157,14 +157,14 @@
       clearInterval(timer);
       face.textContent = '😱';
       cells.forEach((c, j) => {
-        if (c.mine) {
-          c.el.classList.add('is-open', 'is-spoiler');
-          c.el.textContent = '!';
-          c.el.setAttribute('aria-label', 'Spoiler');
+        if (c.mine && !c.flag) {
+          c.el.classList.add('is-open', 'is-mine');
+          c.el.textContent = '✹';
+          c.el.setAttribute('aria-label', 'Mine');
         } else if (c.flag) c.el.classList.add('is-wrong');
       });
       cells[i].el.classList.add('is-boom');
-      tip.textContent = 'Spoiled. Tap the face to try again.';
+      tip.textContent = 'Boom. Tap the face to try again.';
     }
 
     function win() {
@@ -174,7 +174,7 @@
       face.textContent = '😎';
       cells.forEach((c) => { if (c.mine && !c.flag) { c.flag = true; c.el.classList.add('is-flag'); } });
       count();
-      tip.textContent = best('mines', s, true) ? 'No spoilers, ' + s + 's. A new best.' : 'No spoilers, ' + s + 's. Go read.';
+      tip.textContent = best('mines', s, true) ? 'Cleared in ' + s + 's. A new best.' : 'Cleared in ' + s + 's.';
     }
 
     function press(i, flag) {
@@ -184,14 +184,14 @@
         if (c.open) return;
         c.flag = !c.flag;
         c.el.classList.toggle('is-flag', c.flag);
-        c.el.setAttribute('aria-label', c.flag ? 'Bookmarked' : 'Covered');
+        c.el.setAttribute('aria-label', c.flag ? 'Flagged' : 'Covered');
         count();
         return;
       }
       if (c.flag) return;
       if (!started) lay(i);
       if (c.open && c.n) {
-        // tapping a number with all its spoilers bookmarked opens the rest around it
+        // clicking a number with all its mines flagged opens the rest around it
         const near = around(i);
         if (near.filter((j) => cells[j].flag).length === c.n) {
           for (const j of near) {
@@ -230,7 +230,7 @@
       e.preventDefault();
       press(+b.dataset.i, true);
     });
-    // arrow keys move between books, space bookmarks
+    // arrow keys move between squares, space flags
     grid.addEventListener('keydown', (e) => {
       const b = e.target.closest('.mc');
       if (!b) return;
