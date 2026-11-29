@@ -20,7 +20,7 @@
     marvin:    { title: 'MARVIN',             w: 590, h: 500, x: 0.17, y: 0.55 },
     notebook:  { title: 'Notebook',           w: 620, h: 640, x: 0.9,  y: 0.25, page: 'index.html' },
     mail:      { title: 'Mail',               w: 560, h: 330, x: 0.93, y: 0.5,  page: 'index.html' },
-    resume:    { title: 'Resume',             w: 430, h: 370, x: 0.7,  y: 0.35 }
+    resume:    { title: 'Resume',             w: 430, h: 410, x: 0.7,  y: 0.35 }
   };
 
   const open = new Map();   // id -> { el, opener, stop }
