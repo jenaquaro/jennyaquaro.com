@@ -1386,3 +1386,4 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .sheet { margin: 16px 0 22px; }
 .page .sheet img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1.5px solid var(--ink); }
 .page .sheet figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.rev-title { font-style: normal; font-weight: 600; letter-spacing: .02em; }

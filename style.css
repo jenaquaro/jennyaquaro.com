@@ -460,3 +460,4 @@ ol.steps b { font-weight: 600; }
 .sheet { margin: 1.25rem 0 1.75rem; }
 .sheet img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
 .sheet figcaption { margin-top: .5rem; font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); }
+.rev-title { font-style: normal; font-weight: 600; letter-spacing: .02em; }
