@@ -216,9 +216,16 @@
   const phone = window.matchMedia('(max-width: 699px)');
   const root = document.documentElement;
   function fit() {
-    if (!phone.matches) { ['--fit', '--fit-lamp', '--fit-plant'].forEach((v) => root.style.removeProperty(v)); return; }
+    if (!phone.matches) { ['--fit', '--fit-lamp', '--fit-plant'].forEach((v) => root.style.removeProperty(v)); const i = document.querySelector('.icons'); if (i) i.style.top = ''; return; }
     const icons = document.querySelector('.icons');
     if (!icons) return;
+    // keep the icons clear of the hello line when it wraps to more lines on a narrow phone
+    icons.style.top = '';
+    const hello = document.querySelector('.hello-line');
+    if (hello) {
+      const gap = icons.getBoundingClientRect().top - hello.getBoundingClientRect().bottom;
+      if (gap < 14) icons.style.top = (icons.offsetTop + 14 - gap) + 'px';
+    }
     const deskTop = window.innerHeight - 76 * 0.84;
     const room = deskTop - icons.getBoundingClientRect().bottom - 10;
     const lamp = Math.max(80, Math.min(260, room * 0.96));

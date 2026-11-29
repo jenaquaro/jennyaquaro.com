@@ -413,3 +413,18 @@ ol.steps b { font-weight: 600; }
 .ig p.ig-cap { margin: 0; padding: 4px 10px 10px; max-width: none; font-size: inherit; line-height: inherit; }
 @media (max-width: 480px) { .ig-actions { gap: 7px; padding: 8px 8px 2px; } .ig-actions span { gap: 2px; } .ig-actions svg { width: 14px; height: 14px; } .ig p.ig-views, .ig p.ig-cap { padding-left: 8px; padding-right: 8px; } }
 .ig p.ig-cap { padding-bottom: 0; margin: 4px 0 10px; padding-top: 0; }
+
+/* growth charts on the MoodReads case study */
+.charts { display: grid; gap: 1.5rem; margin: 1.5rem 0; }
+@media (min-width: 760px) { .charts { grid-template-columns: 1fr 1fr; } }
+.chart-fig { margin: 0; }
+.chart-fig figcaption { margin-bottom: .5rem; font-family: var(--sans); font-size: .875rem; line-height: 1.35; color: var(--ink-soft); }
+.chart-fig figcaption b { display: block; font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .ylab, .chart .xlab { font-family: var(--sans); font-size: 12px; fill: var(--ink-soft); }
+.chart .ylab { text-anchor: end; }
+.chart .xlab { text-anchor: middle; }
+.chart .area { fill: var(--accent-wash); }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--accent); }
