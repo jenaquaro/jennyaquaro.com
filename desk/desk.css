@@ -740,6 +740,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   border: 1.5px solid var(--ink);
   border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px;
 }
+.page .results div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .page .results div { font-family: var(--hand); font-size: 14.5px; line-height: 1.35; color: var(--ink-soft); }
 .page .results b { display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 38px; font-weight: 500; line-height: 1.1; color: var(--ox); }
 .page .slot { margin: 24px 0; }
