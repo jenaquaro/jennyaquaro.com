@@ -370,7 +370,7 @@ ol.steps b { font-weight: 600; }
 .edit p { margin: 0 0 0.75rem; font-size: 0.975rem; line-height: 1.45; }
 .edit .edit-label { margin: 0 0 0.2rem; font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
 .edit .edit-draft { color: var(--ink-soft); }
-.edit .edit-rule { margin: 0; font-weight: 600; }
+.edit .edit-rule { margin: 0; }
 .edit .edit-rule span { display: block; font-family: var(--sans); font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); }
 
 /* Screenshot inside a More work entry */
