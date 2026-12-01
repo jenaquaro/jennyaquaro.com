@@ -1,5 +1,5 @@
 /* Jenny Aquaro - the desk's record player. Every sound here is made in the browser and
-   written fresh each bar: rainy piano, a bossa-ish guitar and a slow dreamy pad, each with its
+   written fresh each bar: rainy piano, a bossa-ish guitar, a slow dreamy pad and the original lofi beat, each with its
    own groove (Jenny 12-01: "all 3 of the lofi sounds the same at different bpm").
    Nothing is sampled, so there's nothing to license. */
 (function () {
@@ -22,7 +22,10 @@
     { name: 'Tea is ready', side: 'B', bpm: 96, color: '#e6ad52', kind: 'tea',
       chords: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]], bass: [41, 38, 43, 36] },
     { name: 'One more chapter', side: 'C', bpm: 60, color: '#8c2f2a', kind: 'chapter',
-      chords: [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]], bass: [38, 43, 36, 45] }
+      chords: [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]], bass: [38, 43, 36, 45] },
+    // the original lofi beat, kept because Jenny liked it (12-01: "can we also have the old lofi one too")
+    { name: 'Lamp still on', side: 'D', bpm: 76, color: '#5b4a7a', kind: 'lofi',
+      chords: [[57, 60, 64, 67], [53, 57, 60, 64], [50, 53, 57, 60], [52, 56, 59, 62]], bass: [45, 41, 38, 40] }
   ];
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -181,6 +184,20 @@
   // one sixteenth of each band. t is the swung time, chord and root are this bar's.
   const human = () => (Math.random() - 0.5) * 0.012;
   const BANDS = {
+    // the original: electric piano chords, a little melody, boom-bap kick and snare, swung hats
+    lofi(step, t, chord, root, spb) {
+      if (step === 0) {
+        chord.forEach((m, i) => keys(m, t + i * 0.018 + human(), spb * 3.6, 0.9));
+        bass(root, t, spb * 1.4);
+      }
+      if (step === 10 && Math.random() < 0.7) bass(root + (Math.random() < 0.5 ? 7 : 12), t, spb * 0.8);
+      if (step === 8 && Math.random() < 0.5) chord.slice(1).forEach((m, i) => keys(m, t + i * 0.02, spb * 1.8, 0.55));
+      if ((step === 6 || step === 12 || step === 14) && Math.random() < 0.3) keys(chord[1 + Math.floor(Math.random() * 3)] + 12, t + human(), spb * 1.2, 0.6);
+      if (step === 0 || step === 7 || (step === 10 && Math.random() < 0.5)) kick(t + human());
+      if (step === 4 || step === 12) snare(t + human(), 1);
+      if (step % 2 === 0) hat(t + human(), step % 4 === 0 ? 1 : 0.6);
+      else if (Math.random() < 0.15) hat(t + human(), 0.35);
+    },
     // lofi piano in the rain: the chord rolls up slowly, brushes on 2 and 4, no hats
     rain(step, t, chord, root, spb) {
       if (step % 2 === 0 && step < 8) keys(chord[step / 2] + (step === 6 ? 12 : 0), t + human(), spb * 3, 0.85);

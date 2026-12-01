@@ -31,7 +31,7 @@
     mines:     { title: 'Minesweeper',        w: 380, h: 500, x: 0.35, y: 0.2 },
     cards:     { title: 'Solitaire',          w: 700, h: 600, x: 0.45, y: 0.1 },
     moths:     { title: 'Night moths',        w: 460, h: 620, x: 0.55, y: 0.1 },
-    records:   { title: 'Record player',      w: 440, h: 560, x: 0.62, y: 0.2 }
+    records:   { title: 'Record player',      w: 440, h: 500, x: 0.62, y: 0.2 }
   };
 
   const open = new Map();   // id -> { el, opener, stop }

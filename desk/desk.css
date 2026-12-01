@@ -1253,7 +1253,7 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 
 .win[data-app="records"] .win-body { background: var(--paper-2); }
 .rp { padding: 14px 18px 18px; }
-.rp-deck { max-width: 340px; margin: 0 auto; }
+.rp-deck { max-width: 270px; margin: 0 auto; } /* small enough that all four records and the note fit without scrolling (Jenny 12-01) */
 .rp-art { display: block; width: 100%; height: auto; }
 .rp-disc { transform-box: view-box; transform-origin: 130px 120px; }
 .rp.is-playing .rp-disc { animation: rp-spin 1.8s linear infinite; }
@@ -1261,13 +1261,13 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .rp-arm { transform-box: view-box; transform-origin: 262px 52px; transform: rotate(-16deg); transition: transform .9s cubic-bezier(.3, .7, .3, 1); }
 .rp.is-playing .rp-arm { transform: rotate(0deg); }
 .rp-now { margin: 10px 0 10px; font-family: var(--serif); font-size: 17px; text-align: center; color: var(--ink); }
-.rp-crate { display: grid; gap: 7px; }
+.rp-crate { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .rp-rec { display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 11px 9px 12px 8px; color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s; }
 .rp-rec:hover { transform: translateY(-1px) rotate(-.3deg); }
 .rp-rec[aria-pressed="true"] { background: #fff6dc; box-shadow: 0 0 0 2.5px var(--mustard); }
 .rp-sleeve { flex: none; width: 38px; height: 38px; border-radius: 4px; background: var(--sleeve); border: 1.5px solid var(--ink); background-image: radial-gradient(circle at 70% 50%, #1c1412 0 9px, transparent 9.5px); }
 .rp-rec span:last-child { display: flex; flex-direction: column; }
-.rp-rec b { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.rp-rec b { font-family: var(--serif); font-size: 15px; font-weight: 600; line-height: 1.2; }
 .rp-rec small { font-family: var(--hand); font-size: 12.5px; color: var(--ink-soft); }
 .rp-note { margin: 12px 0 0; font-family: var(--hand); font-size: 13px; color: var(--ink-soft); text-align: center; }
 
