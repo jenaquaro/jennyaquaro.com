@@ -268,8 +268,12 @@
     const up = (v) => Math.round(((RULE - v) % RULE) * 100) / 100;
     note.querySelectorAll('.reviews > figure').forEach((f) => {
       f.style.minHeight = '';
+      f.style.gridRowEnd = '';
       const h = f.getBoundingClientRect().height;
-      f.style.minHeight = Math.ceil((h - 0.5) / RULE) * RULE + 'px';
+      const lines = Math.ceil((h - 0.5) / RULE);
+      f.style.minHeight = lines * RULE + 'px';
+      // each note takes its own lines plus one blank one, so a short note doesn't leave a hole beside a long one
+      f.style.gridRowEnd = 'span ' + (lines + 1);
     });
     note.querySelectorAll(MEDIA).forEach((m) => {
       if (m.parentElement.closest(MEDIA)) return;

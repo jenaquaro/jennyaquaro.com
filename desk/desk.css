@@ -1376,7 +1376,8 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
   .shelf .book { width: min(100%, 320px); min-height: 0; padding-bottom: 20px; }
   .book-coastal, .book-marvin { transform: none; }
 }
-.note .reviews { gap: 30px 18px; }
+.note .reviews { gap: 0 18px; grid-auto-rows: 30px; } /* masonry on the ruled lines: extras.js gives each note a row span (Jenny 12-01) */
+.note .reviews figure:nth-child(4n) { background: #dbe7f1; transform: rotate(.5deg); }
 .note .reviews figure { box-sizing: border-box; }
 .note .app-shots { margin: 0 0 30px; }
 /* Firefox makes native list markers half a line taller, so draw the bullet ourselves */
