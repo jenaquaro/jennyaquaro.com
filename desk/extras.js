@@ -259,7 +259,7 @@
 (function () {
   'use strict';
   const RULE = 30;
-  const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .numbers, .reviews, .app-shots';
+  const MEDIA = '.reels, .ig-pair, .shot, .demo, .screens, .web-shots, .numbers, .reviews, .app-shots';
   // (Jenny 11-29: "in the lines on every browser") each block starts AND ends on a rule,
   // sticky notes are whole lines tall, and margins count, so no browser's rounding drifts
   function snap(note) {

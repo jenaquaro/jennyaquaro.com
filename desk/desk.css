@@ -1134,6 +1134,11 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 .page .demo, .page .screens { display: grid; gap: 12px; margin: 18px 0; }
 .page .demo { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; }
 .page .screens { grid-template-columns: repeat(2, 1fr); }
+.page .web-shots { display: grid; gap: 12px; margin: 18px 0; grid-template-columns: 1fr 1fr; }
+.page .web-shots .web-wide { grid-column: 1 / -1; }
+.page .web-shots figure { margin: 0; }
+.page .web-shots img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line-soft, rgba(0,0,0,.12)); }
+.page .web-shots figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
 @media (min-width: 900px) { .win.is-zoomed .page .screens { grid-template-columns: repeat(4, 1fr); } }
 .page .demo figure, .page .screens figure { margin: 0; }
 .page .demo video, .page .screens img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1.5px solid var(--ink); background: #1b1424; }
