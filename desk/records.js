@@ -1,5 +1,6 @@
-/* Jenny Aquaro - the desk's record player. Every sound here is made in the browser:
-   electric piano chords, a bass, soft drums and vinyl crackle, written fresh each bar.
+/* Jenny Aquaro - the desk's record player. Every sound here is made in the browser and
+   written fresh each bar: rainy piano, a bossa-ish guitar and a slow dreamy pad, each with its
+   own groove (Jenny 12-01: "all 3 of the lofi sounds the same at different bpm").
    Nothing is sampled, so there's nothing to license. */
 (function () {
   'use strict';
@@ -14,16 +15,18 @@
 
   // three records. Chords are MIDI note numbers, one chord to a bar.
   const RECORDS = [
-    { name: 'Rain on the window', side: 'A', bpm: 72, color: '#3d5f5d',
+    // kind picks the band: rain = rolled piano, brushes and rain; tea = plucked guitar, clave and
+    // shaker; chapter = slow pad, half-time drums and a music box
+    { name: 'Rain on the window', side: 'A', bpm: 72, color: '#3d5f5d', kind: 'rain',
       chords: [[57, 60, 64, 67], [53, 57, 60, 64], [50, 53, 57, 60], [52, 56, 59, 62]], bass: [45, 41, 38, 40] },
-    { name: 'Tea is ready', side: 'B', bpm: 80, color: '#e6ad52',
+    { name: 'Tea is ready', side: 'B', bpm: 96, color: '#e6ad52', kind: 'tea',
       chords: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]], bass: [41, 38, 43, 36] },
-    { name: 'One more chapter', side: 'C', bpm: 68, color: '#8c2f2a',
+    { name: 'One more chapter', side: 'C', bpm: 60, color: '#8c2f2a', kind: 'chapter',
       chords: [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]], bass: [38, 43, 36, 45] }
   ];
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
-  let ac = null, out = null, crackle = null, crackleSrc = null, noiseBuf = null;
+  let ac = null, out = null, crackle = null, crackleSrc = null, noiseBuf = null, rainSrc = null;
   let timer = null, rec = null, bar = 0, next = 0, beat = 0, playing = false, onBeat = null;
 
   function audio() {
@@ -125,29 +128,102 @@
   }
   const snare = (t, v) => { hit(t, 1800, 0.8, 0.16 * v, 0.18); const g = env(t, 0.06 * v, 0.002, 0.08); osc('triangle', 190, t, 0.1, g); };
   const hat = (t, v) => hit(t, 8000, 1.2, 0.05 * v, 0.04, 'highpass');
+  // brushes: a soft swish instead of a crack
+  const brush = (t, v) => hit(t, 2600, 0.5, 0.07 * v, 0.22, 'lowpass');
+  const rim = (t, v) => { hit(t, 3200, 4, 0.08 * v, 0.03); const g = env(t, 0.05 * v, 0.001, 0.04); osc('triangle', 820, t, 0.05, g); };
+  const shaker = (t, v) => hit(t, 6500, 2, 0.035 * v, 0.06);
+  // a nylon-ish pluck: bright attack that darkens fast
+  function pluck(m, t, dur, vel) {
+    const g = env(t, 0.09 * vel, 0.004, dur);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(3200, t);
+    lp.frequency.exponentialRampToValueAtTime(600, t + dur * 0.7);
+    lp.connect(g);
+    osc('triangle', hz(m), t, dur, lp);
+    const b = ac.createGain();
+    b.gain.value = 0.3;
+    b.connect(lp);
+    osc('sawtooth', hz(m), t, dur * 0.4, b, 3);
+  }
+  // a music box: a sine with a bell-like overtone that rings out
+  function bell(m, t, vel) {
+    const g = env(t, 0.05 * vel, 0.002, 1.6);
+    osc('sine', hz(m), t, 1.6, g);
+    const b = ac.createGain();
+    b.gain.value = 0.25;
+    b.connect(g);
+    osc('sine', hz(m) * 2.76, t, 0.6, b);
+  }
+  // a slow pad: two detuned saws through a dark filter, breathing in
+  function pad(m, t, dur) {
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.03, t + dur * 0.35);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    g.connect(out);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 850;
+    lp.connect(g);
+    [-9, 9].forEach((d) => {
+      const o = osc('sawtooth', hz(m), t, dur, lp, d);
+      const wob = ac.createOscillator();
+      wob.frequency.value = 0.35;
+      const depth = ac.createGain();
+      depth.gain.value = 6;
+      wob.connect(depth).connect(o.detune);
+      wob.start(t);
+      wob.stop(t + dur + 0.05);
+    });
+  }
+
+  // one sixteenth of each band. t is the swung time, chord and root are this bar's.
+  const human = () => (Math.random() - 0.5) * 0.012;
+  const BANDS = {
+    // lofi piano in the rain: the chord rolls up slowly, brushes on 2 and 4, no hats
+    rain(step, t, chord, root, spb) {
+      if (step % 2 === 0 && step < 8) keys(chord[step / 2] + (step === 6 ? 12 : 0), t + human(), spb * 3, 0.85);
+      if (step === 0) { bass(root, t, spb * 3.5); kick(t); }
+      if (step === 8 && Math.random() < 0.6) keys(chord[2] + 12, t + human(), spb * 1.5, 0.5);
+      if ((step === 12 || step === 14) && Math.random() < 0.35) bell(chord[1 + Math.floor(Math.random() * 3)] + 24, t + human(), 0.7);
+      if (step === 4 || step === 12) brush(t + human(), 1);
+      if (step === 10 && Math.random() < 0.4) kick(t + human());
+    },
+    // tea: plucked chords on a bossa rhythm, walking bass, clave and shaker
+    tea(step, t, chord, root, spb) {
+      const comp = [0, 3, 6, 10, 12];
+      if (comp.includes(step)) chord.forEach((m, i) => pluck(m + 12, t + i * 0.012 + human(), spb * 0.9, step === 0 ? 1 : 0.7));
+      if (step === 0) bass(root, t, spb * 0.9);
+      if (step === 6) bass(root + 7, t, spb * 0.7);
+      if (step === 8) bass(root + 12, t, spb * 0.6);
+      if (step === 12) bass(root + (Math.random() < 0.5 ? 5 : 7), t, spb * 0.6);
+      if (step === 3 || step === 6 || step === 10 || step === 12 || (step === 0 && bar % 2)) rim(t + human(), 0.9);
+      shaker(t + human(), step % 4 === 2 ? 1 : 0.45);
+      if (step === 0 || step === 8) kick(t + human());
+    },
+    // one more chapter: a slow pad, sub bass, half-time drums and a music box on top
+    chapter(step, t, chord, root, spb) {
+      if (step === 0) { chord.forEach((m) => pad(m, t, spb * 4.2)); bass(root - 12, t, spb * 3.8); kick(t); }
+      if (step === 8) snare(t + human(), 0.8);
+      if (step === 11 && Math.random() < 0.5) kick(t + human());
+      if (step % 4 === 2) hat(t + human(), 0.5);
+      if ((step === 4 || step === 10 || step === 14) && Math.random() < 0.55) bell(chord[Math.floor(Math.random() * 4)] + 24, t + human(), 0.8);
+    }
+  };
 
   // schedule one sixteenth at a time, a little ahead of the clock
   function schedule() {
     const spb = 60 / rec.bpm;
     const six = spb / 4;
+    const band = BANDS[rec.kind];
     while (next < ac.currentTime + 0.15) {
       const step = beat % 16;
       const chord = rec.chords[bar % rec.chords.length];
-      const swing = step % 2 ? six * 0.18 : 0;
+      const root = rec.bass[bar % rec.bass.length];
+      const swing = step % 2 ? six * (rec.kind === 'tea' ? 0.08 : 0.18) : 0;
       const t = next + swing;
-      const human = () => (Math.random() - 0.5) * 0.012;
-      if (step === 0) {
-        chord.forEach((m, i) => keys(m, t + i * 0.018 + human(), spb * 3.6, 0.9));
-        bass(rec.bass[bar % rec.bass.length], t, spb * 1.4);
-      }
-      if (step === 10 && Math.random() < 0.7) bass(rec.bass[bar % rec.bass.length] + (Math.random() < 0.5 ? 7 : 12), t, spb * 0.8);
-      if (step === 8 && Math.random() < 0.5) chord.slice(1).forEach((m, i) => keys(m, t + i * 0.02, spb * 1.8, 0.55));
-      // a few melody notes from the chord, an octave up, not every bar
-      if ((step === 6 || step === 12 || step === 14) && Math.random() < 0.3) keys(chord[1 + Math.floor(Math.random() * 3)] + 12, t + human(), spb * 1.2, 0.6);
-      if (step === 0 || step === 7 || (step === 10 && Math.random() < 0.5)) kick(t + human());
-      if (step === 4 || step === 12) snare(t + human(), 1);
-      if (step % 2 === 0) hat(t + human(), step % 4 === 0 ? 1 : 0.6);
-      else if (Math.random() < 0.15) hat(t + human(), 0.35);
+      band(step, t, chord, root, spb);
       if (step % 4 === 0 && onBeat) {
         const at = t;
         setTimeout(() => onBeat && onBeat(step / 4), Math.max(0, (at - ac.currentTime) * 1000));
@@ -173,6 +249,22 @@
     crackleSrc.loop = true;
     crackleSrc.connect(out);
     crackleSrc.start();
+    if (r.kind === 'rain') {
+      // rain on the glass: soft filtered noise under the music
+      rainSrc = ac.createBufferSource();
+      rainSrc.buffer = noiseBuf;
+      rainSrc.loop = true;
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1400;
+      const hp = ac.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 300;
+      const g = ac.createGain();
+      g.gain.value = 0.05;
+      rainSrc.connect(hp).connect(lp).connect(g).connect(out);
+      rainSrc.start();
+    }
     timer = setInterval(schedule, 25);
     playing = true;
     return true;
@@ -187,6 +279,7 @@
     out.gain.setValueAtTime(out.gain.value, t);
     out.gain.linearRampToValueAtTime(0.0001, t + (quick ? 0.05 : 0.8));
     if (crackleSrc) { try { crackleSrc.stop(t + (quick ? 0.06 : 0.85)); } catch (e) { /* done */ } crackleSrc = null; }
+    if (rainSrc) { try { rainSrc.stop(t + (quick ? 0.06 : 0.85)); } catch (e) { /* done */ } rainSrc = null; }
   }
 
   let current = -1; // survives the window closing, so the music can keep playing
