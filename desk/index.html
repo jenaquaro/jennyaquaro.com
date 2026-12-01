@@ -218,8 +218,12 @@
             <path class="hill-far" d="M44 420C92 384 150 392 206 410C262 428 330 380 396 400V500H44Z" fill="#142029"/>
             <path class="hill-near" d="M44 456C110 430 170 452 236 448C300 444 350 430 396 446V500H44Z" fill="#0f1920"/>
             <path class="hill-near" d="M96 420l10-36 10 36ZM124 426l8-27 8 27ZM330 400l10-38 10 38ZM356 406l7-25 7 25Z" fill="#0f1920"/>
-            <path class="hill-near" d="M159 438v-19l17-13 17 13v19Z" fill="#0f1920"/>
+            <!-- the house is a shade lighter than the hill with a pale roofline, so the lit window reads as a house and not a stray square (Jenny 12-01) -->
+            <circle cx="176" cy="428" r="11" fill="#f4d083" opacity=".12"/>
+            <path d="M159 438v-19l17-13 17 13v19Z" fill="#22384a" stroke="#3b5a70" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M184 412v-8h4v11" fill="#22384a" stroke="#3b5a70" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M171.5 423h9v10h-9Z" fill="#f4d083"/>
+            <path d="M176 423v10M171.5 428h9" stroke="#22384a" stroke-width="1"/>
           </g>
           <!-- dawn: pink and gold, a pale moon still up and the sun coming over the hill -->
           <g class="sky sky-dawn" data-sky="dawn" opacity="0">
