@@ -90,7 +90,7 @@ img { max-width: 100%; display: block; }
   animation: ats-stars 7s ease-in-out -2.5s infinite;
 }
 /* the same strip again right under the headline, where eyes land first */
-.ats-bar--inline { border-radius: 14px; margin: 1.25rem 0 1.5rem; }
+.intro p.ats-bar--inline { border-radius: 14px; margin: 1.25rem 0 1.5rem; max-width: none; color: #e6e3f5; }
 .ats-bar--inline > span { padding: 0.75rem 1rem; }
 @keyframes ats-stars { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 /* faelights: a few soft glows that drift and pulse */
