@@ -147,6 +147,8 @@ img { max-width: 100%; display: block; }
 
 /* Home intro */
 .intro { padding: 4.5rem 0 3.5rem; max-width: 50rem; }
+.intro-photo { display: block; width: 112px; height: 112px; object-fit: cover; object-position: 50% 22%; border-radius: 50%; margin: 0 0 1.5rem; }
+@media (min-width: 760px) { .intro-photo { width: 136px; height: 136px; } }
 .intro h1 {
   font-size: clamp(2.1rem, 5.4vw, 3.6rem);
   line-height: 1.08;

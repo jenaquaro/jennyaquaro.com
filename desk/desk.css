@@ -1423,3 +1423,5 @@ body[data-time="day"].candle-out .dark { --hole: .5; --rim: .5; }
 
 /* the home page repeats its "click me if you're human" strip under the headline; the desk is already the human version (Jenny 12-01 screenshot: a giant star) */
 .ats-bar, .ats-bar--inline { display: none !important; }
+/* the ATS page headshot; the desk shows it in About me instead */
+.intro-photo { display: none !important; }
