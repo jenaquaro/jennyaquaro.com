@@ -787,11 +787,7 @@
   lamp.addEventListener('click', () => {
     lampOn = !lampOn;
     play.chain(lampOn);
-    if (lampOn) {
-      if (!candleLit) play.strike(0.22);
-      candleLit = true;
-      candle.classList.remove('is-puffing');
-    }
+    // the candle stays however the visitor left it (Jenny 12-01: turning the lamp on shouldn't relight it)
     replay(lampArt, 'is-tugged');
     setRoom();
     keep();
