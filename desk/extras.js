@@ -306,3 +306,29 @@
   if (wins) new MutationObserver(look).observe(wins, { childList: true, subtree: true });
   look();
 })();
+
+/* ---------- phone: the icons always start below the "Start here" button. Their CSS top is a
+   share of the screen height, and on a short screen (the Google app's toolbars) they ran
+   into the button (Jenny 12-01: "Button looks cramped on Google on phone") ---------- */
+(function () {
+  'use strict';
+  const GAP = 26;
+  const phone = window.matchMedia('(max-width: 699px)');
+  function place() {
+    const icons = document.querySelector('.icons');
+    const btn = document.querySelector('.hello-start');
+    if (!icons || !btn) return;
+    icons.style.top = '';
+    if (!phone.matches || !btn.offsetParent) return;
+    const want = btn.getBoundingClientRect().bottom + GAP;
+    const top = icons.getBoundingClientRect().top;
+    if (top < want) icons.style.top = (parseFloat(getComputedStyle(icons).top) + (want - top)) + 'px';
+  }
+  let raf = null;
+  const soon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
+  window.addEventListener('resize', soon);
+  phone.addEventListener('change', soon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+  window.addEventListener('load', soon);
+  soon();
+})();
