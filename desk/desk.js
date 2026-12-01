@@ -40,7 +40,7 @@
   /* ---------- what the room remembers ---------- */
 
   // The lamp, the candle and the sound setting. Storage can be blocked, so nothing depends on it.
-  const KEEP = 'desk-room';
+  const KEEP = 'desk-room-2'; // -2: sound became on by default (12-01), so old saved 'off' from lamp clicks doesn't stick
   const kept = (function () {
     try {
       const was = JSON.parse(window.localStorage.getItem(KEEP));
@@ -51,7 +51,7 @@
   })();
   let lampOn = kept.lamp !== 0;
   let candleLit = kept.candle !== 0;
-  let soundOn = kept.sound === 1;
+  let soundOn = kept.sound !== 0;
 
   function keep() {
     try {
@@ -61,7 +61,7 @@
 
   /* ---------- sounds ---------- */
 
-  // Off until the Sound button turns them on. Every sound is made here from noise and a
+  // On unless the visitor turned the Sound button off. Every sound is made here from noise and a
   // couple of oscillators, kept low and soft. The AudioContext isn't made until the first
   // press that needs it.
   const soundBtn = $('#sound');
